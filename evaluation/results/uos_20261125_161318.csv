@@ -1,0 +1,91 @@
+dataset,item,category,expected,best_line,distance,cer,found,near,strict,confidence,seconds
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,NOMBRE DE JOURS OU LES PHÉNOMÉNES SUIVANTS ONT ÉTÉ OBSÉRVES,NOMBRE DE JOURS OU LES PHÉNOMÈNES SUIVANTS ONT ÉTÉ OBSERVES,1,0.0222,False,True,False,0.9732,6.96
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,NOMBRE DE FOIS QUE LE VENT A SOUFFLÉ DES DIRECTIONS,NOMBRE DE FOIS QUE LE VENT A SOUFFLÉ DES DIRECTIONS,0,0.0,True,True,True,0.9963,6.98
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,11,11,0,0.0,True,True,True,0.9953,3.03
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,VENT,JNEA,4,1.0,False,False,False,0.5879,2.96
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,3,,1,1.0,False,False,False,,2.59
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,15 à 21,15 à 21,0,0.0,True,True,True,0.9892,3.18
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,7,4,1,1.0,False,False,False,0.6101,3.02
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,HEU-,HEU-,0,0.0,True,True,True,0.999,3.11
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,12,12,0,0.0,True,True,True,0.9998,3.01
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,de,de,0,0.0,True,True,True,0.9998,2.96
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,16,,2,1.0,False,False,False,,2.63
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,1,1,0,0.0,True,True,True,0.8561,3.03
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,2,8,1,1.0,False,False,False,0.9325,2.93
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,34,34,0,0.0,True,True,True,1.0,3.02
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,violent,violent,0,0.0,True,True,True,0.9998,3.02
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,S,8,1,1.0,False,False,False,0.8269,3.07
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,INSOLATION,INSOLATION ,0,0.0,True,True,True,0.4998,4.03
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,15,15,0,0.0,True,True,True,0.9998,3.02
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,9,6,1,1.0,False,False,False,0.9946,3.08
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,SUP. à 21,sUP. à 21,0,0.0,True,True,False,0.8923,3.14
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,NE,NE,0,0.0,True,True,True,0.9997,3.15
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,GRÊLE,GRÊLE,0,0.0,True,True,True,0.8741,3.15
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,nulle,nulle,0,0.0,True,True,True,0.9998,2.94
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,11,11,0,0.0,True,True,True,0.7576,2.93
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,BROUIL-,BROUIL,0,0.0,True,True,False,0.9996,3.05
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,NOMBRE D’OBSERVATIONS,NOMBRE D'OBSERVATIONS,0,0.0,True,True,False,0.9994,4.07
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,text,WSW,Iwsw,1,0.3333,False,False,False,0.916,2.97
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,17,17,0,0.0,True,True,True,0.9771,2.97
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,1,1,0,0.0,True,True,True,0.9976,2.99
+uos-cells,TCM_Diego-Suarez_1949_07_001.jpg,number,1,1,0,0.0,True,True,True,0.9971,2.91
+uos-cells,000DDFF3_9.jpg,number,1159,1159,0,0.0,True,True,True,0.9957,2.85
+uos-cells,000DDFF3_9.jpg,text,Stations,Stations,0,0.0,True,True,True,1.0,3.58
+uos-cells,000DDFF3_9.jpg,number,1.3,1.3,0,0.0,True,True,True,0.9994,2.77
+uos-cells,000DDFF3_9.jpg,number,11.8,11.8,0,0.0,True,True,True,0.994,2.86
+uos-cells,000DDFF3_9.jpg,number,7,4,1,1.0,False,False,False,0.9801,2.85
+uos-cells,000DDFF3_9.jpg,number,1.6,1.6,0,0.0,True,True,True,0.9993,2.84
+uos-cells,000DDFF3_9.jpg,number,3.3,3.3,0,0.0,True,True,True,0.9989,2.78
+uos-cells,000DDFF3_9.jpg,number,1160,1160,0,0.0,True,True,True,0.9999,2.75
+uos-cells,000DDFF3_9.jpg,text,La Calle,lia calle,1,0.1429,False,True,False,0.866,3.04
+uos-cells,000DDFF3_9.jpg,number,39,139,1,0.5,False,False,False,0.8747,2.83
+uos-cells,000DDFF3_9.jpg,text,18ʰ,18,0,0.0,True,True,False,0.9919,2.83
+uos-cells,000DDFF3_9.jpg,text,SW-NW,swN,1,0.25,False,False,False,0.7812,2.85
+uos-cells,000DDFF3_9.jpg,text,E,131,3,1.0,False,False,False,0.8934,2.85
+uos-cells,000DDFF3_9.jpg,text,Hauteur,IHauleun,3,0.4286,False,False,False,0.8637,2.91
+uos-cells,000DDFF3_9.jpg,number,39,39,0,0.0,True,True,True,1.0,2.83
+uos-cells,000DDFF3_9.jpg,number,24.4,1e4.4,2,0.6667,False,False,False,0.8124,2.8
+uos-cells,000DDFF3_9.jpg,number,62,29,2,1.0,False,False,False,0.8332,2.87
+uos-cells,000DDFF3_9.jpg,number,1015.3,85101,4,0.8,False,False,False,0.939,2.84
+uos-cells,000DDFF3_9.jpg,number,4,4,0,0.0,True,True,True,0.9996,2.82
+uos-cells,000DDFF3_9.jpg,number,74,,2,1.0,False,False,False,0.0,2.82
+uos-cells,000DDFF3_9.jpg,number,4,4,0,0.0,True,True,True,0.7691,2.81
+uos-cells,000DDFF3_9.jpg,number,2.7,12.7,1,0.5,False,False,False,0.8075,2.79
+uos-cells,000DDFF3_9.jpg,number,69,69,0,0.0,True,True,True,0.999,2.8
+uos-cells,000DDFF3_9.jpg,number,16.1,|16.1,0,0.0,True,True,False,0.8879,2.9
+uos-cells,000DDFF3_9.jpg,text,MAXIMUM,MAXIMUM,0,0.0,True,True,True,0.9999,2.99
+uos-cells,000DDFF3_9.jpg,number,3.4,13.4,1,0.5,False,False,False,0.9605,2.85
+uos-cells,000DDFF3_9.jpg,text,Total du mois,Total du mois,0,0.0,True,True,True,0.9989,2.95
+uos-cells,000DDFF3_9.jpg,text,Température,Température,0,0.0,True,True,True,0.9998,3.6
+uos-cells,000DDFF3_9.jpg,number,2.1,18,2,1.0,False,False,False,0.9912,2.85
+uos-cells,000DDFF3_9.jpg,number,9.3,9.3,0,0.0,True,True,True,0.8844,2.87
+uos-cells,006D21D6_115.jpg,number,9.91,—_ 9.91,0,0.0,True,True,False,0.8187,3.69
+uos-cells,006D21D6_115.jpg,number,11.29,11.29,0,0.0,True,True,True,0.9982,2.95
+uos-cells,006D21D6_115.jpg,number,11.82,11.82,0,0.0,True,True,True,0.9997,3.03
+uos-cells,006D21D6_115.jpg,number,10.91,10.91,0,0.0,True,True,True,0.9986,2.98
+uos-cells,006D21D6_115.jpg,number,11.37,一 11.37,0,0.0,True,True,False,0.7695,3.69
+uos-cells,006D21D6_115.jpg,number,18,18,0,0.0,True,True,True,0.9999,2.88
+uos-cells,006D21D6_115.jpg,number,9.83, – – 9.83,0,0.0,True,True,False,0.8337,4.32
+uos-cells,006D21D6_115.jpg,number,9.75,一 9.75,0,0.0,True,True,False,0.8375,3.75
+uos-cells,006D21D6_115.jpg,number,10.76,10.76,0,0.0,True,True,True,0.9999,2.9
+uos-cells,006D21D6_115.jpg,number,9 99,1 666,4,1.0,False,False,False,0.8842,3.74
+uos-cells,006D21D6_115.jpg,number,12.17, 12.17,0,0.0,True,True,True,0.4128,3.72
+uos-cells,006D21D6_115.jpg,number,6.76,一 69.779,3,1.0,False,False,False,0.7556,3.67
+uos-cells,006D21D6_115.jpg,number,13.10,,4,1.0,False,False,False,,2.37
+uos-cells,006D21D6_115.jpg,number,9.93,,3,1.0,False,False,False,,2.43
+uos-cells,006D21D6_115.jpg,number,20,20,0,0.0,True,True,True,0.9998,2.82
+uos-cells,006D21D6_115.jpg,number,11.16,11.16,0,0.0,True,True,True,0.9391,3.01
+uos-cells,006D21D6_115.jpg,number,7.90, 770,1,0.3333,False,False,False,0.4252,3.73
+uos-cells,006D21D6_115.jpg,number,8.22,一 8.22,0,0.0,True,True,False,0.8521,3.71
+uos-cells,006D21D6_115.jpg,number,11.22,11.22,0,0.0,True,True,True,0.9999,2.97
+uos-cells,006D21D6_115.jpg,number,13.26,13.26,0,0.0,True,True,True,0.9972,2.95
+uos-cells,006D21D6_115.jpg,number,22,è 22,0,0.0,True,True,False,0.6169,3.6
+uos-cells,006D21D6_115.jpg,number,8.67,8 67,0,0.0,True,True,False,0.9657,3.0
+uos-cells,006D21D6_115.jpg,number,8.52,___ 8.52,0,0.0,True,True,False,0.92,3.7
+uos-cells,006D21D6_115.jpg,number,0.25,0.25 _,0,0.0,True,True,False,0.7599,3.69
+uos-cells,006D21D6_115.jpg,number,25,25,0,0.0,True,True,True,0.9994,2.87
+uos-cells,006D21D6_115.jpg,number,8.20,8.20,0,0.0,True,True,True,0.9999,2.99
+uos-cells,006D21D6_115.jpg,text,7 n,7 h,1,0.5,False,False,False,0.9673,3.18
+uos-cells,006D21D6_115.jpg,number,9.28,1 876,4,1.0,False,False,False,0.8612,3.87
+uos-cells,006D21D6_115.jpg,number,5.43,-__ 315,3,1.0,False,False,False,0.3894,3.7
+uos-cells,006D21D6_115.jpg,number,7.60,一 09L,3,1.0,False,False,False,0.7362,3.67

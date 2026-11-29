@@ -1,0 +1,81 @@
+image,expected,category
+synthetic_001.png,Sam Rivera,Operator
+synthetic_001.png,19/02/2026,Date
+synthetic_001.png,LATHE-02,Machine
+synthetic_001.png,P-25455,Part number
+synthetic_001.png,B607,Batch
+synthetic_001.png,399,Quantity
+synthetic_001.png,14,Scrap
+synthetic_001.png,B,Shift
+synthetic_002.png,Jo Kim,Operator
+synthetic_002.png,03/06/2026,Date
+synthetic_002.png,MILL-07,Machine
+synthetic_002.png,P-20042,Part number
+synthetic_002.png,B316,Batch
+synthetic_002.png,180,Quantity
+synthetic_002.png,19,Scrap
+synthetic_002.png,B,Shift
+synthetic_003.png,Alex Morgan,Operator
+synthetic_003.png,15/01/2026,Date
+synthetic_003.png,MILL-07,Machine
+synthetic_003.png,P-63639,Part number
+synthetic_003.png,B594,Batch
+synthetic_003.png,146,Quantity
+synthetic_003.png,10,Scrap
+synthetic_003.png,C,Shift
+synthetic_004.png,Alex Morgan,Operator
+synthetic_004.png,01/12/2026,Date
+synthetic_004.png,LATHE-02,Machine
+synthetic_004.png,P-12373,Part number
+synthetic_004.png,B709,Batch
+synthetic_004.png,429,Quantity
+synthetic_004.png,3,Scrap
+synthetic_004.png,C,Shift
+synthetic_005.png,Dana Ortiz,Operator
+synthetic_005.png,02/08/2026,Date
+synthetic_005.png,PRESS-12,Machine
+synthetic_005.png,P-62079,Part number
+synthetic_005.png,B450,Batch
+synthetic_005.png,315,Quantity
+synthetic_005.png,0,Scrap
+synthetic_005.png,A,Shift
+synthetic_006.png,Chris Novak,Operator
+synthetic_006.png,28/06/2026,Date
+synthetic_006.png,WELD-03,Machine
+synthetic_006.png,P-78482,Part number
+synthetic_006.png,B605,Batch
+synthetic_006.png,103,Quantity
+synthetic_006.png,3,Scrap
+synthetic_006.png,C,Shift
+synthetic_007.png,Alex Morgan,Operator
+synthetic_007.png,17/04/2026,Date
+synthetic_007.png,MILL-07,Machine
+synthetic_007.png,P-10796,Part number
+synthetic_007.png,B869,Batch
+synthetic_007.png,427,Quantity
+synthetic_007.png,1,Scrap
+synthetic_007.png,A,Shift
+synthetic_008.png,Dana Ortiz,Operator
+synthetic_008.png,13/06/2026,Date
+synthetic_008.png,PRESS-12,Machine
+synthetic_008.png,P-39962,Part number
+synthetic_008.png,B205,Batch
+synthetic_008.png,290,Quantity
+synthetic_008.png,18,Scrap
+synthetic_008.png,B,Shift
+synthetic_009.png,Dana Ortiz,Operator
+synthetic_009.png,24/04/2026,Date
+synthetic_009.png,WELD-03,Machine
+synthetic_009.png,P-52782,Part number
+synthetic_009.png,B545,Batch
+synthetic_009.png,13,Quantity
+synthetic_009.png,7,Scrap
+synthetic_009.png,C,Shift
+synthetic_010.png,Chris Novak,Operator
+synthetic_010.png,19/04/2026,Date
+synthetic_010.png,PRESS-12,Machine
+synthetic_010.png,P-39056,Part number
+synthetic_010.png,B768,Batch
+synthetic_010.png,378,Quantity
+synthetic_010.png,19,Scrap
+synthetic_010.png,C,Shift

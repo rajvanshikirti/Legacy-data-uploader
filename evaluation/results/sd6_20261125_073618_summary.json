@@ -1,0 +1,60 @@
+{
+  "overall": {
+    "values": 413,
+    "found_pct": 64.2,
+    "near_pct": 83.5,
+    "mean_cer": 0.0958
+  },
+  "by_category": {
+    "A/DATA": {
+      "values": 74,
+      "found_pct": 43.2,
+      "near_pct": 77.0,
+      "mean_cer": 0.1414
+    },
+    "A/NAME": {
+      "values": 29,
+      "found_pct": 27.6,
+      "near_pct": 82.8,
+      "mean_cer": 0.1387
+    },
+    "A/SSN": {
+      "values": 30,
+      "found_pct": 63.3,
+      "near_pct": 76.7,
+      "mean_cer": 0.1412
+    },
+    "F/DATA": {
+      "values": 206,
+      "found_pct": 70.9,
+      "near_pct": 85.0,
+      "mean_cer": 0.0804
+    },
+    "FF/DATA": {
+      "values": 1,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "FP/DATA": {
+      "values": 20,
+      "found_pct": 80.0,
+      "near_pct": 90.0,
+      "mean_cer": 0.045
+    },
+    "FU/DATA": {
+      "values": 11,
+      "found_pct": 63.6,
+      "near_pct": 90.9,
+      "mean_cer": 0.0773
+    },
+    "I/DATA": {
+      "values": 42,
+      "found_pct": 85.7,
+      "near_pct": 88.1,
+      "mean_cer": 0.0603
+    }
+  },
+  "images": 20,
+  "mean_seconds_per_image": 276.98
+}

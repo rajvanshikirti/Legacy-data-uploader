@@ -1,0 +1,91 @@
+{
+  "overall": {
+    "values": 79,
+    "found_pct": 94.9,
+    "strict_pct": 92.4,
+    "near_pct": 98.7,
+    "mean_cer": 0.0176
+  },
+  "by_category": {
+    "Batch": {
+      "values": 10,
+      "found_pct": 100.0,
+      "strict_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Date": {
+      "values": 10,
+      "found_pct": 100.0,
+      "strict_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Machine": {
+      "values": 10,
+      "found_pct": 90.0,
+      "strict_pct": 80.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0125
+    },
+    "Operator": {
+      "values": 10,
+      "found_pct": 90.0,
+      "strict_pct": 80.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.01
+    },
+    "Part number": {
+      "values": 10,
+      "found_pct": 90.0,
+      "strict_pct": 90.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0167
+    },
+    "Quantity": {
+      "values": 10,
+      "found_pct": 100.0,
+      "strict_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Scrap": {
+      "values": 9,
+      "found_pct": 88.9,
+      "strict_pct": 88.9,
+      "near_pct": 88.9,
+      "mean_cer": 0.1111
+    },
+    "Shift": {
+      "values": 10,
+      "found_pct": 100.0,
+      "strict_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    }
+  },
+  "by_confidence": {
+    "red   (< 0.75)": {
+      "values": 1,
+      "found_pct": 100.0,
+      "near_pct": 100.0
+    },
+    "amber (0.75-0.90)": {
+      "values": 1,
+      "found_pct": 100.0,
+      "near_pct": 100.0
+    },
+    "green (>= 0.90)": {
+      "values": 76,
+      "found_pct": 96.1,
+      "near_pct": 100.0
+    },
+    "no confidence": {
+      "values": 1,
+      "found_pct": 0.0,
+      "near_pct": 0.0
+    }
+  },
+  "images": 10,
+  "mean_seconds_per_image": 21.83
+}

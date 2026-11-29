@@ -1,0 +1,54 @@
+{
+  "overall": {
+    "values": 65,
+    "found_pct": 100.0,
+    "near_pct": 100.0,
+    "mean_cer": 0.0
+  },
+  "by_category": {
+    "Batch": {
+      "values": 10,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Date": {
+      "values": 10,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Machine": {
+      "values": 10,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Operator": {
+      "values": 10,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Part number": {
+      "values": 10,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Quantity": {
+      "values": 10,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    },
+    "Scrap": {
+      "values": 5,
+      "found_pct": 100.0,
+      "near_pct": 100.0,
+      "mean_cer": 0.0
+    }
+  },
+  "images": 10,
+  "mean_seconds_per_image": 40.07
+}

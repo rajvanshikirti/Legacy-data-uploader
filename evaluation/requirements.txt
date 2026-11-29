@@ -1,0 +1,4 @@
+requests>=2.31
+pillow>=10.0
+# only needed for the OpenHand-Synth test:
+datasets>=2.19

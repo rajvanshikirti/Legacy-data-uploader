@@ -1,0 +1,66 @@
+dataset,item,category,expected,best_line,distance,cer,found,near,seconds
+manifest,synthetic_001.png,Operator,Sam Rivera,SamRivera,0,0.0,True,True,32.51
+manifest,synthetic_001.png,Date,19/02/2026,19/02/2026,0,0.0,True,True,32.51
+manifest,synthetic_001.png,Machine,LATHE-02,LATHE-02,0,0.0,True,True,32.51
+manifest,synthetic_001.png,Part number,P-25455,P-25455,0,0.0,True,True,32.51
+manifest,synthetic_001.png,Batch,B607,B607,0,0.0,True,True,32.51
+manifest,synthetic_001.png,Quantity,399,399,0,0.0,True,True,32.51
+manifest,synthetic_001.png,Scrap,14,14,0,0.0,True,True,32.51
+manifest,synthetic_002.png,Operator,Jo Kim,Jo Kim,0,0.0,True,True,31.71
+manifest,synthetic_002.png,Date,03/06/2026,03/06/2026,0,0.0,True,True,31.71
+manifest,synthetic_002.png,Machine,MILL-07,MILL-07,0,0.0,True,True,31.71
+manifest,synthetic_002.png,Part number,P-20042,P-20042,0,0.0,True,True,31.71
+manifest,synthetic_002.png,Batch,B316,B316,0,0.0,True,True,31.71
+manifest,synthetic_002.png,Quantity,180,180,0,0.0,True,True,31.71
+manifest,synthetic_002.png,Scrap,19,19,0,0.0,True,True,31.71
+manifest,synthetic_003.png,Operator,Alex Morgan,Alex Morgan,0,0.0,True,True,30.87
+manifest,synthetic_003.png,Date,15/01/2026,15/01/2026,0,0.0,True,True,30.87
+manifest,synthetic_003.png,Machine,MILL-07,MILL-07,0,0.0,True,True,30.87
+manifest,synthetic_003.png,Part number,P-63639,P-63639,0,0.0,True,True,30.87
+manifest,synthetic_003.png,Batch,B594,B594,0,0.0,True,True,30.87
+manifest,synthetic_003.png,Quantity,146,146,0,0.0,True,True,30.87
+manifest,synthetic_003.png,Scrap,10,10,0,0.0,True,True,30.87
+manifest,synthetic_004.png,Operator,Alex Morgan,Alex Morgan,0,0.0,True,True,30.57
+manifest,synthetic_004.png,Date,01/12/2026,01/12/2026,0,0.0,True,True,30.57
+manifest,synthetic_004.png,Machine,LATHE-02,LATHE-02,0,0.0,True,True,30.57
+manifest,synthetic_004.png,Part number,P-12373,P-12373,0,0.0,True,True,30.57
+manifest,synthetic_004.png,Batch,B709,B709,0,0.0,True,True,30.57
+manifest,synthetic_004.png,Quantity,429,429,0,0.0,True,True,30.57
+manifest,synthetic_005.png,Operator,Dana Ortiz,Dana Ortiz,0,0.0,True,True,31.21
+manifest,synthetic_005.png,Date,02/08/2026,02/08/2026,0,0.0,True,True,31.21
+manifest,synthetic_005.png,Machine,PRESS-12,PRESS-12,0,0.0,True,True,31.21
+manifest,synthetic_005.png,Part number,P-62079,P-62079,0,0.0,True,True,31.21
+manifest,synthetic_005.png,Batch,B450,B450,0,0.0,True,True,31.21
+manifest,synthetic_005.png,Quantity,315,315,0,0.0,True,True,31.21
+manifest,synthetic_006.png,Operator,Chris Novak,Chris Novak,0,0.0,True,True,32.18
+manifest,synthetic_006.png,Date,28/06/2026,28/06/2026,0,0.0,True,True,32.18
+manifest,synthetic_006.png,Machine,WELD-03,WELD-03,0,0.0,True,True,32.18
+manifest,synthetic_006.png,Part number,P-78482,P-78482,0,0.0,True,True,32.18
+manifest,synthetic_006.png,Batch,B605,B605,0,0.0,True,True,32.18
+manifest,synthetic_006.png,Quantity,103,103,0,0.0,True,True,32.18
+manifest,synthetic_007.png,Operator,Alex Morgan,Alex Morgan,0,0.0,True,True,49.32
+manifest,synthetic_007.png,Date,17/04/2026,17/04/2026,0,0.0,True,True,49.32
+manifest,synthetic_007.png,Machine,MILL-07,MILL-07,0,0.0,True,True,49.32
+manifest,synthetic_007.png,Part number,P-10796,P-10796,0,0.0,True,True,49.32
+manifest,synthetic_007.png,Batch,B869,B869,0,0.0,True,True,49.32
+manifest,synthetic_007.png,Quantity,427,427,0,0.0,True,True,49.32
+manifest,synthetic_008.png,Operator,Dana Ortiz,Dana Ortiz,0,0.0,True,True,96.39
+manifest,synthetic_008.png,Date,13/06/2026,13/06/2026,0,0.0,True,True,96.39
+manifest,synthetic_008.png,Machine,PRESS-12,PRESS-12,0,0.0,True,True,96.39
+manifest,synthetic_008.png,Part number,P-39962,P-39962,0,0.0,True,True,96.39
+manifest,synthetic_008.png,Batch,B205,B205,0,0.0,True,True,96.39
+manifest,synthetic_008.png,Quantity,290,290,0,0.0,True,True,96.39
+manifest,synthetic_008.png,Scrap,18,18,0,0.0,True,True,96.39
+manifest,synthetic_009.png,Operator,Dana Ortiz,Dana Ortiz,0,0.0,True,True,31.64
+manifest,synthetic_009.png,Date,24/04/2026,24/04/2026,0,0.0,True,True,31.64
+manifest,synthetic_009.png,Machine,WELD-03,WELD-03,0,0.0,True,True,31.64
+manifest,synthetic_009.png,Part number,P-52782,P-52782,0,0.0,True,True,31.64
+manifest,synthetic_009.png,Batch,B545,B545,0,0.0,True,True,31.64
+manifest,synthetic_009.png,Quantity,13,13,0,0.0,True,True,31.64
+manifest,synthetic_010.png,Operator,Chris Novak,Chris Novak,0,0.0,True,True,34.26
+manifest,synthetic_010.png,Date,19/04/2026,19/04/2026,0,0.0,True,True,34.26
+manifest,synthetic_010.png,Machine,PRESS-12,PRESS-12,0,0.0,True,True,34.26
+manifest,synthetic_010.png,Part number,P-39056,P-39056,0,0.0,True,True,34.26
+manifest,synthetic_010.png,Batch,B768,B768,0,0.0,True,True,34.26
+manifest,synthetic_010.png,Quantity,378,378,0,0.0,True,True,34.26
+manifest,synthetic_010.png,Scrap,19,19/04/2026,0,0.0,True,True,34.26

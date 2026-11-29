@@ -1,0 +1,49 @@
+{
+  "overall": {
+    "values": 90,
+    "found_pct": 54.4,
+    "strict_pct": 46.7,
+    "near_pct": 57.8,
+    "mean_cer": 0.3483
+  },
+  "by_category": {
+    "number": {
+      "values": 64,
+      "found_pct": 54.7,
+      "strict_pct": 48.4,
+      "near_pct": 54.7,
+      "mean_cer": 0.3701
+    },
+    "text": {
+      "values": 26,
+      "found_pct": 53.8,
+      "strict_pct": 42.3,
+      "near_pct": 65.4,
+      "mean_cer": 0.2948
+    }
+  },
+  "by_confidence": {
+    "red   (< 0.75)": {
+      "values": 20,
+      "found_pct": 20.0,
+      "near_pct": 20.0
+    },
+    "amber (0.75-0.90)": {
+      "values": 16,
+      "found_pct": 25.0,
+      "near_pct": 37.5
+    },
+    "green (>= 0.90)": {
+      "values": 46,
+      "found_pct": 89.1,
+      "near_pct": 91.3
+    },
+    "no confidence": {
+      "values": 8,
+      "found_pct": 0.0,
+      "near_pct": 0.0
+    }
+  },
+  "images": 3,
+  "mean_seconds_per_image": 3.46
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FormOCR.Api/FormOCR.Api.csproj" />
+  <Project Path="FormOCR.Core/FormOCR.Core.csproj" />
+</Solution>

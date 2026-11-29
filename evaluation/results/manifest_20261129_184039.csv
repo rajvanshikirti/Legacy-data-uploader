@@ -1,0 +1,80 @@
+dataset,item,category,expected,best_line,distance,cer,found,near,strict,confidence,seconds
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Operator,Ahmad Abdullah,Ahmad Abdullah,0,0.0,True,True,True,0.9973,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Date,03-12-2010,03-12-2010,0,0.0,True,True,True,0.9997,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Machine,TP01203,TP01203,0,0.0,True,True,True,0.9919,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Part number,PN-G123,PN-G123,0,0.0,True,True,True,0.9989,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Batch,XX1,XX1,0,0.0,True,True,True,0.9599,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Quantity,34,34,0,0.0,True,True,True,1.0,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Scrap,0,0,0,0.0,True,True,True,0.9154,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.02.43 PM.jpeg,Shift,Morning,Morning,0,0.0,True,True,True,0.9963,25.51
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Operator,Elaf Nour,Elaf Nour,0,0.0,True,True,True,0.9717,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Date,10/10/2015,10/10/2015,0,0.0,True,True,True,0.9953,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Machine,Boiler-23,Bailer-23,1,0.125,False,True,False,0.9892,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Part number,XY01965,XY01965,0,0.0,True,True,True,0.9961,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Batch,Bl-17,Bl-17,0,0.0,True,True,True,0.9477,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Quantity,136,136,0,0.0,True,True,True,1.0,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Scrap,34,34,0,0.0,True,True,True,1.0,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.08.22 PM.jpeg,Shift,Afternoon,Afternoon,0,0.0,True,True,True,0.7302,21.69
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Operator,Jamie Smith,Jamic Smith,1,0.1,False,True,False,0.9786,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Date,24-10-2020,24-10-2020,0,0.0,True,True,True,1.0,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Machine,Mixer-AB,Mixer-AB,0,0.0,True,True,True,0.9393,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Part number,PN-UB3567,PN-UB3567,0,0.0,True,True,True,0.9962,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Batch,AB88,AB88,0,0.0,True,True,True,0.9999,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Quantity,179,179,0,0.0,True,True,True,0.9999,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Scrap,2,2,0,0.0,True,True,True,0.9998,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.14.15 PM.jpeg,Shift,Evening,Evening,0,0.0,True,True,True,0.9901,21.3
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Operator,Anna George,Anna George,0,0.0,True,True,True,0.9997,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Date,June 15th 1998,June 15th 1998,0,0.0,True,True,True,0.9907,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Machine,Humidifier XYZ,Humidifier XYZ,0,0.0,True,True,True,0.9779,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Part number,3469,3469,0,0.0,True,True,True,1.0,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Batch,11,11,0,0.0,True,True,True,0.8924,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Quantity,41,41,0,0.0,True,True,True,0.9998,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.20.50 PM.jpeg,Shift,noon,noon,0,0.0,True,True,True,0.9997,20.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Operator,Vladimir Braginsky,Vladimir Braginsky,0,0.0,True,True,True,0.9956,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Date,17-08-2013,17-08-2013,0,0.0,True,True,True,1.0,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Machine,ECI152,ECI152,0,0.0,True,True,True,0.9984,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Part number,PM-0576,PN-0576,1,0.1667,False,True,False,0.9609,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Batch,24,24,0,0.0,True,True,True,1.0,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Quantity,180,180,0,0.0,True,True,True,1.0,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Scrap,57,57,0,0.0,True,True,True,1.0,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.25.13 PM.jpeg,Shift,Morning,Morning,0,0.0,True,True,True,0.996,21.26
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Operator,Karla Rasmussen,Karla Rasmussen,0,0.0,True,True,True,0.9999,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Date,30/11/2023,30/11/2023,0,0.0,True,True,True,0.9989,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Machine,ZE158,ZE158,0,0.0,True,True,True,0.9993,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Part number,PN-8722,PN-8722,0,0.0,True,True,True,0.9999,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Batch,CS03,CS03,0,0.0,True,True,True,0.9842,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Quantity,57,57,0,0.0,True,True,True,0.9972,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Scrap,2,2,0,0.0,True,True,True,0.9999,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.36.14 PM.jpeg,Shift,Evening,Evening,0,0.0,True,True,True,1.0,21.62
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Operator,Li Zhang,Li Zhang,0,0.0,True,True,True,0.9847,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Date,11-03-2021,11-03-2021,0,0.0,True,True,True,0.9997,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Machine,Mixing2XY,Mixing 2XY,0,0.0,True,True,False,0.9651,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Part number,01-2CB34C,01-2CB34C,0,0.0,True,True,True,0.9979,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Batch,MC-19,MC-19,0,0.0,True,True,True,0.9998,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Quantity,193,193,0,0.0,True,True,True,1.0,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Scrap,5,5,0,0.0,True,True,True,0.9997,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.41.31 PM.jpeg,Shift,Afternoon,Afternoon,0,0.0,True,True,True,0.9503,21.37
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Operator,Shazia Khan,Shazia Khan,0,0.0,True,True,True,0.9936,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Date,4/5/2024,4/5/2024,0,0.0,True,True,True,1.0,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Machine,ZA-06,ZA-06,0,0.0,True,True,True,0.9905,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Part number,TS-V19,TS-V19,0,0.0,True,True,True,0.9981,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Batch,TS-345,TS-345,0,0.0,True,True,True,0.9998,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Quantity,49,49,0,0.0,True,True,True,1.0,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Scrap,N/A,N/A,0,0.0,True,True,True,0.9997,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.47.59 PM.jpeg,Shift,Morning,Morning,0,0.0,True,True,True,0.9994,21.54
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Operator,mamado traoré,mamado traore',0,0.0,True,True,False,0.9897,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Date,28/12/2017,28/12/2017,0,0.0,True,True,True,0.9999,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Machine,blender 07,blender 07,0,0.0,True,True,True,0.9913,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Part number,S17I,S17I,0,0.0,True,True,True,0.9851,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Batch,IU2020C,IU2020C,0,0.0,True,True,True,0.9994,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Quantity,70,70,0,0.0,True,True,True,0.9804,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Scrap,1,,1,1.0,False,False,False,,22.44
+manifest,WhatsApp Image 2026-11-29 at 5.54.42 PM.jpeg,Shift,afternoon,afternoon,0,0.0,True,True,True,0.9999,22.44
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Operator,Noxolo Dlamini,Noxolo Dlamini,0,0.0,True,True,True,0.996,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Date,8/9/2019,8/9/2019,0,0.0,True,True,True,0.9998,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Machine,BCA-Z3,BCA-Z3,0,0.0,True,True,True,0.9834,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Part number,3KI256,3KI256,0,0.0,True,True,True,0.9983,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Batch,BTCH-78,BTCH-78,0,0.0,True,True,True,0.9997,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Quantity,7,7,0,0.0,True,True,True,0.9996,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Scrap,0,0,0,0.0,True,True,True,0.9935,21.35
+manifest,WhatsApp Image 2026-11-29 at 6.12.01 PM.jpeg,Shift,Evening,Evening,0,0.0,True,True,True,0.9995,21.35

@@ -1,0 +1,936 @@
+dataset,item,category,expected,best_line,distance,cer,found,near,strict,confidence,seconds
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/NAME,Franklin W. & Lamar Y. Emmet,PRanklin W. B LAmAR Y. EMmet,2,0.1,False,True,False,0.8947,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/SSN,A99 26 9320,A99:26:9320,0,0.0,True,True,False,0.9784,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/DATA,house at Bethany Beach,house at Bethany Beach,0,0.0,True,True,True,0.9778,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,9644,9471,2,0.5,False,False,False,0.9827,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,9644,9471,2,0.5,False,False,False,0.9827,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,336,336,0,0.0,True,True,True,0.9997,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,5888,5888,0,0.0,True,True,True,1.0,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,1977,1977,0,0.0,True,True,True,0.9968,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,405,405,0,0.0,True,True,True,0.9875,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,8638,8638,0,0.0,True,True,True,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,8638,8638,0,0.0,True,True,True,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,1816,1816,0,0.0,True,True,True,0.9874,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,4471,9471,1,0.25,False,False,False,0.9827,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,1326,1326,0,0.0,True,True,True,0.9991,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,1948,1948,0,0.0,True,True,True,1.0,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,8708,8708,0,0.0,True,True,True,0.9661,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/DATA,Books,Sthez(list) - Book's,0,0.0,True,True,False,0.7494,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,51,5,1,0.5,False,False,False,0.9998,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/DATA,Public steno,Pubiic stero,2,0.1818,False,True,False,0.8196,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,425,405,1,0.3333,False,False,False,0.9875,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/DATA,Endorser loss,Endorsen loss,1,0.0833,False,True,False,0.9607,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,150,150,0,0.0,True,True,True,0.9994,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/DATA,Futures acct loss,Futures acct loss,0,0.0,True,True,True,0.9778,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,A/DATA,Employee welfare,Emplotee weltare,2,0.1333,False,True,False,0.9344,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,71,7,1,0.5,False,False,False,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,36215,36215,0,0.0,True,True,True,0.9996,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,36215,36215,0,0.0,True,True,True,0.9996,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,7090,2090,1,0.25,False,False,False,0.9075,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,6253,6253,0,0.0,True,True,True,0.9933,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,13344,13344,0,0.0,True,True,True,0.9998,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,43306,43306,0,0.0,True,True,True,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,6253,6253,0,0.0,True,True,True,0.9933,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,-33661,-33661,0,0.0,True,True,True,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,-6253,6253,0,0.0,True,True,True,0.9933,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,-12791,-12791,0,0.0,True,True,True,0.9996,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,-1188,-1188,0,0.0,True,True,True,0.9968,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,FU/DATA,53895,-53895,0,0.0,True,True,False,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,-53895,-53895,0,0.0,True,True,True,0.9999,249.05
+sd6,data\sfrs2_1\r0102\r0102_04.png,F/DATA,-53895,-53895,0,0.0,True,True,True,0.9999,249.05
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/NAME,Bethel B. and Baker F. Vernon,Bethel B. and Baker F. Vernon,0,0.0,True,True,True,0.9557,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/SSN,A17 88 5924,A17:88:5924,0,0.0,True,True,False,0.9316,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/DATA,2 Norton Road,2 Norton Road,0,0.0,True,True,True,0.9889,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/SSN,A97 20 3760,A97:20:3760,0,0.0,True,True,False,0.9934,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/DATA,"Elmore, TX 31889","Elmore, Tx31889",0,0.0,True,True,False,0.9293,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/NAME,Endicott Vernon,Endicott Vernon,0,0.0,True,True,True,0.9509,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,A/DATA,Nephew,NEPhEW,0,0.0,True,True,False,0.9358,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,I/DATA,11,11,0,0.0,True,True,True,0.5458,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,I/DATA,10,10,0,0.0,True,True,True,1.0,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,I/DATA,11,11,0,0.0,True,True,True,0.5458,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,206   -,200,1,0.3333,False,False,False,0.9898,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,12842   -,11214,2,0.4,False,False,False,0.9677,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,7192   -,7192,0,0.0,True,True,True,0.9554,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,11216   -,11214,1,0.2,False,True,False,0.9677,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,5047   -,OMB No. 1545-0074,1,0.25,False,False,False,0.9858,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,12445   -,12445,0,0.0,True,True,True,0.9446,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,1319   -,1319,0,0.0,True,True,True,0.9168,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,3326   -,3326,0,0.0,True,True,True,0.7443,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,4645   -,4645,0,0.0,True,True,True,0.999,317.41
+sd6,data\sfrs2_8\r0853\r0853_00.png,F/DATA,7799   -,7799,0,0.0,True,True,True,0.9998,317.41
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/NAME,Davidson J. and Morris X. Dane,Davidson J. and Morrir X. Dane,1,0.0435,False,True,False,0.9423,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/SSN,A59  20  1122,A5920 1122,0,0.0,True,True,False,0.9392,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,Printer,Priater,1,0.1429,False,True,False,0.9107,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,Transmitting tower,Iransmitting tower,1,0.0588,False,True,False,0.9589,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,4/15/88,4/15/88,0,0.0,True,True,True,0.992,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,10308,10308,0,0.0,True,True,True,0.9747,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,8183,8/83,1,0.25,False,False,False,0.9879,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,Drives,Drives,0,0.0,True,True,True,0.9652,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,"January 1, 1988",January1.1988,0,0.0,True,True,False,0.9389,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,2926,2924,1,0.25,False,False,False,0.963,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,36431,36431,0,0.0,True,True,True,0.9959,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,10000,"3 Total (add lines 1 and 2, but do not enter more than $10,000)",0,0.0,True,True,True,0.99,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,10000,"3 Total (add lines 1 and 2, but do not enter more than $10,000)",0,0.0,True,True,True,0.99,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,29536,29536,0,0.0,True,True,True,0.9998,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,150% D,150%D,0,0.0,True,True,False,0.8473,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,9110,9110,0,0.0,True,True,True,0.9977,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,"DDB, 1/","DDB,11",0,0.0,True,True,False,0.8671,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,60732,60732,0,0.0,True,True,True,0.9998,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,"SL, 1/12",5L.1/12,1,0.2,False,True,False,0.8629,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,3058,3058,0,0.0,True,True,True,1.0,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,61963,61963,0,0.0,True,True,True,0.998,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,I/DATA,15,5,1,0.5,False,False,False,0.9964,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,150% DB,150%D,1,0.2,False,True,False,0.8473,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,72706,72706,0,0.0,True,True,True,0.999,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,I/DATA,11,14,1,0.5,False,False,False,0.8042,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,"SL, 1/12",5L.1/12,1,0.2,False,True,False,0.8629,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,2688,2688,0,0.0,True,True,True,0.9999,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,February 2,February2,0,0.0,True,True,False,0.8875,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,42480,42480,0,0.0,True,True,True,0.9967,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,I/DATA,14,14,0,0.0,True,True,True,0.8042,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,"DDB, 1/","DDB,11",0,0.0,True,True,False,0.8671,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,3318,3318,0,0.0,True,True,True,0.9999,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,28177,28177,0,0.0,True,True,True,0.9997,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,25077,25077,0,0.0,True,True,True,0.9961,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,petroleum cracking p,Petrdeum crackinaPt/5/88,3,0.1667,False,True,False,0.9448,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,4/15/88,4/15/88,0,0.0,True,True,True,0.992,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,709,709,0,0.0,True,True,True,0.9997,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,I/DATA,57,57,0,0.0,True,True,True,0.9987,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,33147,33147,0,0.0,True,True,True,0.9999,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,breeding goats,breeding goets,1,0.0769,False,True,False,0.9055,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,"January 1, 1",January1.1988,0,0.0,True,True,False,0.9389,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,49169,2/9169,1,0.2,False,True,False,0.9293,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,A/DATA,59(e),59(e),0,0.0,True,True,True,0.9863,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,I/DATA,44,14,1,0.5,False,False,False,0.8042,248.78
+sd6,data\sfrs2_8\r0887\r0887_05.png,FP/DATA,33148,3318,1,0.2,False,True,False,0.9999,248.78
+sd6,data\sfrs2_6\r0679\r0679_07.png,A/NAME,Albright Y. & Crowder U. Stone,Albright Y. & Cronder U. Stone,1,0.0455,False,True,False,0.9512,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,A/SSN,A37 08 9386,A37:08:9386,0,0.0,True,True,False,0.9625,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,1816,1816,0,0.0,True,True,True,0.9809,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,42805,"$2,400 ($4,800 if you paid for the care of two or more qualifying persons)",2,0.4,False,False,False,0.9998,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,35834,35834,0,0.0,True,True,True,1.0,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,35834,35834,0,0.0,True,True,True,1.0,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,1816,1816,0,0.0,True,True,True,0.9809,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,FF/DATA,0 23,×0.23,0,0.0,True,True,False,0.9354,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,417,47,1,0.3333,False,False,False,0.9998,339.45
+sd6,data\sfrs2_6\r0679\r0679_07.png,F/DATA,417,47,1,0.3333,False,False,False,0.9998,339.45
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/NAME,Loras F. and Wilson P. Hale,LorasF.and W ilsonP.Hale,0,0.0,True,True,False,0.9608,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/SSN,A37 86 1124,A11:46:7366,5,0.5556,False,False,False,0.945,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/DATA,32699 Morgan Lane,32699 MOrgANLANe,0,0.0,True,True,False,0.9134,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/SSN,A11 46 7366,A11:46:7366,0,0.0,True,True,False,0.945,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/DATA,"Eastland, FL 13045","Eastland,FL13046",1,0.0667,False,True,False,0.9664,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/DATA,82,2,1,0.5,False,False,False,1.0,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/NAME,Caldwell Knox,CAldwell K nos,1,0.0833,False,True,False,0.8057,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/SSN,A97 08 190,A97:08:190,0,0.0,True,True,False,0.88,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/DATA,StpMo,"Your first name and initial (if joint return, also give spouse's name and initial)",2,0.4,False,False,False,0.9809,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,I/DATA,12,12,0,0.0,True,True,True,1.0,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/NAME,McHenry Ca,Depertment of the Treasury—internal Revenue Service,5,0.5556,False,False,False,0.9705,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/DATA,StpBr,"Present home address (number, street, and apt. no. or rural route). (If a P.O. Box, see page 6 of Instructions.)",2,0.4,False,False,False,0.9784,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/NAME,Casper Wel,For Privacy Act and Paperwork,4,0.4444,False,False,False,0.9993,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/SSN,A57 00 358,A97:08:190,4,0.5,False,False,False,0.88,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,A/DATA,Broth,"For the year Jan.-Dec. 31, 1988, or other tax year beginning",1,0.2,False,True,False,0.9876,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,I/DATA,10,10,0,0.0,True,True,True,0.9868,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,F/DATA,26920  92,32699 MOrgANLANe,3,0.4286,False,False,False,0.9134,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,F/DATA,5140  00,5140100,1,0.1667,False,True,False,0.9273,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,F/DATA,952  73,95273,0,0.0,True,True,False,0.9971,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,F/DATA,33013  65,33013 65,0,0.0,True,True,True,0.9471,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9666,308.37
+sd6,data\sfrs2_8\r0889\r0889_00.png,F/DATA,33013  65,33013 65,0,0.0,True,True,True,0.9471,308.37
+sd6,data\sfrs2_0\r0044\r0044_04.png,A/NAME,Tulane V. and Whittier Z. Oliver,Tulane U. and Whittler Z. Olner,4,0.16,False,True,False,0.9494,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,A/SSN,A57 02 3742,A57:02:3742,0,0.0,True,True,False,0.9812,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,A/DATA,Loras Ltd.,A LORAS Lt d.,0,0.0,True,True,False,0.7488,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,A/DATA,A99625306,A9625306,1,0.1111,False,True,False,0.7666,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,A/DATA,Ricker Co.,"If you report a loss from an at-risk activity, you MUST check either column (e) or (f) to describe your investment in the activity. See Instructions.",3,0.375,False,False,False,0.9989,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,A/DATA,A51887526,9951881564,3,0.3333,False,False,False,0.8185,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,F/DATA,$25108,425108,0,0.0,True,True,False,0.9982,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,FU/DATA,$10004,10004,0,0.0,True,True,False,0.9599,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,F/DATA,$12819,$1289,1,0.2,False,True,False,0.9969,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,F/DATA,$37927,837927,0,0.0,True,True,False,0.9715,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,FU/DATA,$10004,10004,0,0.0,True,True,False,0.9599,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,F/DATA,$37927,837927,0,0.0,True,True,False,0.9715,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,FU/DATA,$10004,10004,0,0.0,True,True,False,0.9599,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,F/DATA,$47931,$47931,0,0.0,True,True,True,0.8628,256.89
+sd6,data\sfrs2_0\r0044\r0044_04.png,F/DATA,$53649,$53649,0,0.0,True,True,True,0.8125,256.89
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/NAME,Aurora Y. & Ripon O. Hood,AueoRaY.&Ripono.Hood,1,0.0588,False,True,False,0.8906,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/SSN,A15 86 7384,A15 367384,1,0.1111,False,True,False,0.9236,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/DATA,41 Gilmer Lane,41 Gilmer LAne,0,0.0,True,True,False,0.9252,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/SSN,A15 26 9524,A15 367384,4,0.4444,False,False,False,0.9236,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/DATA,"Forrest, KY 95005","Forrest, Ky 95005",0,0.0,True,True,False,0.9429,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/NAME,Endicott A. Vernon,Endicott Ao VeRNON,1,0.0667,False,True,False,0.8821,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/NAME,Morris Dane,Morngis Danel,2,0.2,False,True,False,0.811,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/SSN,A19 80 7180,80718dB4othe,4,0.4444,False,False,False,0.7728,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/DATA,Brothe,"For the year Jan.-Dec. 31, 1988, or other tax year beginning",1,0.1667,False,True,False,0.9921,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/NAME,Samford Hood,AueoRaY.&Ripono.Hood,6,0.5455,False,False,False,0.8906,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/SSN,A59 22 132,17b Taxable amount (see page 12),5,0.625,False,False,False,0.9994,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/DATA,Sister,Department of the Treasury—Internal Revenue Service,2,0.3333,False,False,False,0.9851,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/NAME,Edgecliff Old,"Reduction Act Notice, see Instructions.",7,0.5833,False,False,False,0.999,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/DATA,Brothe,"For the year Jan.-Dec. 31, 1988, or other tax year beginning",1,0.1667,False,True,False,0.9921,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/NAME,Caldwell New,Zaldwell New,1,0.0909,False,True,False,0.9063,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/SSN,A77 46 1344,A15 367384,5,0.5556,False,False,False,0.9236,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,A/DATA,Niece,Department of the Treasury—Internal Revenue Service,2,0.4,False,False,False,0.9851,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,48166,18166,1,0.2,False,True,False,0.9256,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,355,355,0,0.0,True,True,True,0.9997,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,3407,3407,0,0.0,True,True,True,0.9991,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,51929,51929,0,0.0,True,True,True,0.9997,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,1608,1608,0,0.0,True,True,True,0.9999,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,1608,1608,0,0.0,True,True,True,0.9999,316.68
+sd6,data\sfrs2_8\r0897\r0897_00.png,F/DATA,50321,50321,0,0.0,True,True,True,1.0,316.68
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/NAME,Albright Y. & Crowder U. Stone,Albright Y. & Crowder U. stone,0,0.0,True,True,False,0.9804,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/SSN,A59 48 7166,A59:48:7/66,1,0.1111,False,True,False,0.9192,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/DATA,80 Starr Road,16a Total IRA distributions,6,0.5455,False,False,False,0.9894,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/SSN,A37 08 9386,A37: 08:9386,0,0.0,True,True,False,0.9122,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/DATA,"Troup, DE 60170","TrouP, DE LONO",5,0.4167,False,False,False,0.8073,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/NAME,Rowan Lake,Rowan Lake,0,0.0,True,True,True,0.9669,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/SSN,A91 80 1362,A59:48:7/66,6,0.6667,False,False,False,0.9192,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/DATA,StpFa,SIPFa,1,0.2,False,True,False,0.8408,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,I/DATA,12,12,0,0.0,True,True,True,1.0,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/NAME,Wilson Hale,Wilson Hale,0,0.0,True,True,True,0.9588,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/SSN,A37 08 9386,A37: 08:9386,0,0.0,True,True,False,0.9122,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,A/DATA,Fa-Law,A37:08:9380Fa-LAW,0,0.0,True,True,False,0.9264,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,F/DATA,24248,A59:48:7/66,3,0.6,False,False,False,0.9192,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,F/DATA,4663,4663,0,0.0,True,True,True,0.9874,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,F/DATA,28911,28911,0,0.0,True,True,True,0.9681,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,F/DATA,3456,3456,0,0.0,True,True,True,0.9994,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,F/DATA,3456,3456,0,0.0,True,True,True,0.9994,314.75
+sd6,data\sfrs2_5\r0517\r0517_00.png,F/DATA,25454,25454,0,0.0,True,True,True,1.0,314.75
+sd6,data\sfrs2_8\r0830\r0830_05.png,A/NAME,Chapman W. & Pembroke M. Banks,cha man W. & Pembroke M. Banks,1,0.0455,False,True,False,0.9416,222.71
+sd6,data\sfrs2_8\r0830\r0830_05.png,A/SSN,A55 00 3340,A55:00:3340,0,0.0,True,True,False,0.9985,222.71
+sd6,data\sfrs2_8\r0830\r0830_05.png,F/DATA,-$1915,$915,1,0.25,False,False,False,0.951,222.71
+sd6,data\sfrs2_8\r0830\r0830_05.png,FU/DATA,$1915,$915,1,0.25,False,False,False,0.951,222.71
+sd6,data\sfrs2_6\r0632\r0632_02.png,A/NAME,Berry K. & Loras A. Boyle,BerryK.L Loras A. Boyle,1,0.0588,False,True,False,0.8708,248.72
+sd6,data\sfrs2_6\r0632\r0632_02.png,A/SSN,A17 26 9762,A17:26:9762,0,0.0,True,True,False,0.9618,248.72
+sd6,data\sfrs2_6\r0632\r0632_02.png,FU/DATA,663,663,0,0.0,True,True,True,0.9995,248.72
+sd6,data\sfrs2_6\r0632\r0632_02.png,F/DATA,663,663,0,0.0,True,True,True,0.9995,248.72
+sd6,data\sfrs2_6\r0632\r0632_02.png,F/DATA,5145,5/45,1,0.25,False,False,False,0.8782,248.72
+sd6,data\sfrs2_7\r0768\r0768_03.png,A/NAME,Carroll M. & Phillips E. Weber,CarrolL M.&PhuliPsE.Weber,2,0.0909,False,True,False,0.9034,257.44
+sd6,data\sfrs2_7\r0768\r0768_03.png,A/SSN,A11 84 9586,A11:849586,0,0.0,True,True,False,0.9197,257.44
+sd6,data\sfrs2_7\r0768\r0768_03.png,A/DATA,Sierra Bank,"account in a foreign country (such as a bank account, securities account, or other financial account)? (See",4,0.4,False,False,False,0.9905,257.44
+sd6,data\sfrs2_7\r0768\r0768_03.png,F/DATA,0  00,0100,1,0.3333,False,False,False,0.8826,257.44
+sd6,data\sfrs2_7\r0768\r0768_03.png,A/DATA,Kenyon Credit Union,KengonCrediTUuon,3,0.1765,False,True,False,0.8982,257.44
+sd6,data\sfrs2_7\r0768\r0768_03.png,F/DATA,0  00,0100,1,0.3333,False,False,False,0.8826,257.44
+sd6,data\sfrs2_7\r0768\r0768_03.png,F/DATA,0  00,0100,1,0.3333,False,False,False,0.8826,257.44
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/NAME,Windham F. and Whittier T. Grand,8 Cleaning and maintenance,15,0.6,False,False,False,0.9987,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/SSN,A59 20 1122,A59:201122,0,0.0,True,True,False,0.9657,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/DATA,shack in Rocky Mountains,shack in horky mountains.,2,0.0952,False,True,False,0.8777,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,9462  87,9462187,1,0.1667,False,True,False,0.9305,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,9462  87,9462187,1,0.1667,False,True,False,0.9305,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,16798  00,1679800,0,0.0,True,True,False,0.9993,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,1225  37,0012379,2,0.3333,False,False,False,0.8681,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,1240  23,125023,1,0.1667,False,True,False,0.9423,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,2767  81,2116781,2,0.3333,False,False,False,0.8681,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,420  13,72013,1,0.2,False,True,False,0.8992,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,3606  04,3606 04,0,0.0,True,True,True,0.851,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,3565  27,3565 57,1,0.1667,False,True,False,0.925,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,19533  76,19533 76,0,0.0,True,True,True,0.7989,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/DATA,Net operat,Net oPera,1,0.1111,False,True,False,0.9351,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,81  01,-10123790,1,0.25,False,False,False,0.9998,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/DATA,Unsalable produc,Par Rental and Royalty Income or Loss Cautlon: Your rental loss may be limited. See Instructions.,9,0.6,False,False,False,0.9902,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,477  51,000-451996,2,0.4,False,False,False,0.9977,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/DATA,Joint venture los,Department of the Treasury,8,0.5333,False,False,False,0.9907,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  76,6,2,0.6667,False,False,False,0.9764,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,A/DATA,Flood,(Form 1040),3,0.6,False,False,False,1.0,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,326  43,326,2,0.4,False,False,False,0.7967,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,50042  32,20 5004232,0,0.0,True,True,True,0.9674,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,50042  32,20 5004232,0,0.0,True,True,True,0.9674,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,6168  66,616866,0,0.0,True,True,False,0.8524,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,6026  61,6026 61 21 12195 27,0,0.0,True,True,True,0.9426,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,12195  27,6026 61 21 12195 27,0,0.0,True,True,True,0.9426,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,56210  98,2256210,2,0.2857,False,False,False,0.9889,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,6026  61,6026 61 21 12195 27,0,0.0,True,True,True,0.9426,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,-46748  1,-46748,1,0.1667,False,True,False,0.9419,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,-6026  61,6026 61 21 12195 27,0,0.0,True,True,False,0.9426,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,-43943  2,-439432,0,0.0,True,True,False,0.9994,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,-4519  96,000-451996,0,0.0,True,True,False,0.9977,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9786,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,FU/DATA,101237  9,-10123790,0,0.0,True,True,False,0.9998,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,-101237  90,-10123790,0,0.0,True,True,False,0.9998,267.83
+sd6,data\sfrs2_1\r0173\r0173_03.png,F/DATA,-101237  90,-10123790,0,0.0,True,True,False,0.9998,267.83
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/NAME,Winthrop U. & Thiel A. Rockdale,WInttrop u. & Thiel A. Rockdale,1,0.0435,False,True,False,0.9083,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/SSN,A73 60 9902,A73:60:9902,0,0.0,True,True,False,0.9795,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/DATA,chickens,chickens,0,0.0,True,True,True,0.9969,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/DATA,180,10,1,0.3333,False,False,False,0.9999,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/DATA,A59201122,A15:9|2|0|/1/12|2|,1,0.1111,False,True,False,0.8519,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,47922  70,4792270,0,0.0,True,True,False,0.9139,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,-47922  70,4792270,0,0.0,True,True,False,0.9139,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,2819  98,2819198,1,0.1667,False,True,False,0.9231,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,541  21,54121,0,0.0,True,True,False,0.9509,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,1791  59,"179,59",1,0.1667,False,True,False,0.9868,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,-45589  90,12-4558990,0,0.0,True,True,False,0.9992,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,11822  00,11822,2,0.2857,False,False,False,0.9974,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,725  80,72580,0,0.0,True,True,False,0.9984,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,4252  54,4252 54,0,0.0,True,True,True,0.9124,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,74  55,7455,0,0.0,True,True,False,0.9994,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,4452  00,145200,1,0.1667,False,True,False,0.9962,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,2328  00,232800,0,0.0,True,True,False,0.9569,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,1652  77,165272,1,0.1667,False,True,False,0.9447,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,1137  37,113737,0,0.0,True,True,False,0.998,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,520  45,62045,1,0.2,False,True,False,0.9715,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,0  00,000,0,0.0,True,True,False,0.993,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,500  00,OMB No. 1545-0074,2,0.4,False,False,False,0.9675,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/DATA,Damaged inve,DamaGcd innre,3,0.2727,False,False,False,0.8704,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,3168  00,316800,0,0.0,True,True,False,0.9994,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,A/DATA,Refunds,"11 Other income, including Federal and state gasoline or fuel tax credit or refund (see Instructions)",0,0.0,True,True,False,0.9997,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,328  33,32833,0,0.0,True,True,False,0.9999,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,30961  81,3096181,0,0.0,True,True,False,0.9949,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,30961  81,3096181,0,0.0,True,True,False,0.9949,314.64
+sd6,data\sfrs2_4\r0419\r0419_03.png,F/DATA,-76551  71,-76551 71,0,0.0,True,True,True,0.9451,314.64
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,23368,23368,0,0.0,True,True,True,1.0,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,15342,15342,0,0.0,True,True,True,0.9992,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,16280,16280,0,0.0,True,True,True,0.9987,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,15615,15615,0,0.0,True,True,True,0.9936,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,36955,36955,0,0.0,True,True,True,0.9997,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,28181,28181,0,0.0,True,True,True,0.949,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,20696,20696,0,0.0,True,True,True,0.9911,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,8820,8820,0,0.0,True,True,True,1.0,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,497,497,0,0.0,True,True,True,0.998,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,322,322,0,0.0,True,True,True,0.9999,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,103,103,0,0.0,True,True,True,0.9998,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,65,15,1,0.5,False,False,False,0.8134,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,110,10,1,0.3333,False,False,False,0.9916,262.7
+sd6,data\sfrs2_2\r0224\r0224_06.png,I/DATA,55,55,0,0.0,True,True,True,0.9958,262.7
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"48,166",48166,0,0.0,True,True,False,0.9832,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"48,166",48166,0,0.0,True,True,False,0.9832,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"5,146",5146,0,0.0,True,True,False,0.893,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"43,020","3,020",1,0.2,False,True,False,0.991,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"7,011","7,011",0,0.0,True,True,True,0.9955,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"7,011","7,011",0,0.0,True,True,True,0.9955,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"7,011","7,011",0,0.0,True,True,True,0.9955,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"7,011","7,011",0,0.0,True,True,True,0.9955,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"5,972",5972,0,0.0,True,True,False,1.0,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,F/DATA,"5,972",5972,0,0.0,True,True,False,1.0,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,A/DATA,1/1/88,1/1/88,0,0.0,True,True,True,0.9977,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,A/DATA,drowser,dRowser,0,0.0,True,True,False,0.8927,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,A/DATA,2/4/88,2/4/88 used car sAlesman,0,0.0,True,True,True,0.9195,313.35
+sd6,data\sfrs2_0\r0054\r0054_01.png,A/DATA,used car salesman,2/4/88 used car sAlesman,0,0.0,True,True,False,0.9195,313.35
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/NAME,Whitworth P. and Surry Z. Cass,"Whitworth P, and Surry L. Cass",1,0.0435,False,True,False,0.961,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/SSN,A53 26 9522,A53:26:9522,0,0.0,True,True,False,0.9366,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/DATA,18013 Lawrence Lane,18013 LAwrence LAne,0,0.0,True,True,False,0.9927,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/SSN,A39 26 7562,A39: 26:7562,0,0.0,True,True,False,0.9269,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/DATA,"Towner, NV 15867","T owner, NV 15867",0,0.0,True,True,False,0.9466,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/NAME,Sullins Spencer,Sullins Spewcer,1,0.0714,False,True,False,0.9358,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/SSN,A71 64 7106,A71:64:21066A4nt,1,0.1111,False,True,False,0.887,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/DATA,Aunt,Do you want $1 to go to this fund?,1,0.25,False,False,False,0.9972,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/NAME,Ferris Scott,Ferris Scoft,1,0.0909,False,True,False,0.9749,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/SSN,A11 42 7582,A1/:42:7582S+PFA,1,0.1111,False,True,False,0.8379,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,A/DATA,StpFa,A1/:42:7582S+PFA,1,0.2,False,True,False,0.8379,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,I/DATA,12,12,0,0.0,True,True,True,0.999,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,I/DATA,22,22,0,0.0,True,True,True,1.0,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,F/DATA,$7790,87790,0,0.0,True,True,False,0.8781,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,F/DATA,$2735,82735,0,0.0,True,True,False,0.8884,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,F/DATA,$10525,10525,0,0.0,True,True,False,0.9942,321.1
+sd6,data\sfrs2_3\r0375\r0375_00.png,F/DATA,$10525,10525,0,0.0,True,True,False,0.9942,321.1
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,15604,15609,1,0.2,False,True,False,0.9216,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,12731,12731,0,0.0,True,True,True,0.9485,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,26704,26704,0,0.0,True,True,True,1.0,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,56850,56850,0,0.0,True,True,True,1.0,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,25642,25642,0,0.0,True,True,True,1.0,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,10576,10576,0,0.0,True,True,True,0.9994,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,259,259,0,0.0,True,True,True,0.9999,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,43,43,0,0.0,True,True,True,1.0,255.72
+sd6,data\sfrs2_2\r0298\r0298_06.png,I/DATA,148,148,0,0.0,True,True,True,0.8494,255.72
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/NAME,Bryant C. & Gordon I. Perry,Bryant C & Gordon I. Perry,0,0.0,True,True,False,0.9237,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/SSN,A77 88 5746,A77:88:5746,0,0.0,True,True,False,0.9504,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/DATA,house at 10200 Connecticut A,Property A house at 10200 ConNect1cUT A,1,0.0417,False,True,False,0.8303,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/DATA,shack in Rocky Mountains,Property B shockin ROc Ky MounFaiND,3,0.1429,False,True,False,0.8315,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/DATA,shack in Rocky Mountains,Property B shockin ROc Ky MounFaiND,3,0.1429,False,True,False,0.8315,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,7661  04,7661/046290284,0,0.0,True,True,False,0.9452,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,6290  28,7661/046290284,0,0.0,True,True,False,0.9452,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,13951  32,13951|32,0,0.0,True,True,False,0.9674,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,16712  21,167122616798,1,0.1429,False,True,False,0.9699,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,16798  00,167122616798,2,0.2857,False,False,False,0.9699,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,11086  10,1108610556959,0,0.0,True,True,False,0.9786,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,5569  59,1108610556959,0,0.0,True,True,False,0.9786,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9987,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,196  86,196 8,1,0.2,False,True,False,0.934,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,3515  53,3515 53 402,0,0.0,True,True,True,0.9732,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,402  36,3515 53 402,2,0.4,False,False,False,0.9732,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,10367  03,10367 03 9306 5412 19673 59,0,0.0,True,True,True,0.9737,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,9306  56,10367 03 9306 5412 19673 59,1,0.1667,False,True,False,0.9737,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,19673  59,10367 03 9306 5412 19673 59,0,0.0,True,True,True,0.9737,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,2752  39,2752 39,0,0.0,True,True,True,0.9754,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,369  76,36974,1,0.2,False,True,False,0.9792,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,3986  06,3986 06 2469 3,0,0.0,True,True,True,0.9147,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,2469  31,3986 06 2469 3,1,0.1667,False,True,False,0.9147,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,1326  00,1326 00,0,0.0,True,True,True,0.8857,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,3047  46,3047 44 605 7%,1,0.1667,False,True,False,0.8719,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,605  77,3047 44 605 7%,1,0.2,False,True,False,0.8719,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,1242  19,1242193056 32,0,0.0,True,True,False,0.9501,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,3056  32,1242193056 32,0,0.0,True,True,False,0.9501,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,23661  26,2366126428412,0,0.0,True,True,False,0.9883,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,42841  21,2366126428412,1,0.1429,False,True,False,0.9883,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/DATA,Burglar al,19 Other (list) → Sur Har al,3,0.3333,False,False,False,0.9012,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,454  75,45475,0,0.0,True,True,False,0.9137,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,500  00,500 00,0,0.0,True,True,True,0.8428,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,A/DATA,Casuality loss,Casuality loss,0,0.0,True,True,True,0.9505,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,500  00,500 00,0,0.0,True,True,True,0.8428,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,954  75,954 75 78196 23 81615 7320 160766 70,0,0.0,True,True,True,0.9695,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,78196  23,954 75 78196 23 81615 7320 160766 70,0,0.0,True,True,True,0.9695,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,81615  73,954 75 78196 23 81615 7320 160766 70,0,0.0,True,True,False,0.9695,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,160766  70,954 75 78196 23 81615 7320 160766 70,0,0.0,True,True,True,0.9695,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,5926  89,5926 89 6048 40 6897 1221 18872 41,0,0.0,True,True,True,0.9776,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,6048  40,5926 89 6048 40 6897 1221 18872 41,0,0.0,True,True,True,0.9776,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,6897  12,5926 89 6048 40 6897 1221 18872 41,0,0.0,True,True,False,0.9776,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,18872  41,5926 89 6048 40 6897 1221 18872 41,0,0.0,True,True,True,0.9776,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,6881  64,6881 6484244 6788512 84,0,0.0,True,True,False,0.9493,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,84244  62,6881 6484244 6788512 84,1,0.1429,False,True,False,0.9493,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,88512  84,6881 6484244 6788512 84,0,0.0,True,True,False,0.9493,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-6881  64,6881 6484244 6788512 84,0,0.0,True,True,False,0.9493,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-76583  5,-6881 641-76583 582222,0,0.0,True,True,False,0.9489,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-82222  5,-6881 641-76583 582222,1,0.1667,False,True,False,0.9489,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-5298  86,24 -5298 86-19/15 89-35355,0,0.0,True,True,True,0.9337,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-19145  89,24 -5298 86-19/15 89-35355,1,0.1429,False,True,False,0.9337,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-35355,24 -5298 86-19/15 89-35355,0,0.0,True,True,False,0.9337,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9987,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,FU/DATA,225488,26 (225488),0,0.0,True,True,True,0.9461,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-225488  23,-22548823,0,0.0,True,True,False,0.9998,277.13
+sd6,data\sfrs2_7\r0780\r0780_02.png,F/DATA,-225488  23,-22548823,0,0.0,True,True,False,0.9998,277.13
+sd6,data\sfrs2_2\r0233\r0233_08.png,I/DATA,"29,357","29,357",0,0.0,True,True,True,0.9617,257.3
+sd6,data\sfrs2_2\r0233\r0233_08.png,I/DATA,"1,290",1290,0,0.0,True,True,False,0.9958,257.3
+sd6,data\sfrs2_2\r0233\r0233_08.png,I/DATA,"29,362","29,362",0,0.0,True,True,True,0.9974,257.3
+sd6,data\sfrs2_2\r0233\r0233_08.png,I/DATA,175,175,0,0.0,True,True,True,0.9999,257.3
+sd6,data\sfrs2_2\r0233\r0233_08.png,I/DATA,163,163,0,0.0,True,True,True,0.9996,257.3
+sd6,data\sfrs2_2\r0233\r0233_08.png,I/DATA,108,1.08,0,0.0,True,True,False,0.979,257.3
+sd6,data\sfrs2_0\r0034\r0034_03.png,A/NAME,Bard N. and Bradford N. Isanti,Bard N. and Bradford N. Isanti,0,0.0,True,True,True,0.9607,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,A/SSN,A99 20 3346,A99: 20:3346,0,0.0,True,True,False,0.9432,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,A/DATA,Paine Corporation,Pane Corporation,1,0.0625,False,True,False,0.986,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,A/DATA,A19407322,A1940:7322,0,0.0,True,True,False,0.9299,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,FU/DATA,19912   -,1992,1,0.2,False,True,False,0.9883,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,FU/DATA,19912   -,1992,1,0.2,False,True,False,0.9883,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,FU/DATA,19912   -,1992,1,0.2,False,True,False,0.9883,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,F/DATA,19912   -,1992,1,0.2,False,True,False,0.9883,258.49
+sd6,data\sfrs2_0\r0034\r0034_03.png,F/DATA,25936   -,25934,1,0.2,False,True,False,0.9393,258.49
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/NAME,Whitworth P. and Surry Z. Cass,Whitworth P. and Surr' Z. Cass,1,0.0435,False,True,False,0.9581,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/SSN,A31 20 7706,A31:20:7706,0,0.0,True,True,False,0.9584,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/DATA,106 Essex Court,06 Essex Court,1,0.0769,False,True,False,0.9877,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/SSN,A37 86 1124,A37:86:1124,0,0.0,True,True,False,0.984,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/DATA,"Towner, WI 70077","Towner, W1 70077",1,0.0769,False,True,False,0.9082,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/DATA,88,8a,1,0.5,False,False,False,0.6904,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/NAME,Caldwell Newton,CaldwEll Newton,0,0.0,True,True,False,0.8665,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/SSN,A97 08 1904,A97:08:1904Niece,0,0.0,True,True,False,0.9887,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/DATA,Niece,A97:08:1904Niece,0,0.0,True,True,False,0.9887,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,I/DATA,10,10,0,0.0,True,True,True,0.9974,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/NAME,Clemson Knox,Ctemson knox,1,0.0909,False,True,False,0.8544,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/SSN,A75 86 5580,A75:86:5580M0-LAW,0,0.0,True,True,False,0.9712,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,A/DATA,Mo-Law,A75:86:5580M0-LAW,1,0.2,False,True,False,0.9712,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,I/DATA,12,12,0,0.0,True,True,True,0.9992,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,F/DATA,"46,824  93","46,824/93",0,0.0,True,True,False,0.935,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,F/DATA,"46,824  93","46,824/93",0,0.0,True,True,False,0.935,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.9998,327.56
+sd6,data\sfrs2_0\r0004\r0004_00.png,F/DATA,"46,824  93","46,824/93",0,0.0,True,True,False,0.935,327.56
+sd6,data\sfrs2_1\r0102\r0102_06.png,A/NAME,Baylor F. Banks,Baylor F. Banks,0,0.0,True,True,True,0.9779,220.79
+sd6,data\sfrs2_1\r0102\r0102_06.png,A/SSN,A71 64 7106,A21:64:7106,1,0.1111,False,True,False,0.9555,220.79
+sd6,data\sfrs2_1\r0102\r0102_06.png,F/DATA,45000," You did not have wages (subject to social security or railroad retirement tax) of $45,000 or more.",0,0.0,True,True,True,0.9904,220.79
+sd6,data\sfrs2_8\r0852\r0852_02.png,A/NAME,Millikin C. & Stephens A. Antrim,milikinc& StTePhensA.Antrim,2,0.0833,False,True,False,0.9124,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,A/SSN,A19 80 7180,A19:80:7180,0,0.0,True,True,False,0.9493,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,23  82,"3 Multiply the amount on Form 1040, line 32, by 7.5% (.075)",2,0.5,False,False,False,0.9835,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,23  82,"3 Multiply the amount on Form 1040, line 32, by 7.5% (.075)",2,0.5,False,False,False,0.9835,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.7687,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.7687,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.7687,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,10690  23,1069023,0,0.0,True,True,False,0.9947,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,10690  23,1069023,0,0.0,True,True,False,0.9947,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,A/DATA,Low vis,(Schedule B Is on back),3,0.5,False,False,False,0.9957,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,A/DATA,ion tv,iontv,0,0.0,True,True,False,0.8146,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.7687,277.7
+sd6,data\sfrs2_8\r0852\r0852_02.png,F/DATA,10714  05,107/415,2,0.2857,False,False,False,0.8713,277.7
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/NAME,Palomar O. & Norwich K. Dooley,Pal omar 0.& Norwich k. Dodey,3,0.1364,False,True,False,0.9177,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/SSN,A55 00 3340,955:00:3340,1,0.1111,False,True,False,0.9329,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/DATA,"building on L Street, Was",buildiNg onL Street Wa,1,0.05,False,True,False,0.836,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,2234  83,223483,0,0.0,True,True,False,0.9977,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,2234  83,223483,0,0.0,True,True,False,0.9977,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,4722  56,472256,0,0.0,True,True,False,0.9995,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,964  98,96498,0,0.0,True,True,False,0.9997,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,5276  29,5276 29,0,0.0,True,True,True,0.9343,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,760  61,760,2,0.4,False,False,False,0.9999,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,897  54,897 54,0,0.0,True,True,True,0.8985,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,4803  97,4803/97,0,0.0,True,True,False,0.9266,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,998  53,99853,0,0.0,True,True,False,0.9998,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,1262  64,126264,0,0.0,True,True,False,0.9991,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,39639  30,39639 30,0,0.0,True,True,True,0.9717,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/DATA,Shipwreck,"(From rents, royaltles, partnerships, estates, trusts, REMICs, etc.)",4,0.4444,False,False,False,0.9981,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,500  00,50000,0,0.0,True,True,False,1.0,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/DATA,Cleaning,8 Cleaning and maintenance,0,0.0,True,True,True,0.9802,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/DATA,Uniforms,UL nif oros,2,0.25,False,False,False,0.7593,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,454  79,45479,0,0.0,True,True,False,0.9989,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,A/DATA,Unsalable produc,Unsalable Produc,0,0.0,True,True,False,0.9459,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,310  34,310 34,0,0.0,True,True,True,0.9624,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,60591  55,20 60591 55,0,0.0,True,True,True,0.9334,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,60591  55,20 60591 55,0,0.0,True,True,True,0.9334,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,6468  45,646845,0,0.0,True,True,False,0.9906,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,5480  12,548012211/94857,0,0.0,True,True,False,0.9657,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,11948  57,548012211/94857,0,0.0,True,True,False,0.9657,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,67060  00,67060,2,0.2857,False,False,False,0.9995,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,5480  12,548012211/94857,0,0.0,True,True,False,0.9657,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,-64825,-64825,0,0.0,True,True,True,0.9891,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,-5480  12,548012211/94857,0,0.0,True,True,False,0.9657,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,-42136  3,-421363,0,0.0,True,True,False,0.9753,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,-2849  66,000-2849,2,0.3333,False,False,False,0.997,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9354,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,FU/DATA,115291  3,-11529130,0,0.0,True,True,False,0.9806,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,-115291  30,-11529130,0,0.0,True,True,False,0.9806,275.41
+sd6,data\sfrs2_4\r0480\r0480_04.png,F/DATA,-115291  30,-11529130,0,0.0,True,True,False,0.9806,275.41
+sd6,data\sfrs2_7\r0729\r0729_02.png,A/NAME,Pfeiffer S. & Chowan S. Mason,PFeifferS & Chowan S. Mason,0,0.0,True,True,False,0.9072,274.2
+sd6,data\sfrs2_7\r0729\r0729_02.png,A/SSN,A17 26 9560,A17:26:9560,0,0.0,True,True,False,0.9939,274.2
+sd6,data\sfrs2_7\r0729\r0729_02.png,F/DATA,509  80,50980,0,0.0,True,True,False,0.9998,274.2
+sd6,data\sfrs2_7\r0729\r0729_02.png,F/DATA,509  80,50980,0,0.0,True,True,False,0.9998,274.2
+sd6,data\sfrs2_7\r0729\r0729_02.png,F/DATA,509  80,50980,0,0.0,True,True,False,0.9998,274.2
+sd6,data\sfrs2_2\r0295\r0295_04.png,A/NAME,Whitworth P. and Surry Z. Cass,WhitworthP.And SurryZ.CAss,0,0.0,True,True,False,0.8681,225.03
+sd6,data\sfrs2_2\r0295\r0295_04.png,A/SSN,A71 06 9500,A71:06:9500,0,0.0,True,True,False,0.9962,225.03
+sd6,data\sfrs2_2\r0295\r0295_04.png,F/DATA,1875  44,187544,0,0.0,True,True,False,0.9994,225.03
+sd6,data\sfrs2_2\r0295\r0295_04.png,F/DATA,1875  44,187544,0,0.0,True,True,False,0.9994,225.03
+sd6,data\sfrs2_2\r0295\r0295_04.png,F/DATA,1875  44,187544,0,0.0,True,True,False,0.9994,225.03
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,41883  45,H1883 45,1,0.1429,False,True,False,0.8548,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,1340  25,34025,1,0.1667,False,True,False,0.8799,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,40543  20,4054320,0,0.0,True,True,False,0.9836,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,4203  94,4223194,2,0.3333,False,False,False,0.9,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,36339  26,36339 D6,1,0.1429,False,True,False,0.9072,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,631  93,63193,0,0.0,True,True,False,0.9834,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,1512  02,15-12 b2,1,0.1667,False,True,False,0.8995,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,2143  95,214395,0,0.0,True,True,False,0.999,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.8567,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,2143  95,214395,0,0.0,True,True,False,0.999,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,357  20,357 D0,1,0.2,False,True,False,0.8687,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,2501  15,25015,1,0.1667,False,True,False,0.9728,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,7162  00,7162.60,1,0.1667,False,True,False,0.7555,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,7162  00,7162.60,1,0.1667,False,True,False,0.7555,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,4660  85,34025,3,0.5,False,False,False,0.8799,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,512  69,15-12 b2,2,0.4,False,False,False,0.8995,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,F/DATA,4148  16,4148116,1,0.1667,False,True,False,0.9958,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,"Jan. 1, 1","Caution: If under age 14 and you have more than $1,000 of investment income, check here",2,0.4,False,False,False,0.9963,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,human factors enginee,"Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and",11,0.5789,False,False,False,0.9974,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,2/4/88,2 4 88usedcarsalesman,0,0.0,True,True,False,0.9444,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,used car salesman,2 4 88usedcarsalesman,0,0.0,True,True,False,0.9444,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,"Jan. 1,","Caution: If under age 14 and you have more than $1,000 of investment income, check here",1,0.25,False,False,False,0.9963,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/SSN,A77 46 1344,A77461344,0,0.0,True,True,False,0.9967,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,Kendall Enterprises,KendallEnterPrises,0,0.0,True,True,False,0.9254,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,A5 7003582,A5:7003582,0,0.0,True,True,False,0.9454,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,"861 Shannon Avenue, Tula",6l ShonnoN Avenue.Tu lal ziP0d8904,3,0.15,False,True,False,0.757,326.88
+sd6,data\sfrs2_6\r0653\r0653_01.png,A/DATA,89047,6l ShonnoN Avenue.Tu lal ziP0d8904,1,0.2,False,True,False,0.757,326.88
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,2052,2052,0,0.0,True,True,True,0.9997,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,29040,29040,0,0.0,True,True,True,0.9939,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,26704,26704,0,0.0,True,True,True,0.9894,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,56850,56850,0,0.0,True,True,True,0.9996,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,2686,2686,0,0.0,True,True,True,0.9974,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,1635,1635,0,0.0,True,True,True,0.9995,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,63,62,1,0.5,False,False,False,0.972,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,252,2052,1,0.3333,False,False,False,0.9997,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,160,160,0,0.0,True,True,True,0.9997,258.03
+sd6,data\sfrs2_0\r0021\r0021_06.png,I/DATA,127,127,0,0.0,True,True,True,0.9989,258.03
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,48166   -,48166,0,0.0,True,True,True,0.9107,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,48166   -,48166,0,0.0,True,True,True,0.9107,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,307   -,37,1,0.3333,False,False,False,1.0,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,47859   -,47859,0,0.0,True,True,True,0.9887,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,2459   -,2459,0,0.0,True,True,True,0.9998,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,2626   -,2624,1,0.25,False,False,False,0.9241,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,5085   -,5085,0,0.0,True,True,True,0.9999,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,5085   -,5085,0,0.0,True,True,True,0.9999,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,5085   -,5085,0,0.0,True,True,True,0.9999,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,6762   -,6762,0,0.0,True,True,True,0.9989,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,6762   -,6762,0,0.0,True,True,True,0.9989,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,1677   -,48166,2,0.5,False,False,False,0.9107,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,922   -,32,2,0.6667,False,False,False,1.0,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,F/DATA,754   -,754,0,0.0,True,True,True,0.998,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,"April 15, 1",April 15. IAdministrator,1,0.125,False,True,False,0.9297,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,administrator,April 15. IAdministrator,0,0.0,True,True,False,0.9297,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,"Feb. 2, 198",Feb. 2. 19 oMPuten PRo9RaMmeR,1,0.1429,False,True,False,0.854,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,computer programmer,Feb. 2. 19 oMPuten PRo9RaMmeR,3,0.1667,False,True,False,0.854,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,"April 15, 1",April 15. IAdministrator,1,0.125,False,True,False,0.9297,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/SSN,A77 46 1344,"Caution: If under age 14 and you have more than $1,O00 of investment income, check here",6,0.6667,False,False,False,0.9888,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,Pioneer Ltd.,PloneerLtd.,1,0.1,False,True,False,0.9708,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,A9 9269320,2624,6,0.6667,False,False,False,0.9241,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,"03326 Stokes Court, Shannon, CO","03326 Stokes Court, Shannon, Cd",1,0.04,False,True,False,0.938,331.48
+sd6,data\sfrs2_0\r0080\r0080_01.png,A/DATA,20815,ZIP code20815,0,0.0,True,True,False,0.9329,331.48
+sd6,data\sfrs2_3\r0302\r0302_04.png,A/NAME,Kendall V. and Tyler H. Cass,Kendall V. and Tyler H. Cass,0,0.0,True,True,True,0.9681,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,A/SSN,A57 60 5368,A57:60:5368,0,0.0,True,True,False,0.999,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,F/DATA,1853  64,185364,0,0.0,True,True,False,0.9998,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,FU/DATA,0  00,000,0,0.0,True,True,False,0.9998,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9998,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,F/DATA,0  00,000,0,0.0,True,True,False,0.9998,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,F/DATA,950  00,95000,0,0.0,True,True,False,0.9997,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,F/DATA,10346  00,10346 00,0,0.0,True,True,True,0.9311,233.43
+sd6,data\sfrs2_3\r0302\r0302_04.png,F/DATA,11296  00,1296/00,1,0.1429,False,True,False,0.9706,233.43
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/NAME,Brainerd A. & Erskine W. Mitchell,Brainerd A. & Erskine w. Mitchel,1,0.04,False,True,False,0.9536,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/SSN,A73 42 5300,A73:425300,0,0.0,True,True,False,0.9832,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Caldwell V. and Marian V. Fergus,Calawell V. and Manian V Fergus,2,0.08,False,True,False,0.943,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$8556,$8556,0,0.0,True,True,True,0.8778,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Carthage Bank,2 Other interest income (list name of payer)CArthaTe. Ba,3,0.25,False,False,False,0.9138,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$2981,$298,1,0.25,False,False,False,0.9401,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Stonehill Trust,Stonehill Trust,0,0.0,True,True,True,0.9584,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$3406,$3406,0,0.0,True,True,True,0.9208,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Mercer Bank,Mercer Bank,0,0.0,True,True,True,0.9901,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$1515,$1515,0,0.0,True,True,True,0.992,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Glendale Co. Inc.,6lendale Ca Inc,2,0.1538,False,True,False,0.8865,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$4054,$4054,0,0.0,True,True,True,0.9979,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Cooke Credit Union,Cooke Credit union,0,0.0,True,True,False,0.9404,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$1576,$157L,1,0.25,False,False,False,0.9057,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Cooke Credit Union,Cooke Credit union,0,0.0,True,True,False,0.9404,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$1449,$1449,0,0.0,True,True,True,0.9374,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Newberry Trust,Stonehill Trust,6,0.4615,False,False,False,0.9584,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$2788,52788,0,0.0,True,True,False,0.9732,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,A/DATA,Lincoln Bank,Licalw Bank,3,0.2727,False,False,False,0.8095,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$683,5683,1,0.3333,False,False,False,0.9918,265.24
+sd6,data\sfrs2_4\r0481\r0481_02.png,F/DATA,$27011,$270,2,0.4,False,False,False,0.862,265.24
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/NAME,Whitworth P. and Surry Z. Cass,Whir wortn P. anD Surry Z. Cass,2,0.087,False,True,False,0.9288,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/SSN,A37  86  1124,A37 86 1124,0,0.0,True,True,True,0.9466,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,Combine,ComBine,0,0.0,True,True,False,0.998,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,Dock,iDock,0,0.0,True,True,False,0.9048,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,"Jan. 1, 1988","Jan.1, 1988",0,0.0,True,True,False,0.9525,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,14222.00,4222.00,1,0.1429,False,True,False,0.9387,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,0.00,0.00,0,0.0,True,True,True,0.9955,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,Plotters,Plozters,1,0.125,False,True,False,0.9476,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,1/1/88,1988,1,0.25,False,False,False,1.0,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,4484.69,448469,0,0.0,True,True,False,0.998,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,10000.00,10000.00,0,0.0,True,True,True,0.9954,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,5343.78,5343.78,0,0.0,True,True,True,0.9606,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,10000.00,10000.00,0,0.0,True,True,True,0.9954,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,10000.00,10000.00,0,0.0,True,True,True,0.9954,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,1.00,1.00,0,0.0,True,True,True,0.9993,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,"SL, 1/","SL,1",0,0.0,True,True,False,0.81,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,9614.00,9614.00,0,0.0,True,True,True,0.9818,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,36616.35,36616.35,0,0.0,True,True,True,0.9638,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,I/DATA,36,36,0,0.0,True,True,True,0.9997,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,"SL, 1/2",SL、1/2,0,0.0,True,True,False,0.825,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,751.66,751.66,0,0.0,True,True,True,0.9993,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,1/1/88,1988,1,0.25,False,False,False,1.0,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,1.00,1.00,0,0.0,True,True,True,0.9993,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,"DDB,",DDB,0,0.0,True,True,False,0.9864,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,0.00,0.00,0,0.0,True,True,True,0.9955,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,78904.00,78904.00,0,0.0,True,True,True,0.9296,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,1527.66,1527.66,0,0.0,True,True,True,0.9992,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,100797.31,100797.31,0,0.0,True,True,True,0.9994,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,69550.15,69550.15,0,0.0,True,True,True,0.9949,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,grain/mill equipt,grainmileaipt H1/88,3,0.2,False,True,False,0.7948,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,1/1/88,1988,1,0.25,False,False,False,1.0,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,1.00,1.00,0,0.0,True,True,True,0.9993,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,174,174,0,0.0,True,True,True,0.9842,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,I/DATA,83,83,0,0.0,True,True,True,0.9996,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,36894.00,56894.00,1,0.1429,False,True,False,0.9528,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,palletized conta,Pacletizedconkanuary,2,0.1333,False,True,False,0.8483,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,January,Pacletizedconkanuary,1,0.1429,False,True,False,0.8483,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,111798.00,11798.00,1,0.125,False,True,False,0.9149,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,A/DATA,291,291,0,0.0,True,True,True,0.9991,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,I/DATA,85,85,0,0.0,True,True,True,0.9998,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,1.00,1.00,0,0.0,True,True,True,0.9993,258.12
+sd6,data\sfrs2_6\r0649\r0649_05.png,FP/DATA,36895.00,36895.00,0,0.0,True,True,True,0.9995,258.12
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,4336,4338,1,0.25,False,False,False,0.8595,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,6902,6902,0,0.0,True,True,True,1.0,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,6902,6902,0,0.0,True,True,True,1.0,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,6902,6902,0,0.0,True,True,True,1.0,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,6902,6902,0,0.0,True,True,True,1.0,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,3360,3360,0,0.0,True,True,True,0.9999,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,F/DATA,3360,3360,0,0.0,True,True,True,0.9999,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,1/1/88,111188,0,0.0,True,True,False,0.9096,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,computer programmer,computer PRosrammeR,1,0.0556,False,True,False,0.9542,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,2/4/88,2/488,0,0.0,True,True,False,0.9956,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,used car salesman,used car salesman,0,0.0,True,True,True,0.9607,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,"Feb. 2, 1",if Form 2210 (2210F) is attached. See page 21.,2,0.4,False,False,False,0.9944,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/SSN,A79 82 9524,Credit for child and dependent care expenses (attach Form 2441),6,0.6667,False,False,False,1.0,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,Endicott Enterprises,Endicott Enterprises,0,0.0,True,True,True,0.9539,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,A1 7885924,Form 1040 (1988),6,0.6667,False,False,False,0.9939,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,"962 Lucas Way, Chase, UT"," If someone (such as your parent) can claim you as a dependent, check here",12,0.6667,False,False,False,0.9934,315.43
+sd6,data\sfrs2_1\r0159\r0159_01.png,A/DATA,33140,33/40,1,0.2,False,True,False,0.9666,315.43
+sd6,data\sfrs2_3\r0367\r0367_02.png,A/NAME,Brainerd A. & Erskine W. Mitchell,BPaimerd A. & Erskine W. Mitchell,2,0.08,False,True,False,0.9348,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,A/SSN,A15 26 3126,A15: 26:3/26,1,0.1111,False,True,False,0.9271,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,0  00,10,2,0.6667,False,False,False,1.0,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,0  00,10,2,0.6667,False,False,False,1.0,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,A/DATA,Chaffey Church,Chaffey church,0,0.0,True,True,False,0.9614,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,A/DATA,Training classes,etc.). List type and amount  T Yaiming claSses,2,0.1333,False,True,False,0.9024,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,30  65,3065,0,0.0,True,True,False,0.9987,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,30  65,3065,0,0.0,True,True,False,0.9987,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,0  61,0.61,0,0.0,True,True,False,0.7072,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,30  04,3004,0,0.0,True,True,True,0.9992,279.04
+sd6,data\sfrs2_3\r0367\r0367_02.png,F/DATA,30  04,3004,0,0.0,True,True,True,0.9992,279.04
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/NAME,Spelman S. & Purdue W. Hunt,SPelmaS. & Purdue . Hunt,2,0.1053,False,True,False,0.8868,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/SSN,A99 26 9320,A99:26:9320,0,0.0,True,True,False,0.9896,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/DATA,695 Lawrence Lane,695 Laurence Lane,1,0.0667,False,True,False,0.9811,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/SSN,A11 84 9586,All:84:9586,2,0.2222,False,False,False,0.933,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/DATA,"Calhoun, UT 58017",Calhoun wT 58017,1,0.0714,False,True,False,0.8865,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/NAME,Paine Teton,ParmeTeton,2,0.2,False,True,False,0.9459,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/SSN,A73 60 9902,A73:009901Br LaW,2,0.2222,False,False,False,0.7985,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/DATA,Br-Law,A73:009901Br LaW,0,0.0,True,True,False,0.7985,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,F/DATA,48166,48166,0,0.0,True,True,True,0.8977,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,F/DATA,5140,5740,1,0.25,False,False,False,0.8843,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,A/DATA,Below mkt loan in,Below mkt Loan in,0,0.0,True,True,False,0.9634,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,F/DATA,1397,1397,0,0.0,True,True,True,0.9599,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,F/DATA,54703,54703,0,0.0,True,True,True,0.9985,325.55
+sd6,data\sfrs2_8\r0831\r0831_00.png,F/DATA,54703,54703,0,0.0,True,True,True,0.9985,325.55
+sd6,data\sfrs2_4\r0497\r0497_03.png,A/NAME,Alfred X. and Fullerton N. Kent,AlfreD X.and FullerTonN.Kent,0,0.0,True,True,False,0.9332,249.31
+sd6,data\sfrs2_4\r0497\r0497_03.png,A/SSN,A59 22 1320,A59:22:1320,0,0.0,True,True,False,0.9965,249.31
+sd6,data\sfrs2_4\r0497\r0497_03.png,A/DATA,Peru,PEru,0,0.0,True,True,False,0.9162,249.31
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/NAME,Lamar F. and Chapman X. Crockett,LAmach F. and ChapmAN X. Crockett,2,0.08,False,True,False,0.8973,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/SSN,A97 20 3760,A97:20:3760,0,0.0,True,True,False,0.9596,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,"farm in Lexington, Va.",of 14 days or 10% of the total days rented at fair rental value,9,0.5294,False,False,False,0.9945,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,house at Bethany Beach,house At Bet Hay Beach,1,0.0526,False,True,False,0.9516,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,shack in Rocky Mountains,Property c Ahcack In RocKy MoUnt AIN's,2,0.0952,False,True,False,0.8702,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,14236,114236,0,0.0,True,True,True,0.9273,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,14236,114236,0,0.0,True,True,True,0.9273,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,11110,11110,0,0.0,True,True,True,0.8726,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,11110,11110,0,0.0,True,True,True,0.8726,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,11495,11495,0,0.0,True,True,True,0.9995,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,7461,7461,0,0.0,True,True,True,0.9975,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,13998,13998,0,0.0,True,True,True,0.9998,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,4159,4159,0,0.0,True,True,True,0.9854,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,2563,A97:20:3760,2,0.5,False,False,False,0.9596,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,1481,1481,0,0.0,True,True,True,0.9994,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,4464,4464,0,0.0,True,True,True,0.9994,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,2432,A97:20:3760,2,0.5,False,False,False,0.9596,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,3762,3762,0,0.0,True,True,True,0.9998,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,5190,5190,0,0.0,True,True,True,0.9998,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,6900,6900,0,0.0,True,True,True,0.9998,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,1781,1781,0,0.0,True,True,True,0.9981,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,2451,24 (01630,1,0.25,False,False,False,0.9152,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,8594,OMB No. 1545-0074,2,0.5,False,False,False,0.9994,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,Unsalable,19 otter lis) UnsAlzz Ble,2,0.2222,False,False,False,0.7946,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,121,11,1,0.3333,False,False,False,0.9997,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,466,466,0,0.0,True,True,True,0.9963,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,Heating,8 Cleaning and maintenance,2,0.2857,False,False,False,0.9996,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,83,83,0,0.0,True,True,True,0.9996,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,500,500,0,0.0,True,True,True,0.9999,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,Display case,ISPLAY caSe,1,0.0909,False,True,False,0.8878,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,500,500,0,0.0,True,True,True,0.9999,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,A/DATA,Custom duties,Customdutles,1,0.0833,False,True,False,0.983,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,34207,2034207,0,0.0,True,True,True,0.9986,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,43733,43733,0,0.0,True,True,True,0.9992,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,466,466,0,0.0,True,True,True,0.9963,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,78408,78408,0,0.0,True,True,True,0.9976,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,6396,6396,0,0.0,True,True,True,0.9999,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,6396,6396,0,0.0,True,True,True,0.9999,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,34207,2034207,0,0.0,True,True,True,0.9986,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,50130,50130,0,0.0,True,True,True,0.9655,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,466,466,0,0.0,True,True,True,0.9963,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(34207,2034207,0,0.0,True,True,False,0.9986,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(24783,(24783,0,0.0,True,True,True,0.9986,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(466     ),466,0,0.0,True,True,False,0.9963,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(11630,24 (01630,1,0.2,False,True,False,0.9152,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(20570,(20570,0,0.0,True,True,True,0.9402,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,FU/DATA,91658,26 191658,0,0.0,True,True,True,0.9603,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(91658     ),26 191658,0,0.0,True,True,False,0.9603,273.9
+sd6,data\sfrs2_7\r0713\r0713_05.png,F/DATA,(91658     ),26 191658,0,0.0,True,True,False,0.9603,273.9
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/NAME,Hanover Q. & Alfred G. Kane,Hanover Q. & Aifred G. Kane,1,0.0526,False,True,False,0.9589,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/SSN,A15 82 5348,A15: 815348,1,0.1111,False,True,False,0.9092,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,Interior Decorator,bnterior Decorator,1,0.0588,False,True,False,0.9373,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,0075,(from Part V) →| 0| 0|7|5),0,0.0,True,True,False,0.82,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,"Pioneer Ltd., 14011 Ozark Lane, Ozark, WA 7",c Business name and address Pioneer.L.t.d. HOn.OzanK.Lane. Ozerk WA..7,7,0.2188,False,False,False,0.8232,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,A73425300,A|7:3|4|2|5|3|0|0|,0,0.0,True,True,False,0.9146,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,Installment cash,(3) Other (specify).S.tallment. cn.sh.,3,0.2,False,True,False,0.8842,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,30264,30264,0,0.0,True,True,True,0.9981,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,30264,30264,0,0.0,True,True,True,0.9981,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,30264,30264,0,0.0,True,True,True,0.9981,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,1288,1288,0,0.0,True,True,True,0.9831,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,31552,3552,1,0.2,False,True,False,0.9997,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,4962,4967,1,0.25,False,False,False,0.8554,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,64,64,0,0.0,True,True,True,0.9995,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,1070,1070,0,0.0,True,True,True,0.9829,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,8798,8798,0,0.0,True,True,True,0.8918,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,8354,8354,0,0.0,True,True,True,0.9993,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,1289,1289,0,0.0,True,True,True,0.9978,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,4464,4461,1,0.25,False,False,False,0.8448,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,991,9,2,0.6667,False,False,False,0.9979,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,390,390,0,0.0,True,True,True,0.9999,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,823,823,0,0.0,True,True,True,0.8588,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,4190,4190,0,0.0,True,True,True,0.9697,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,1744,744,1,0.25,False,False,False,0.9722,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,4132,4132,0,0.0,True,True,True,0.991,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,5499,5499,0,0.0,True,True,True,0.9989,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,969,969,0,0.0,True,True,True,0.9991,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,193,193,0,0.0,True,True,True,0.9998,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,775,775,0,0.0,True,True,True,0.9967,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,1218,1218,0,0.0,True,True,True,0.9939,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,27132,27132,0,0.0,True,True,True,0.9993,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,27132,27132,0,0.0,True,True,True,0.9993,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,Burglar alarm,Burglar alarm.,0,0.0,True,True,True,0.9891,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,A/DATA,Rebates,Rebares.,1,0.1429,False,True,False,0.9995,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,290,290,0,0.0,True,True,True,0.9999,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,76191,7619,1,0.2,False,True,False,0.9484,292.62
+sd6,data\sfrs2_6\r0697\r0697_02.png,F/DATA,(44638     ),(44638,0,0.0,True,True,False,0.9559,292.62
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/NAME,Alfred X. and Fullerton N. Kent,Alfred X. and Fullerton N. Kent,0,0.0,True,True,True,0.955,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/SSN,A73  28  5386,A73 28 5386,0,0.0,True,True,True,0.9845,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,Planter,Planter,0,0.0,True,True,True,0.8567,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,Tractor,17RactoR,1,0.1429,False,True,False,0.8649,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,2/4/88,1988,2,0.5,False,False,False,1.0,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,Dock,Dock,0,0.0,True,True,True,0.8587,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,1/1/88,1988,1,0.25,False,False,False,1.0,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,12681,12689,1,0.2,False,True,False,0.978,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,4765,4765,0,0.0,True,True,True,0.9965,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,50912,50912,0,0.0,True,True,True,0.947,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,10000,"3 Total (add lines 1 and 2, but do not enter more than $10,000)",0,0.0,True,True,True,0.9916,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,10000,"3 Total (add lines 1 and 2, but do not enter more than $10,000)",0,0.0,True,True,True,0.9916,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,51171,51171,0,0.0,True,True,True,0.902,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,"SL, 1/","SL,14",1,0.3333,False,False,False,0.8744,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,6056,4056,1,0.25,False,False,False,0.9969,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,45437,45437,0,0.0,True,True,True,0.9999,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,"SL, 1/","SL,14",1,0.3333,False,False,False,0.8744,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,9614,9614,0,0.0,True,True,True,0.9996,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,22648,22648,0,0.0,True,True,True,0.9372,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,A/DATA,"DDB,","DDB,",0,0.0,True,True,True,0.9938,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,6080,6080,0,0.0,True,True,True,1.0,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,31750,31750,0,0.0,True,True,True,0.9617,242.07
+sd6,data\sfrs2_7\r0736\r0736_08.png,FP/DATA,31115,31115,0,0.0,True,True,True,0.9918,242.07
+sd6,data\sfrs2_0\r0085\r0085_02.png,A/NAME,Endicott C. & Taylor K. Emmet,ENdicott C.& Tallor K. Emmet,1,0.0476,False,True,False,0.9556,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,A/SSN,A15 26 9524,A15: 26:9524,0,0.0,True,True,False,0.9192,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,638  01,63801,0,0.0,True,True,False,0.9997,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,638  01,63801,0,0.0,True,True,False,0.9997,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,"1,534  10",14.53410,1,0.1667,False,True,False,0.8562,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,985  69,985 69,0,0.0,True,True,True,0.9201,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,394  28,39428,0,0.0,True,True,False,0.9978,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,"1,928  38",1928 38,0,0.0,True,True,False,0.9315,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,A/DATA,Safety shoes,etc.). List type and amount  SAf et.y. Shoes.,0,0.0,True,True,False,0.9531,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,164  00,164.00,0,0.0,True,True,False,0.8449,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,164  00,164.00,0,0.0,True,True,False,0.8449,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,3  28,28,1,0.3333,False,False,False,0.9898,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,160  72,1600 72,1,0.2,False,True,False,0.7373,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,A/DATA,H/C Work,"For Paperwork Reductlon Act Notice, see Form 1040 Instructions.",2,0.3333,False,False,False,0.9965,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,A/DATA,er computer,er..comp.uter,0,0.0,True,True,False,0.8999,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,"1,010  99",1010 59,1,0.1667,False,True,False,0.8067,278.85
+sd6,data\sfrs2_0\r0085\r0085_02.png,F/DATA,"3,738  10",373810,0,0.0,True,True,False,0.9706,278.85
+sd6,data\sfrs2_2\r0258\r0258_05.png,A/NAME,Albright Y. Placer,Aebright Y. Peacer,2,0.1333,False,True,False,0.9639,287.15
+sd6,data\sfrs2_2\r0258\r0258_05.png,A/SSN,A15 84 5362,with self-employment income15:84:536,2,0.2222,False,False,False,0.9405,287.15
+sd6,data\sfrs2_2\r0258\r0258_05.png,F/DATA,45000,$45.000 00,0,0.0,True,True,False,0.9377,287.15
+sd6,data\sfrs2_2\r0258\r0258_05.png,F/DATA,1600,"B Your gross farm income² was more than $2,400 and your net farm profits² were less than $1,600; or",0,0.0,True,True,False,0.9873,287.15
+sd6,data\sfrs2_2\r0258\r0258_05.png,F/DATA,3200,"filed Form 4361, but have $400 or more of other earnings subject to self-employment tax, continue with Part I and check here.",2,0.5,False,False,False,0.9952,287.15
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,15016   -,150161,0,0.0,True,True,False,0.9074,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,21986   -,21986,0,0.0,True,True,True,0.9008,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,-6969   -,-6969,0,0.0,True,True,False,0.9863,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,3329   -,3329,0,0.0,True,True,True,0.8513,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,2947   -,2947,0,0.0,True,True,True,0.9218,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,934   -,34,1,0.3333,False,False,False,1.0,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,3881   -,3881,0,0.0,True,True,True,0.9777,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,3881   -,3881,0,0.0,True,True,True,0.9777,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,F/DATA,3881   -,3881,0,0.0,True,True,True,0.9777,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,A/DATA,February,Fehruaryinsurance salesman,1,0.125,False,True,False,0.9187,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,A/DATA,insurance salesman,Fehruaryinsurance salesman,0,0.0,True,True,False,0.9187,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,A/DATA,January 1,LanUArY Ibroker,2,0.25,False,False,False,0.8244,308.73
+sd6,data\sfrs2_5\r0561\r0561_01.png,A/DATA,broker,LanUArY Ibroker,0,0.0,True,True,False,0.8244,308.73
+sd6,data\sfrs2_1\r0146\r0146_04.png,A/DATA,lasts,last's,0,0.0,True,True,False,0.9793,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,A/DATA,Februa,Februa 48,0,0.0,True,True,True,0.9972,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,48,,2,1.0,False,False,False,,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,FP/DATA,26351.02,26351.021.00,0,0.0,True,True,False,0.9628,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,FP/DATA,1.00,108,1,0.3333,False,False,False,0.9999,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,A/DATA,"SL, 1/2",SL.1/2 56164.082827.57,0,0.0,True,True,False,0.9113,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,FP/DATA,5616.08,SL.1/2 56164.082827.57,1,0.1667,False,True,False,0.9113,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,FP/DATA,2827.57,SL.1/2 56164.082827.57,0,0.0,True,True,True,0.9113,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,FP/DATA,2827.57,SL.1/2 56164.082827.57,0,0.0,True,True,True,0.9113,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,FP/DATA,5616.08,SL.1/2 56164.082827.57,1,0.1667,False,True,False,0.9113,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,8175,SL.1/2 56164.082827.57,1,0.25,False,False,False,0.9113,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,15730,15730,0,0.0,True,True,True,0.9997,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,15237,15237,0,0.0,True,True,True,0.9997,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,15715,15715,0,0.0,True,True,True,0.967,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,2789,2789,0,0.0,True,True,True,0.9999,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,306,306,0,0.0,True,True,True,0.9999,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,230,230,0,0.0,True,True,True,1.0,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,74,74,0,0.0,True,True,True,0.999,266.26
+sd6,data\sfrs2_1\r0146\r0146_04.png,I/DATA,108,108,0,0.0,True,True,True,0.9999,266.26
+sd6,data\sfrs2_5\r0508\r0508_05.png,A/NAME,Reedley O. & Freeman C. Atoka,Reedley a. & Freeman C. Atoka,1,0.0476,False,True,False,0.9346,224.76
+sd6,data\sfrs2_5\r0508\r0508_05.png,A/SSN,A51 88 7526,A51: 88:7526,0,0.0,True,True,False,0.9551,224.76
+sd6,data\sfrs2_5\r0508\r0508_05.png,F/DATA,-1866,1866,0,0.0,True,True,False,0.9649,224.76
+sd6,data\sfrs2_5\r0508\r0508_05.png,FU/DATA,1866,1866,0,0.0,True,True,True,0.9649,224.76
+sd6,data\sfrs2_0\r0081\r0081_03.png,A/NAME,Odessa X. and Endicott B. Russell,Odessa X. and Endicot t B. Russell,0,0.0,True,True,False,0.9699,233.24
+sd6,data\sfrs2_0\r0081\r0081_03.png,A/SSN,A33 40 3540,A33: 40:3540,0,0.0,True,True,False,0.9262,233.24
+sd6,data\sfrs2_0\r0081\r0081_03.png,F/DATA,440,440,0,0.0,True,True,True,0.9988,233.24
+sd6,data\sfrs2_0\r0081\r0081_03.png,F/DATA,14170,14170,0,0.0,True,True,True,0.9994,233.24
+sd6,data\sfrs2_0\r0081\r0081_03.png,F/DATA,14611,14611,0,0.0,True,True,True,0.9987,233.24
+sd6,data\sfrs2_0\r0081\r0081_03.png,F/DATA,14611,14611,0,0.0,True,True,True,0.9987,233.24
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/NAME,Albright Y. & Crowder U. Stone,Albelght Y.8 Crowdee U. Srone,5,0.2273,False,False,False,0.8868,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/SSN,A75 86 5580,475:86:5580,1,0.1111,False,True,False,0.9277,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/DATA,14011 Ozark Lane,140l1 OzarK Lane,1,0.0714,False,True,False,0.959,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/SSN,A15 82 5348,A15:82:5348,0,0.0,True,True,False,0.9771,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/DATA,"Kay, CT 09328","Ka4, CT 09328",1,0.1,False,True,False,0.9581,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/NAME,Rowan Major,Rowan MaJor A59:20:1122S+PBrd,0,0.0,True,True,False,0.8367,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/SSN,A59 20 1122,Rowan MaJor A59:20:1122S+PBrd,0,0.0,True,True,False,0.8367,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/DATA,StpBro,Rowan MaJor A59:20:1122S+PBrd,2,0.3333,False,False,False,0.8367,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/NAME,Hiram Sterling,Hiram Sterling,0,0.0,True,True,True,0.9471,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/SSN,A95 26 394,A95:26394|St0S1$,0,0.0,True,True,False,0.9098,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/DATA,StpSis,"Your first name and initial (if joint return, also give spouse's name and initial)",3,0.5,False,False,False,0.9896,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/NAME,Mitchell Nye,mixchele Nye,2,0.1818,False,True,False,0.7893,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/SSN,A33 02 558,A33:02:5585tPFa,0,0.0,True,True,False,0.9357,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,A/DATA,StpFa,A33:02:5585tPFa,1,0.2,False,True,False,0.9357,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,F/DATA,12583  60,12583/60,0,0.0,True,True,True,0.9442,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,F/DATA,12583  60,12583/60,0,0.0,True,True,True,0.9442,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,F/DATA,0  00,00,1,0.3333,False,False,False,0.9995,329.51
+sd6,data\sfrs2_6\r0625\r0625_00.png,F/DATA,12583  60,12583/60,0,0.0,True,True,True,0.9442,329.51
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,48166,48166,0,0.0,True,True,True,0.9967,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,48166,48166,0,0.0,True,True,True,0.9967,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,4358,4358,0,0.0,True,True,True,1.0,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,43807,43807,0,0.0,True,True,True,0.9999,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,8756,8756,0,0.0,True,True,True,0.9999,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,2626,2626,0,0.0,True,True,True,0.881,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,11382,11382,0,0.0,True,True,True,0.9914,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,11382,11382,0,0.0,True,True,True,0.9914,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,11382,11382,0,0.0,True,True,True,0.9914,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,5552,5552,0,0.0,True,True,True,0.9998,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,F/DATA,5552,5552,0,0.0,True,True,True,0.9998,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,February 2,FebruarY adrowser,1,0.1111,False,True,False,0.9733,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,drowser,FebruarY adrowser,0,0.0,True,True,False,0.9733,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,4/15/88,9115/88,1,0.2,False,True,False,0.9353,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,magician,maican,2,0.25,False,False,False,0.9187,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,1/1/88,1/188,0,0.0,True,True,False,0.7675,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/SSN,A95 26 3940,A95:26:3940,0,0.0,True,True,False,0.89,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,Emerson Inc.,Emerson inc,0,0.0,True,True,False,0.9656,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,A9 9269320,Aq:9269320,1,0.1111,False,True,False,0.9383,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,"20112 Stone Court, Spencer, MD","2012 st one Court, SPencer, MD",1,0.0417,False,True,False,0.9288,319.31
+sd6,data\sfrs2_2\r0261\r0261_01.png,A/DATA,50701,ZIP code 50701,0,0.0,True,True,True,0.9878,319.31
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,46858,46858,0,0.0,True,True,True,0.9005,248.97
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,5777,5777,0,0.0,True,True,True,0.9937,248.97
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,23880,23880,0,0.0,True,True,True,1.0,248.97
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,28905,28905,0,0.0,True,True,True,1.0,248.97
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,618,618,0,0.0,True,True,True,0.9998,248.97
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,12,12,0,0.0,True,True,True,0.9996,248.97
+sd6,data\sfrs2_3\r0302\r0302_07.png,I/DATA,200,200,0,0.0,True,True,True,0.9989,248.97
+sd6,data\sfrs2_8\r0816\r0816_02.png,A/NAME,Alvin H. and Averett Z. Page,Alvin H.aandi Averett ZPage,2,0.0952,False,True,False,0.8754,245.15
+sd6,data\sfrs2_8\r0816\r0816_02.png,A/SSN,A15 42 3386,A15:42:3386,0,0.0,True,True,False,0.9198,245.15
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/NAME,Bethel B. and Baker F. Vernon,Bethel B. and Baker F. Vernon,0,0.0,True,True,True,0.982,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/SSN,A59 20 1122,AS9:20:1122,1,0.1111,False,True,False,0.8934,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,beef cattle,beef cattle,0,0.0,True,True,True,0.9674,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,180,10,1,0.3333,False,False,False,0.9999,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,A17269560,OMB No. 1545-0074,6,0.6667,False,False,False,0.9983,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,19444  98,19449198,2,0.2857,False,False,False,0.9314,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,(19444  98),19449198,2,0.2857,False,False,False,0.9314,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,8236  62,AS9:20:1122,4,0.6667,False,False,False,0.8934,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,1962  00,192|00,1,0.1667,False,True,False,0.8806,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,(9246  36),(9246 36),0,0.0,True,True,True,0.8956,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,0  00,10,2,0.6667,False,False,False,0.9999,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,0  00,10,2,0.6667,False,False,False,0.9999,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,17998  00,192|00,3,0.4286,False,False,False,0.8806,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,363  67,(9246 36),2,0.4,False,False,False,0.8956,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,4452  00,OMB No. 1545-0074,2,0.3333,False,False,False,0.9983,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,0  00,10,2,0.6667,False,False,False,0.9999,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,0  00,10,2,0.6667,False,False,False,0.9999,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,247  78,(52450 86),2,0.4,False,False,False,0.9919,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,3973  25,3973 25,0,0.0,True,True,True,0.9694,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,3973  25,3973 25,0,0.0,True,True,True,0.9694,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,156  68,A11:71216191516101,2,0.4,False,False,False,0.9246,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,2730  56,3973 25,3,0.5,False,False,False,0.9694,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,2076  00,2076100,1,0.1667,False,True,False,0.9541,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,3522  00,3522100,1,0.1667,False,True,False,0.8881,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,1063  90,1063,2,0.3333,False,False,False,0.9992,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,500  00,OMB No. 1545-0074,2,0.4,False,False,False,0.9983,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,Endorser loss,Endorser loss,0,0.0,True,True,True,0.9675,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,2902  81,290281,0,0.0,True,True,False,1.0,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,Landscaping,Landseapni,3,0.2727,False,False,False,0.8991,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,1  00,10,1,0.3333,False,False,False,0.9999,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,Lighting,"Partill Farm Deductions—Cash and Accrual Method (Do not include personal or living expenses such as taxes, insurance,",3,0.375,False,False,False,0.9792,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,2702  00,27021.00,1,0.1667,False,True,False,0.9102,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,A/DATA,Employee presen,EmPloyEe Presen,0,0.0,True,True,False,0.9353,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,514  86,514 86,0,0.0,True,True,True,0.8677,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,43204  50,43204150,1,0.1429,False,True,False,0.9355,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,43204  50,43204150,1,0.1429,False,True,False,0.9355,301.56
+sd6,data\sfrs2_3\r0310\r0310_04.png,F/DATA,(52450  86),(52450 86),0,0.0,True,True,True,0.9919,301.56
