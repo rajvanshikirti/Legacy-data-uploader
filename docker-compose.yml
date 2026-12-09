@@ -1,0 +1,27 @@
+services:
+  ocr-service:
+    build:
+      context: ./ocr-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: FormOCR.Api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - ocr-service
+    ports:
+      - "5015:5015"
+    environment:
+      - OcrService__BaseUrl=http://ocr-service:8000
+      - ConnectionStrings__Default=Data Source=/app/data/formocr.db
+      - DataProtection__KeysPath=/app/data/keys
+    volumes:
+      - formocr_data:/app/data
+
+volumes:
+  formocr_data:

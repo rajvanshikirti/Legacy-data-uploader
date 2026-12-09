@@ -2,6 +2,7 @@
 using FormOCR.Api.Data;
 using FormOCR.Api.Services;
 using FormOCR.Core;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +12,13 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<FormOcrDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default") ?? "Data Source=formocr.db"));
 
-builder.Services.AddDataProtection();
+var dpBuilder = builder.Services.AddDataProtection();
+var keysPath = builder.Configuration["DataProtection:KeysPath"];
+if (!string.IsNullOrWhiteSpace(keysPath))
+{
+    Directory.CreateDirectory(keysPath);
+    dpBuilder.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+}
 builder.Services.AddScoped<FieldDiscoveryService>();
 builder.Services.AddHttpClient("IntegrationTarget", c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddHttpClient("ExternalSync", c => c.Timeout = TimeSpan.FromSeconds(30));
