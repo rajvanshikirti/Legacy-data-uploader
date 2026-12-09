@@ -3,89 +3,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FormOCR</title>
+<title>FormOCR — Industrial Document Capture</title>
 <style>
-:root{--bg:#f6f7fb;--panel:#fff;--line:#e5e7ef;--text:#1b1f2a;--muted:#6b7280;--brand:#4f46e5;--brand-d:#4338ca;--accent:#4338ca;--soft:#eef0ff;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--panel:#171a23;--line:#262b39;--text:#e6e8ef;--muted:#9aa1b2;--brand:#6366f1;--brand-d:#4f46e5;--accent:#a5b4fc;--soft:#1e2140;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;color-scheme:dark}}
+:root{
+  --shell:#000028;--shell-2:#091134;--shell-line:#1d2852;--shell-text:#eef3f8;--shell-muted:#8f9db8;
+  --bg:#edf1f5;--panel:#ffffff;--panel-2:#f6f8fa;--line:#d2dbe4;--text:#0f172a;--muted:#526173;
+  --brand:#009999;--brand-d:#007a7a;--accent:#00bedc;--accent-ink:#007780;--soft:#e2f5f6;
+  --ok:#00a86b;--warn:#e59500;--bad:#d92d20;
+  --mono:ui-monospace,"Cascadia Code","Consolas",monospace;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#060a18;--panel:#0d142c;--panel-2:#121b38;--line:#222f56;--text:#e6edf6;--muted:#8d9db8;
+    --accent-ink:#00e0d9;--soft:#082d38;
+    color-scheme:dark;
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-button,input{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:4px 10px 18px}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center}
-.nav{display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;color:var(--muted);text-align:left}
-.nav:hover{background:var(--bg)}.nav.active{background:var(--soft);color:var(--accent);font-weight:600}
-.ico svg{width:18px;height:18px;display:block}
-.status{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.status.ok .dot{background:var(--ok)}.status.bad .dot{background:var(--bad)}
-main{padding:32px;max-width:1180px;width:100%}
-h1{font-size:22px;margin:0}.sub{color:var(--muted);margin:2px 0 22px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
-.stat b{display:block;font-size:26px;line-height:1.2}.stat span{color:var(--muted);font-size:13px}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:48px 20px;text-align:center;cursor:pointer;transition:.15s}
+body{margin:0;font:13.5px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit;color:inherit}
+
+/* Top industrial bar */
+.topbar{height:52px;background:var(--shell);color:var(--shell-text);border-bottom:2px solid var(--accent);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;font-size:15px}
+.mark{width:28px;height:28px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#000028;font-weight:800;display:grid;place-items:center;border-radius:3px;font-family:var(--mono);font-size:14px}
+.brand-sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);border:1px solid var(--shell-line);background:var(--shell-2);padding:2px 8px;border-radius:2px}
+.status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:5px 10px;border:1px solid var(--shell-line);background:var(--shell-2);border-radius:3px;color:var(--shell-muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--shell-muted)}
+.status.ok{color:#8ff5d1;border-color:color-mix(in srgb,var(--ok) 45%,var(--shell-line))}.status.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.status.bad{color:#ffb4ae;border-color:color-mix(in srgb,var(--bad) 45%,var(--shell-line))}.status.bad .dot{background:var(--bad)}
+
+/* Shell layout */
+.app{display:grid;grid-template-columns:224px 1fr;min-height:calc(100vh - 52px)}
+.sidebar{background:var(--shell);color:var(--shell-text);border-right:1px solid var(--shell-line);padding:16px 0;display:flex;flex-direction:column;position:sticky;top:52px;height:calc(100vh - 52px)}
+.rail-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--shell-muted);padding:6px 18px 8px}
+.nav{display:flex;align-items:center;gap:10px;background:none;border:0;border-left:3px solid transparent;padding:11px 16px;cursor:pointer;color:var(--shell-muted);text-align:left;transition:.12s}
+.nav:hover{background:var(--shell-2);color:var(--shell-text)}
+.nav.active{background:var(--shell-2);color:#fff;border-left-color:var(--accent);font-weight:600}
+.ico svg{width:17px;height:17px;display:block}
+.rail-meta{margin-top:auto;padding:14px 18px;border-top:1px solid var(--shell-line);font-family:var(--mono);font-size:11px;color:var(--shell-muted);display:grid;gap:4px}
+.rail-meta b{color:var(--shell-text);font-weight:600}
+
+main{padding:24px 28px;max-width:1280px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:var(--accent-ink);text-transform:uppercase;margin:0 0 2px}
+h1{font-size:21px;font-weight:600;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:2px 0 18px;font-size:13px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head .sub{margin-bottom:0}
+
+/* Industrial panels & KPI strip */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--panel-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.panel-body{padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.stat{border-top:2px solid var(--brand);padding:14px 16px}
+.stat span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stat b{display:block;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Dropzone & actions */
+.drop{border:1px dashed var(--line);background:var(--panel-2);border-radius:3px;padding:36px 20px;text-align:center;cursor:pointer;transition:.15s}
 .drop:hover,.drop.over,.drop:focus-visible{border-color:var(--brand);background:var(--soft);outline:0}
-.drop .ico svg{width:34px;height:34px;color:var(--accent);margin:0 auto 8px}
-.drop strong{display:block;font-size:16px}.drop p{margin:4px 0 14px;color:var(--muted)}
+.drop .ico svg{width:30px;height:30px;color:var(--accent-ink);margin:0 auto 8px}
+.drop strong{display:block;font-size:15px;font-weight:600}.drop p{margin:4px 0 14px;color:var(--muted)}
+.drop-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.drop .chips{justify-content:center}
-.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500}
-.btn:hover{background:var(--bg)}.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-d)}
-.btn.danger{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}.btn.sm{padding:4px 10px;font-size:13px}
-.center{max-width:460px;margin:12vh auto 0;text-align:center}
-.spin{width:44px;height:44px;border:4px solid var(--line);border-top-color:var(--brand);border-radius:50%;margin:0 auto 18px;animation:s .8s linear infinite}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:2px 8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:13px;transition:.12s}
+.btn:hover{border-color:var(--brand);background:var(--panel-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn.danger{color:var(--bad)}.btn.danger:hover{border-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}.btn.sm{padding:4px 10px;font-size:12px}
+
+/* Processing */
+.center{max-width:480px;margin:10vh auto 0;text-align:center}
+.spin{width:38px;height:38px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:16px 0}
-.bar i{display:block;height:100%;width:35%;background:var(--brand);border-radius:9px;animation:b 1.2s ease-in-out infinite}
+.bar{height:4px;background:var(--line);overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--brand),var(--accent));animation:b 1.2s ease-in-out infinite}
 @keyframes b{0%{margin-left:-35%}100%{margin-left:100%}}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
-.preview{position:sticky;top:20px;padding:12px}
-.preview img,.preview iframe{width:100%;border-radius:8px;border:1px solid var(--line);display:block}.preview iframe{height:70vh}
-.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:var(--muted);font-size:13px}
-.row{display:grid;grid-template-columns:minmax(90px,2fr) 3fr 56px 28px;gap:8px;align-items:center;padding:4px 8px;border-left:3px solid transparent;border-radius:6px}
-.row.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent)}
-.row.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
-.row input{width:100%;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 8px}
-.row input:hover{border-color:var(--line)}.row input:focus{outline:0;border-color:var(--brand);background:var(--panel)}
-.row .k{color:var(--muted)}
-.badge{font-size:12px;border-radius:99px;padding:1px 8px;text-align:center;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.bad{color:var(--bad)}
-.x{background:none;border:0;color:var(--muted);cursor:pointer;padding:2px;border-radius:6px}.x:hover{color:var(--bad)}
-details{margin-top:14px}summary{cursor:pointer;color:var(--muted);padding:6px 0}
+
+/* Review workstation */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+.preview{position:sticky;top:72px}
+.preview img,.preview iframe{width:100%;border-radius:2px;border:1px solid var(--line);display:block;background:#0a0f1f}.preview iframe{height:70vh}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.row{display:grid;grid-template-columns:minmax(95px,2fr) 3fr 58px 28px;gap:8px;align-items:center;padding:4px 8px;border-left:3px solid var(--ok);background:var(--panel-2);margin-bottom:4px;border-radius:2px}
+.row.warn{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--panel))}
+.row.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.row input{width:100%;border:1px solid transparent;background:transparent;border-radius:2px;padding:5px 8px}
+.row input:hover{border-color:var(--line);background:var(--panel)}
+.row input:focus{outline:0;border-color:var(--brand);background:var(--panel)}
+.row .k{color:var(--muted);font-weight:600}
+.badge{font-family:var(--mono);font-size:11.5px;border-radius:2px;padding:2px 6px;text-align:center;background:var(--panel);color:var(--muted);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.badge.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;padding:3px;border-radius:2px}.x:hover{color:var(--bad)}
+details{margin-top:14px}summary{cursor:pointer;color:var(--muted);padding:6px 0;font-family:var(--mono);font-size:12px}
+
+/* Tables & search */
 table{width:100%;border-collapse:collapse}
-th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
-td .ico{display:inline-block;vertical-align:middle;color:var(--muted)}
-.search{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-width:240px}
-.empty{text-align:center;color:var(--muted);padding:40px 0}
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:22px;width:min(640px,92vw);max-height:80vh}
-dialog::backdrop{background:rgba(0,0,0,.45)}
+th{text-align:left;font-family:var(--mono);font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--panel-2)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+td .ico{display:inline-block;vertical-align:middle;color:var(--accent-ink);margin-right:4px}
+.mono{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.search{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:7px 12px;min-width:250px}
+.search:focus{outline:0;border-color:var(--brand)}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+.mt{margin-top:16px}
+.table-wrap{overflow-x:auto}
+.filter-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--panel-2);border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.pager-ctrl{display:flex;align-items:center;gap:8px}
+.alert-warn{padding:10px 14px;border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel));border-radius:3px;margin-bottom:14px;font-size:12.5px}
+.alert-err{padding:16px;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel));border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.link-btn{background:none;border:0;padding:0;color:var(--accent-ink);font-family:var(--mono);font-weight:600;cursor:pointer;text-decoration:underline}
+.tag-unlabeled{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:1px 5px;border-radius:2px;border:1px solid var(--line);color:var(--muted);margin-left:6px;white-space:nowrap}
+.val-cell{max-width:340px;word-break:break-word}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:3px;padding:6px 12px;cursor:pointer;font-size:12.5px;font-weight:600}
+.tab:hover{border-color:var(--brand);color:var(--text)}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.field-grid{display:grid;gap:12px}
+.field-grid label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.field-grid input,.field-grid select,.field-grid textarea{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;padding:8px 10px;font:inherit}
+.field-grid input:focus,.field-grid select:focus,.field-grid textarea:focus{outline:0;border-color:var(--brand)}
+.inline-edit{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:4px 8px;min-width:160px;font-size:12.5px}
+.src-list{display:flex;gap:6px;flex-wrap:wrap}
+.src-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel-2);border-radius:2px;padding:2px 7px;font-family:var(--mono);font-size:11px;cursor:pointer}
+.src-chip:hover{border-color:var(--brand);color:var(--accent-ink)}
+.val-list{display:grid;gap:4px;font-size:12px}
+.val-err{color:var(--bad);font-weight:600}
+.val-warn{color:var(--warn)}
+.val-ok{color:var(--ok)}
+.pre-box{background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:12px;font-family:var(--mono);font-size:11.5px;overflow:auto;max-height:55vh;white-space:pre-wrap;word-break:break-word}
+.alert-ok{padding:10px 14px;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));border-left:3px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--panel));border-radius:3px;margin-bottom:14px;font-size:12.5px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.chart-box{padding:14px 16px}
+.chart-svg{width:100%;display:block;overflow:visible}
+.era-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.era-card{border:1px solid var(--line);border-top:2px solid var(--brand);background:var(--panel-2);border-radius:3px;padding:14px}
+.era-card h3{margin:0 0 10px;font-size:14px}
+.kv-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.kv-row:last-child{border-bottom:0}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.form-grid label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.form-grid input,.form-grid select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;padding:7px 10px;font:inherit}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px}
+.sec-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--panel-2);border-radius:3px;padding:7px 10px;font-size:12.5px}
+.sec-item label{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:500}
+@media(max-width:960px){.grid-2,.era-grid{grid-template-columns:1fr}}
+
+/* Dialogs & Camera Viewfinder */
+dialog{border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:4px;background:var(--panel);color:var(--text);padding:0;width:min(680px,94vw);max-height:86vh}
+dialog::backdrop{background:rgba(0,0,40,.6)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--panel-2);border-bottom:1px solid var(--line)}
+.dlg-head h2{margin:0;font-size:15px;font-weight:600}
+.dlg-body{padding:16px;overflow:auto;max-height:calc(86vh - 54px)}
+.cam-tools{display:flex;align-items:center;gap:8px}
+.cam-select{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:3px;padding:4px 8px;font-size:12.5px;max-width:200px}
+.cam-stage{position:relative;background:#040814;border-radius:2px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center}
+.cam-stage video,.cam-stage img{width:100%;height:100%;object-fit:contain;display:block}
+.cam-guide{position:absolute;inset:7%;border:1px dashed rgba(0,190,220,.65);pointer-events:none}
+.cam-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,40,.82);border:1px solid rgba(0,190,220,.45);color:#eef3f8;font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:4px 10px;border-radius:2px;pointer-events:none;white-space:nowrap}
+.cam-msg{padding:24px;text-align:center;color:var(--muted)}
+.cam-msg p{margin:0 0 14px}
+.cam-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+
 #toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:9}
-.toast{background:var(--text);color:var(--bg);padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.toast.ok{background:var(--ok);color:#fff}.toast.bad{background:var(--bad);color:#fff}
-@media(max-width:860px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap}.brand{padding:0 10px 0 0}.status{margin:0 0 0 auto}.split{grid-template-columns:1fr}.preview{position:static}main{padding:18px}}
+.toast{background:var(--shell);color:#fff;border-left:3px solid var(--accent);padding:10px 14px;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:13px}
+.toast.ok{border-left-color:var(--ok)}.toast.bad{border-left-color:var(--bad)}
+
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;flex-direction:row;align-items:center;padding:0 10px;overflow-x:auto}
+  .rail-label,.rail-meta,.brand-sub{display:none}
+  .nav{border-left:0;border-bottom:3px solid transparent;padding:10px 12px;white-space:nowrap}
+  .nav.active{border-left-color:transparent;border-bottom-color:var(--accent)}
+  .split{grid-template-columns:1fr}.preview{position:static}
+  main{padding:16px}
+}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">F</span>
+    <span>FormOCR</span>
+    <span class="brand-sub">INDUSTRIAL CAPTURE</span>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">OCR ENGINE: CHECKING</span></div>
+</header>
+
 <div class="app">
   <aside class="sidebar">
-    <div class="brand"><span class="logo">F</span>FormOCR</div>
+    <div class="rail-label">WORKSTATION</div>
     <button class="nav active" data-view="home" id="navHome"></button>
+    <button class="nav" data-view="records" id="navRecords"></button>
+    <button class="nav" data-view="variables" id="navVariables"></button>
+    <button class="nav" data-view="integration" id="navIntegration"></button>
+    <button class="nav" data-view="integrationHistory" id="navIntegrationHistory"></button>
+    <button class="nav" data-view="analytics" id="navAnalytics"></button>
+    <button class="nav" data-view="reports" id="navReports"></button>
+    <button class="nav" data-view="reportHistory" id="navReportHistory"></button>
+    <button class="nav" data-view="predictive" id="navPredictive"></button>
+    <button class="nav" data-view="predictionHistory" id="navPredictionHistory"></button>
+    <button class="nav" data-view="dataSources" id="navDataSources"></button>
+    <button class="nav" data-view="syncJobs" id="navSyncHistory"></button>
+    <button class="nav" data-view="opcenter" id="navOpcenter"></button>
     <button class="nav" data-view="history" id="navHistory"></button>
-    <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking OCR engine…</span></div>
+    <div class="rail-meta">
+      <span>API <b>:5015</b></span>
+      <span>OCR <b>:8000 / CPU</b></span>
+      <span>STORE <b>SQLite</b></span>
+    </div>
   </aside>
   <main id="main"></main>
 </div>
+
 <div id="toasts"></div>
 <dialog id="detail"></dialog>
+<dialog id="camera"></dialog>
+<dialog id="varDialog"></dialog>
+<dialog id="intDialog"></dialog>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a==='html')e.innerHTML=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(a,v===true?'':v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
-const P={home:'M3 11l9-8 9 8M5 10v10h14V10',history:'M12 7v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18z',upload:'M12 15V4m0 0L8 8m4-4l4 4M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',file:'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',check:'M5 13l4 4L19 7'};
+const P={
+  home:'M3 11l9-8 9 8M5 10v10h14V10',
+  records:'M3 5h18v14H3zM3 10h18M9 5v14',
+  variables:'M4 7h10M18 7h2M14 4v6M4 17h4M12 17h8M8 14v6',
+  integrate:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  syncHistory:'M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8M3 3v5h5M12 7v5l3 2',
+  analytics:'M18 20V10M12 20V4M6 20v-6',
+  report:'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5',
+  folder:'M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z',
+  predictive:'M22 12h-4l-3 9L9 3l-3 9H2',
+  predHistory:'M12 8v4l3 3M21 12a9 9 0 11-9-9',
+  sources:'M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3v12c0 1.66-3.58 3-8 3s-8-1.34-8-3V6zm0 6c0 1.66 3.58 3 8 3s8-1.34 8-3',
+  syncJobs:'M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15',
+  opcenter:'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  history:'M12 7v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18z',
+  upload:'M12 15V4m0 0L8 8m4-4l4 4M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3',
+  camera:'M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2zM12 17a4 4 0 100-8 4 4 0 000 8z',
+  download:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3',
+  trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  file:'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5',
+  x:'M6 6l12 12M18 6L6 18',
+  plus:'M12 5v14M5 12h14',
+  check:'M5 13l4 4L19 7'
+};
 const ico=n=>h('span',{class:'ico',html:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`});
 const S={};
 const pct=c=>c==null?'—':Math.round(c*100)+'%';
@@ -102,44 +276,89 @@ function toast(msg,kind=''){const t=h('div',{class:'toast '+kind},msg);$('#toast
 function mount(...nodes){clearInterval(S.timer);$('#main').replaceChildren(...nodes);window.scrollTo(0,0)}
 
 // ---- shell ----
-$('#navHome').append(ico('home'),'Dashboard');
-$('#navHistory').append(ico('history'),'History');
+$('#navHome').append(ico('home'),'Acquire & Scan');
+$('#navRecords').append(ico('records'),'All Records');
+$('#navVariables').append(ico('variables'),'Dynamic Variables');
+$('#navIntegration').append(ico('integrate'),'Integration Preview');
+$('#navIntegrationHistory').append(ico('syncHistory'),'Integration History');
+$('#navAnalytics').append(ico('analytics'),'Manufacturing Analytics');
+$('#navReports').append(ico('report'),'Reports & Exports');
+$('#navReportHistory').append(ico('folder'),'Report History');
+$('#navPredictive').append(ico('predictive'),'Predictive Maintenance');
+$('#navPredictionHistory').append(ico('predHistory'),'Prediction History');
+$('#navDataSources').append(ico('sources'),'Data Sources');
+$('#navSyncHistory').append(ico('syncJobs'),'Sync History');
+$('#navOpcenter').append(ico('opcenter'),'Opcenter / MES');
+$('#navHistory').append(ico('history'),'Form Archive');
 document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.view));
-function go(v){S.abort?.abort();document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===v));v==='history'?renderHistory():renderHome()}
+function go(v){S.abort?.abort();document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===v));v==='records'?renderAllRecords():v==='variables'?renderVariables():v==='integration'?renderIntegrationPreview():v==='integrationHistory'?renderIntegrationHistory():v==='analytics'?renderAnalytics():v==='reports'?renderReportsBuilder():v==='reportHistory'?renderReportHistory():v==='predictive'?renderPredictive():v==='predictionHistory'?renderPredictionHistory():v==='dataSources'?renderDataSources():v==='syncJobs'?renderSyncHistory():v==='opcenter'?renderOpcenter():v==='history'?renderHistory():renderHome()}
 async function pollStatus(){
   let ok=false;try{ok=(await api('/health')).ocr}catch{}
   $('#status').className='status '+(ok?'ok':'bad');
-  $('#statusText').textContent=ok?'OCR engine online':'OCR engine offline';
+  $('#statusText').textContent=ok?'OCR ENGINE: ONLINE':'OCR ENGINE: OFFLINE';
+  const kpi=$('#kpiEngine');if(kpi)kpi.textContent=ok?'ONLINE':'OFFLINE';
 }
 
 // ---- dashboard ----
 function renderHome(){
-  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},b,h('span',{},label)),b]};
-  const[c1,b1]=stat('Forms saved'),[c2,b2]=stat('Fields stored'),[c3,b3]=stat('Average confidence');
+  const stat=(label,id)=>{const b=h('b',{id},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Forms Archived'),[c2,b2]=stat('Extracted Fields'),[c3,b3]=stat('Mean Confidence'),[c4,b4]=stat('OCR Pipeline','kpiEngine');
+  b4.textContent=$('#status').classList.contains('ok')?'ONLINE':$('#status').classList.contains('bad')?'OFFLINE':'CHECKING';
+
   const input=h('input',{type:'file',accept:'.pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,.csv',hidden:true,onchange:e=>e.target.files[0]&&start(e.target.files[0])});
   const drop=h('div',{class:'drop',tabindex:0,onclick:()=>input.click(),onkeydown:e=>e.key==='Enter'&&input.click(),
     ondragover:e=>{e.preventDefault();drop.classList.add('over')},ondragleave:()=>drop.classList.remove('over'),
     ondrop:e=>{e.preventDefault();drop.classList.remove('over');e.dataTransfer.files[0]&&start(e.dataTransfer.files[0])}},
-    ico('upload'),h('strong',{},'Drop a form here or click to browse'),
-    h('p',{},'We read the text, pull out the fields, and let you review before saving.'),
-    h('div',{class:'chips'},['PDF','PNG','JPG','CSV'].map(t=>h('span',{class:'chip'},t))));
-  mount(h('div',{class:'head'},h('div',{},h('h1',{},'Dashboard'),h('p',{class:'sub'},'Digitise handwritten and printed forms.'))),
-    h('div',{class:'stats'},c1,c2,c3),h('div',{class:'card'},drop,input));
+    ico('upload'),h('strong',{},'Drop shop-floor form here or select input source'),
+    h('p',{},'Extract Name/Value parameters via OCR, verify confidence thresholds, and commit to archive.'),
+    h('div',{class:'drop-actions'},
+      h('button',{type:'button',class:'btn',onclick:e=>{e.stopPropagation();input.click()}},ico('upload'),'Choose file'),
+      h('button',{type:'button',class:'btn primary',id:'openCamBtn',onclick:e=>{e.stopPropagation();openCamera()}},ico('camera'),'Take photo')),
+    h('div',{class:'chips'},['PDF','PNG','JPG','CSV','LIVE CAMERA'].map(t=>h('span',{class:'chip'},t))));
+
+  const recentBody=h('div',{},h('p',{class:'empty'},'Loading recent records…'));
+  const recentPanel=h('div',{class:'panel mt'},
+    h('div',{class:'panel-head'},h('span',{},'Recent Archived Forms'),
+      h('button',{type:'button',class:'btn sm',onclick:()=>go('history')},'Open Full Archive')),
+    recentBody);
+
+  mount(
+    h('div',{class:'head'},h('div',{},h('p',{class:'eyebrow'},'INPUT STATION // SHOP-FLOOR DIGITIZATION'),h('h1',{},'Acquire & Scan Forms'),h('p',{class:'sub'},'Capture legacy handwritten logs or printed sheets into structured records.'))),
+    h('div',{class:'stats'},c1,c2,c3,c4),
+    h('div',{class:'panel'},h('div',{class:'panel-head'},h('span',{},'Document Acquisition'),h('span',{},'CONFIDENCE THRESHOLDS: >=90% OK / >=75% REVIEW')),h('div',{class:'panel-body'},drop,input)),
+    recentPanel);
+
   api('/forms').then(l=>{
     b1.textContent=l.length;b2.textContent=l.reduce((a,r)=>a+r.fieldCount,0);
     const cs=l.filter(r=>r.averageConfidence!=null);
     b3.textContent=cs.length?pct(cs.reduce((a,r)=>a+r.averageConfidence,0)/cs.length):'—';
-  }).catch(()=>{});
+    const top=l.slice(0,5);
+    recentBody.replaceChildren(top.length
+      ?h('table',{},h('thead',{},h('tr',{},['ID','Document','Type','Timestamp','Fields','Conf.',''].map(t=>h('th',{},t)))),
+        h('tbody',{},top.map(r=>h('tr',{},
+          h('td',{class:'mono'},'#'+r.id),
+          h('td',{},ico('file'),r.fileName),
+          h('td',{},h('span',{class:'chip'},r.sourceType.toUpperCase())),
+          h('td',{class:'mono'},when(r.processedAt)),
+          h('td',{class:'mono'},r.fieldCount),
+          h('td',{},badge(r.averageConfidence)),
+          h('td',{},h('button',{class:'btn sm',onclick:()=>detail(r.id)},'View'))))))
+      :h('div',{class:'empty'},'No archived forms yet.'));
+  }).catch(()=>{recentBody.replaceChildren(h('p',{class:'empty'},'Could not load recent forms.'))});
 }
 
 // ---- processing ----
 async function start(file){
   if(S.url)URL.revokeObjectURL(S.url);S.url=URL.createObjectURL(file);
-  const ctl=S.abort=new AbortController(),t0=Date.now(),el=h('span',{},'0s');
-  mount(h('div',{class:'card center'},h('div',{class:'spin'}),h('h2',{},'Reading your form…'),h('p',{class:'sub'},file.name),
-    h('div',{class:'bar'},h('i')),
-    h('p',{class:'sub'},'Multi-page or handwritten documents can take a minute. Elapsed: ',el),
-    h('button',{class:'btn',onclick:()=>go('home')},'Cancel')));
+  const ctl=S.abort=new AbortController(),t0=Date.now(),el=h('span',{class:'mono'},'0s');
+  mount(h('div',{class:'panel center'},
+    h('div',{class:'panel-head'},h('span',{},'OCR PIPELINE ACTIVE'),h('span',{},'PORT 8000')),
+    h('div',{class:'panel-body'},
+      h('div',{class:'spin'}),h('h2',{style:'margin:0 0 6px;font-size:17px'},'Extracting Form Parameters…'),
+      h('p',{class:'sub'},file.name),
+      h('div',{class:'bar'},h('i')),
+      h('p',{class:'sub'},'CPU inference on handwritten/multi-page documents may take up to a minute. Elapsed: ',el),
+      h('button',{class:'btn',onclick:()=>go('home')},'Abort'))));
   S.timer=setInterval(()=>el.textContent=Math.floor((Date.now()-t0)/1000)+'s',500);
   const body=new FormData();body.append('file',file);
   try{S.result=await api('/forms/process',{method:'POST',body,signal:ctl.signal});renderReview()}
@@ -152,29 +371,32 @@ function renderReview(){
   const list=h('div'),other=h('div'),oc=h('summary'),od=h('details',{},oc,other),meta=h('div',{class:'tools'});
   const flagged=f=>f.confidence!=null&&f.confidence<.9;
   const row=f=>h('div',{class:'row '+(f.confidence!=null&&f.confidence<.75?'bad':flagged(f)?'warn':'')},
-    h('input',{class:'k',value:f.name,placeholder:'Field name',oninput:e=>f.name=e.target.value}),
+    h('input',{class:'k',value:f.name,placeholder:'Parameter name',oninput:e=>f.name=e.target.value}),
     h('input',{value:f.value,placeholder:'Value',oninput:e=>f.value=e.target.value}),
     badge(f.confidence),
     h('button',{class:'x',title:'Remove',onclick:()=>{S.fields.splice(S.fields.indexOf(f),1);draw()}},ico('x')));
   const draw=()=>{
     const cs=S.fields.filter(f=>f.confidence!=null),low=S.fields.filter(flagged).length;
-    meta.replaceChildren(h('span',{},S.fields.length+' items'),
-      h('span',{},'Avg confidence '+(cs.length?pct(cs.reduce((a,f)=>a+f.confidence,0)/cs.length):'—')),
-      h('span',{class:'badge '+(low?'warn':'ok')},low+' need review'),
+    meta.replaceChildren(
+      h('span',{class:'mono'},S.fields.length+' PARAMETERS'),
+      h('span',{class:'mono'},'AVG CONF: '+(cs.length?pct(cs.reduce((a,f)=>a+f.confidence,0)/cs.length):'—')),
+      h('span',{class:'badge '+(low?'warn':'ok')},low+' NEED REVIEW'),
       h('label',{},h('input',{type:'checkbox',checked:only,onchange:e=>{only=e.target.checked;draw()}}),' Needs review only'));
     const show=l=>l.filter(f=>!only||flagged(f)).map(row);
     list.replaceChildren(...show(S.fields.filter(f=>f.labeled)));
     const o=S.fields.filter(f=>!f.labeled);
-    other.replaceChildren(...show(o));oc.textContent=`Other detected text (${o.length})`;od.hidden=!o.length;
+    other.replaceChildren(...show(o));oc.textContent=`UNLABELED TEXT SEGMENTS (${o.length})`;od.hidden=!o.length;
   };
   const add=()=>{only=false;S.fields.push({name:'',value:'',confidence:null,page:1,labeled:true});draw();list.lastElementChild?.querySelector('input')?.focus()};
   const prev=r.sourceType==='image'?h('img',{src:S.url,alt:'Uploaded form'}):r.sourceType==='pdf'?h('iframe',{src:S.url,title:'Uploaded form'}):h('p',{class:'empty'},'CSV data has no visual preview.');
-  const save=h('button',{class:'btn primary',onclick:()=>saveForm(save)},ico('check'),'Save to database');
-  mount(h('div',{class:'head'},
-      h('div',{},h('h1',{},'Review extracted data'),h('p',{class:'sub'},`${r.fileName} · ${r.pages} page${r.pages>1?'s':''}`)),
+  const save=h('button',{class:'btn primary',onclick:()=>saveForm(save)},ico('check'),'Commit to archive');
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'VERIFICATION STATION // HUMAN-IN-THE-LOOP'),h('h1',{},'Verify Extracted Parameters'),h('p',{class:'sub'},`${r.fileName} · ${r.pages} page${r.pages>1?'s':''}`)),
       h('div',{class:'chips'},h('button',{class:'btn',onclick:()=>go('home')},'Discard'),save)),
-    h('div',{class:'split'},h('div',{class:'card preview'},prev),
-      h('div',{class:'card'},meta,list,h('button',{class:'btn sm',onclick:add},ico('plus'),'Add field'),od)));
+    h('div',{class:'split'},
+      h('div',{class:'panel preview'},h('div',{class:'panel-head'},h('span',{},'Source Document'),h('span',{},r.sourceType.toUpperCase())),h('div',{class:'panel-body'},prev)),
+      h('div',{class:'panel'},h('div',{class:'panel-head'},h('span',{},'Extracted Name / Value Pairs'),h('span',{},'EDITABLE')),h('div',{class:'panel-body'},meta,list,h('button',{class:'btn sm mt',onclick:add},ico('plus'),'Add parameter'),od))));
   draw();
 }
 async function saveForm(btn){
@@ -183,44 +405,2076 @@ async function saveForm(btn){
   btn.disabled=true;
   try{
     const{id}=await api('/forms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fileName:S.result.fileName,sourceType:S.result.sourceType,fields})});
-    toast('Saved as record #'+id,'ok');go('history');
+    toast('Committed as record #'+id,'ok');go('history');
   }catch(e){toast(e.message,'bad');btn.disabled=false}
+}
+
+// ---- all records ----
+async function renderAllRecords(){
+  let data={totalForms:0,totalRecords:0,malformedForms:0,records:[]};
+  let page=1,pageSize=50;
+
+  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Uploaded Forms'),[c2,b2]=stat('Extracted Records'),[c3,b3]=stat('Matching Rows'),[c4,b4]=stat('Mean OCR Confidence');
+
+  const q=h('input',{class:'search',id:'recordsSearch',type:'search',placeholder:'Search file, #ID, field name, or value…',oninput:()=>{page=1;draw()}});
+  const formSel=h('select',{class:'cam-select',id:'recordsFormFilter','aria-label':'Filter by form',onchange:()=>{page=1;draw()}},h('option',{value:''},'All forms'));
+  const scopeSel=h('select',{class:'cam-select',id:'recordsScopeFilter','aria-label':'Filter by confidence or label',onchange:()=>{page=1;draw()}},
+    h('option',{value:'all'},'All extracted fields'),
+    h('option',{value:'labeled'},'Labeled fields only'),
+    h('option',{value:'review'},'Needs review (<90%)'));
+  const sizeSel=h('select',{class:'cam-select','aria-label':'Rows per page',onchange:e=>{pageSize=Number(e.target.value);page=1;draw()}},
+    [25,50,100,250].map(n=>h('option',{value:n,selected:n===50},`${n} / page`)));
+  const exportBtn=h('button',{type:'button',class:'btn',disabled:true,onclick:()=>exportFiltered()},ico('download'),'Export CSV');
+
+  const warnBox=h('div',{hidden:true});
+  const body=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Consolidated Extracted Parameters'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading consolidated records from database…')));
+
+  const getFiltered=()=>{
+    const term=q.value.trim().toLowerCase();
+    const formId=formSel.value;
+    const scope=scopeSel.value;
+    return data.records.filter(r=>{
+      if(formId&&String(r.formId)!==formId)return false;
+      if(scope==='labeled'&&!r.labeled)return false;
+      if(scope==='review'&&(r.confidence==null||r.confidence>=.9))return false;
+      if(!term)return true;
+      return (`#${r.formId} ${r.fileName} ${r.sourceType} ${r.name} ${r.value}`).toLowerCase().includes(term);
+    });
+  };
+
+  const exportFiltered=()=>{
+    const rows=getFiltered();
+    if(!rows.length)return toast('No matching records to export.','bad');
+    const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+    const csv=['FormId,FileName,SourceType,UploadedAt,FieldName,Value,Confidence,Page,Labeled',
+      ...rows.map(r=>[r.formId,esc(r.fileName),esc(r.sourceType),esc(r.processedAt),esc(r.name),esc(r.value),r.confidence==null?'':r.confidence.toFixed(4),r.page??1,r.labeled].join(','))].join('\r\n');
+    const a=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'all_records_export.csv'});
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+
+  const draw=()=>{
+    const filtered=getFiltered();
+    b1.textContent=data.totalForms;
+    b2.textContent=data.totalRecords;
+    b3.textContent=filtered.length;
+    const cs=filtered.filter(r=>r.confidence!=null);
+    b4.textContent=cs.length?pct(cs.reduce((a,r)=>a+r.confidence,0)/cs.length):'—';
+    exportBtn.disabled=filtered.length===0;
+
+    if(data.malformedForms>0){
+      warnBox.hidden=false;
+      warnBox.className='alert-warn';
+      warnBox.textContent=`Warning: ${data.malformedForms} form record${data.malformedForms>1?'s have':' has'} invalid or unreadable FieldsJson and ${data.malformedForms>1?'were':'was'} skipped.`;
+    }else warnBox.hidden=true;
+
+    const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+    if(page>totalPages)page=totalPages;
+    const start=(page-1)*pageSize,slice=filtered.slice(start,start+pageSize);
+
+    if(!data.totalRecords){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Consolidated Extracted Parameters (0)'),h('span',{},'SQLITE STORE')),
+        h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No extracted records found in the database yet. Upload or scan a form to begin.'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>go('home')},ico('upload'),'Go to Acquire & Scan')));
+      return;
+    }
+
+    if(!filtered.length){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Consolidated Extracted Parameters (0 matching)'),h('span',{},'FILTERED')),
+        h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No extracted records match your current search or filter.'),
+          h('button',{type:'button',class:'btn',onclick:()=>{q.value='';formSel.value='';scopeSel.value='all';page=1;draw()}},'Clear filters')));
+      return;
+    }
+
+    body.replaceChildren(
+      h('div',{class:'panel-head'},
+        h('span',{},`Consolidated Extracted Parameters (${filtered.length})`),
+        h('span',{},`${data.totalForms} FORM${data.totalForms===1?'':'S'} // PAGE ${page} OF ${totalPages}`)),
+      h('div',{class:'table-wrap'},
+        h('table',{},
+          h('thead',{},h('tr',{},['Form ID','Source File','Upload Date','Field Name','Value','Page','Conf.','Action'].map(t=>h('th',{},t)))),
+          h('tbody',{},slice.map(r=>h('tr',{},
+            h('td',{},h('button',{type:'button',class:'link-btn',onclick:()=>detail(r.formId)},'#'+r.formId)),
+            h('td',{},ico('file'),r.fileName,' ',h('span',{class:'chip'},r.sourceType.toUpperCase())),
+            h('td',{class:'mono'},when(r.processedAt)),
+            h('td',{style:'font-weight:600'},r.name,!r.labeled&&h('span',{class:'tag-unlabeled'},'UNLABELED')),
+            h('td',{class:'val-cell'},r.value||'—'),
+            h('td',{class:'mono'},'p.'+(r.page??1)),
+            h('td',{},badge(r.confidence)),
+            h('td',{},h('button',{type:'button',class:'btn sm',onclick:()=>detail(r.formId)},'Open Form'))))))),
+      h('div',{class:'pager'},
+        h('span',{class:'mono'},`Showing ${start+1}–${start+slice.length} of ${filtered.length} records`),
+        h('div',{class:'pager-ctrl'},
+          sizeSel,
+          h('button',{type:'button',class:'btn sm',disabled:page<=1,onclick:()=>{page--;draw()}},'Prev'),
+          h('span',{class:'mono'},`Page ${page} / ${totalPages}`),
+          h('button',{type:'button',class:'btn sm',disabled:page>=totalPages,onclick:()=>{page++;draw()}},'Next'))));
+  };
+
+  const load=async()=>{
+    body.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},'Consolidated Extracted Parameters'),h('span',{},'LOADING')),
+      h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading consolidated records from database…')));
+    try{
+      data=await api('/forms/records');
+      const seen=new Map();
+      for(const r of data.records){if(!seen.has(r.formId))seen.set(r.formId,r.fileName)}
+      formSel.replaceChildren(h('option',{value:''},`All forms (${data.totalForms})`),
+        ...[...seen.entries()].map(([id,name])=>h('option',{value:String(id)},`#${id} · ${name}`)));
+      page=1;draw();
+    }catch(e){
+      b1.textContent='—';b2.textContent='—';b3.textContent='—';b4.textContent='—';
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Consolidated Extracted Parameters'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},
+          h('div',{class:'alert-err'},
+            h('span',{},'Could not load consolidated records: '+e.message),
+            h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'CONSOLIDATED REPOSITORY // ALL EXTRACTED PARAMETERS'),h('h1',{},'All Records'),h('p',{class:'sub'},'Every extracted Name/Value field across all uploaded and verified forms.')),
+      h('div',{class:'filter-bar'},q,formSel,scopeSel,exportBtn)),
+    h('div',{class:'stats'},c1,c2,c3,c4),
+    warnBox,
+    body);
+  load();
+}
+
+// ---- dynamic variables & standardization ----
+async function renderVariables(){
+  let data={totalFormsScanned:0,totalVariables:0,newVariables:0,registeredVariables:0,pendingSuggestions:0,approvedMappings:0,variables:[],suggestions:[]};
+  let tab='all';
+
+  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Discovered Variables'),[c2,b2]=stat('New (Unreviewed)'),[c3,b3]=stat('Pending Suggestions'),[c4,b4]=stat('Approved Mappings');
+
+  const q=h('input',{class:'search',id:'varSearch',type:'search',placeholder:'Search variable, standard name, or sample…',oninput:()=>draw()});
+  const scanBtn=h('button',{type:'button',class:'btn primary',id:'scanVarsBtn',onclick:()=>load(true)},ico('variables'),'Scan Forms');
+  const tabBar=h('div',{class:'tabs'});
+  const sugPanel=h('div',{class:'panel',hidden:true});
+  const regPanel=h('div',{class:'panel mt'},
+    h('div',{class:'panel-head'},h('span',{},'Discovered Variable Registry'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Scanning archived forms for dynamic variables…')));
+
+  const statusBadge=s=>h('span',{class:'badge '+(s==='registered'||s==='approved'||s==='modified'?'ok':s==='rejected'?'bad':'warn')},s.toUpperCase());
+
+  const reviewMapping=async(m,action,stdName)=>{
+    try{
+      data=await api(`/variables/mappings/${m.id}/review`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action,standardizedName:stdName})
+      });
+      toast(action==='reject'?'Suggestion rejected.':`Mapping saved -> "${stdName||m.suggestedStandardName}"`,'ok');
+      draw();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const openVarModal=v=>{
+    const d=$('#varDialog');
+    const std=h('input',{type:'text',value:v.standardizedName||v.originalName,placeholder:'Canonical variable name'});
+    const dtype=h('select',{},['string','number','date','boolean','identifier'].map(t=>h('option',{value:t,selected:v.dataType===t},t)));
+    const desc=h('textarea',{rows:3,placeholder:'Describe what this variable represents on shop-floor forms…'},v.description||'');
+    const saveBtn=h('button',{type:'button',class:'btn primary',onclick:async()=>{
+      saveBtn.disabled=true;
+      try{
+        data=await api('/variables/'+v.id,{
+          method:'PUT',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({standardizedName:std.value,description:desc.value,dataType:dtype.value})
+        });
+        d.close();toast(`Registered "${v.originalName}"`,'ok');draw();
+      }catch(e){toast(e.message,'bad');saveBtn.disabled=false}
+    }},ico('check'),'Save & Register');
+
+    d.oncancel=e=>{e.preventDefault();d.close()};
+    d.onclick=e=>{if(e.target===e.currentTarget)d.close()};
+    d.replaceChildren(
+      h('div',{class:'dlg-head'},
+        h('div',{},h('h2',{},`Register Variable · ${v.originalName}`),h('div',{class:'mono'},`${v.occurrenceCount} occurrences across ${v.formCount} forms`)),
+        h('button',{type:'button',class:'x',title:'Close',onclick:()=>d.close()},ico('x'))),
+      h('div',{class:'dlg-body'},
+        h('div',{class:'field-grid'},
+          h('label',{},'Original Extracted Name',h('input',{type:'text',value:v.originalName,disabled:true})),
+          h('label',{},'Standardized Name',std),
+          h('label',{},'Data Type',dtype),
+          h('label',{},'Description',desc),
+          h('div',{},h('div',{class:'mono',style:'margin-bottom:6px'},'SAMPLE VALUES'),
+            v.sampleValues.length?h('div',{class:'chips'},v.sampleValues.map(s=>h('span',{class:'chip'},s))):h('span',{class:'mono'},'None recorded')),
+          h('div',{},h('div',{class:'mono',style:'margin-bottom:6px'},'SOURCE FORMS'),
+            v.sourceForms.length?h('div',{class:'src-list'},v.sourceForms.map(f=>h('button',{type:'button',class:'src-chip',onclick:()=>{d.close();detail(f.id)}},`#${f.id} · ${f.fileName}`))):h('span',{class:'mono'},'None'))),
+        h('div',{class:'cam-foot'},h('button',{type:'button',class:'btn',onclick:()=>d.close()},'Cancel'),saveBtn)));
+    d.showModal();
+  };
+
+  const draw=()=>{
+    b1.textContent=data.totalVariables;
+    b2.textContent=data.newVariables;
+    b3.textContent=data.pendingSuggestions;
+    b4.textContent=data.approvedMappings;
+
+    const tabs=[
+      ['all',`All Variables (${data.totalVariables})`],
+      ['new',`New (${data.newVariables})`],
+      ['approved',`Approved & Registered (${data.registeredVariables})`],
+      ['pending',`Pending Suggestions (${data.pendingSuggestions})`],
+      ['mappings',`All Suggestions (${data.suggestions.length})`]
+    ];
+    tabBar.replaceChildren(...tabs.map(([id,lbl])=>h('button',{type:'button',class:'tab'+(tab===id?' active':''),onclick:()=>{tab=id;draw()}},lbl)));
+
+    const term=q.value.trim().toLowerCase();
+    const showSuggestions=tab==='pending'||tab==='mappings'||tab==='approved'||(tab==='all'&&data.pendingSuggestions>0);
+    const sugList=data.suggestions.filter(m=>{
+      if(tab==='pending'&&m.status!=='pending')return false;
+      if(tab==='approved'&&m.status!=='approved'&&m.status!=='modified')return false;
+      if(tab==='all'&&m.status!=='pending')return false;
+      if(!term)return true;
+      return `${m.sourceOriginalName} ${m.targetOriginalName||''} ${m.suggestedStandardName} ${m.reason}`.toLowerCase().includes(term);
+    });
+
+    if(showSuggestions&&(sugList.length>0||tab==='pending'||tab==='mappings')){
+      sugPanel.hidden=false;
+      sugPanel.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},tab==='pending'?'Pending Mapping Suggestions':'Intelligent Field Mapping Suggestions'),h('span',{},`${sugList.length} ITEM${sugList.length===1?'':'S'}`)),
+        sugList.length
+          ?h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Source Variable','Suggested Match / Standard Name','Confidence','Reason','Status','Admin Action'].map(t=>h('th',{},t)))),
+              h('tbody',{},sugList.map(m=>{
+                const input=h('input',{class:'inline-edit',value:m.suggestedStandardName,'aria-label':'Standardized name'});
+                return h('tr',{},
+                  h('td',{style:'font-weight:600'},m.sourceOriginalName),
+                  h('td',{},m.status==='pending'?input:h('strong',{},m.suggestedStandardName)),
+                  h('td',{},badge(m.similarityScore)),
+                  h('td',{class:'mono'},m.reason),
+                  h('td',{},statusBadge(m.status)),
+                  h('td',{},m.status==='pending'
+                    ?h('div',{class:'chips'},
+                      h('button',{type:'button',class:'btn sm primary',onclick:()=>{
+                        const val=input.value.trim();
+                        const act=val&&val!==m.suggestedStandardName?'modify':'approve';
+                        reviewMapping(m,act,val||m.suggestedStandardName);
+                      }},'Approve / Apply'),
+                      h('button',{type:'button',class:'btn sm danger',onclick:()=>reviewMapping(m,'reject',null)},'Reject'))
+                    :h('span',{class:'mono'},m.reviewedAt?when(m.reviewedAt):'Reviewed')));
+              }))))
+          :h('div',{class:'panel-body empty'},'No mapping suggestions match this filter.'));
+    }else{
+      sugPanel.hidden=true;
+    }
+
+    const showRegistry=tab!=='pending'&&tab!=='mappings';
+    regPanel.hidden=!showRegistry;
+    if(!showRegistry)return;
+
+    const filteredVars=data.variables.filter(v=>{
+      if(tab==='new'&&v.status!=='new')return false;
+      if(tab==='approved'&&v.status!=='registered')return false;
+      if(!term)return true;
+      return `${v.originalName} ${v.standardizedName||''} ${v.description} ${v.dataType} ${v.sampleValues.join(' ')}`.toLowerCase().includes(term);
+    });
+
+    if(!data.totalVariables){
+      regPanel.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Discovered Variable Registry (0)'),h('span',{},'SQLITE STORE')),
+        h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No dynamic variables discovered yet. Upload or scan a form first.'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>go('home')},ico('upload'),'Go to Acquire & Scan')));
+      return;
+    }
+
+    regPanel.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Discovered Variable Registry (${filteredVars.length})`),h('span',{},`${data.totalFormsScanned} FORMS SCANNED`)),
+      filteredVars.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Original Variable','Status','Standardized Name','Type','Frequency','Sample Values','Source Forms',''].map(t=>h('th',{},t)))),
+            h('tbody',{},filteredVars.map(v=>h('tr',{},
+              h('td',{style:'font-weight:600'},v.originalName,v.description&&h('div',{class:'mono'},v.description)),
+              h('td',{},statusBadge(v.status)),
+              h('td',{},v.standardizedName?h('strong',{},v.standardizedName):h('span',{class:'mono'},'— unmapped')),
+              h('td',{},h('span',{class:'chip'},v.dataType.toUpperCase())),
+              h('td',{class:'mono'},`${v.occurrenceCount}x · ${v.formCount} form${v.formCount===1?'':'s'}`),
+              h('td',{},v.sampleValues.length?h('div',{class:'chips'},v.sampleValues.slice(0,3).map(s=>h('span',{class:'chip'},s))):h('span',{class:'mono'},'—')),
+              h('td',{},h('div',{class:'src-list'},v.sourceForms.slice(0,3).map(f=>h('button',{type:'button',class:'src-chip',onclick:()=>detail(f.id)},`#${f.id}`)),
+                v.sourceForms.length>3&&h('span',{class:'mono'},`+${v.sourceForms.length-3}`))),
+              h('td',{},h('button',{type:'button',class:'btn sm',onclick:()=>openVarModal(v)},'Edit / Register')))))))
+        :h('div',{class:'panel-body empty'},'No discovered variables match your search or filter.'));
+  };
+
+  const load=async(explicit=false)=>{
+    scanBtn.disabled=true;
+    try{
+      data=explicit?await api('/variables/discover',{method:'POST'}):await api('/variables');
+      if(explicit)toast(`Scanned ${data.totalFormsScanned} forms · ${data.newlyDiscoveredCount} new variables, ${data.newlySuggestedCount} new suggestions`,'ok');
+      draw();
+    }catch(e){
+      regPanel.hidden=false;sugPanel.hidden=true;
+      regPanel.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Discovered Variable Registry'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Failed to load dynamic variables: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load(false)},'Retry'))));
+    }finally{scanBtn.disabled=false}
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'SCHEMA REGISTRY // DYNAMIC FIELD DISCOVERY'),h('h1',{},'Dynamic Variables'),h('p',{class:'sub'},'Discover unknown variables across legacy forms and manage standardized field mappings.')),
+      h('div',{class:'filter-bar'},q,scanBtn)),
+    h('div',{class:'stats'},c1,c2,c3,c4),
+    tabBar,
+    sugPanel,
+    regPanel);
+  load(false);
+}
+
+// ---- integration preview & controlled import ----
+async function renderIntegrationPreview(){
+  let data=null,tab='records',selected=new Set(),lastSummary=null;
+
+  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Total Legacy Forms'),[c2,b2]=stat('Ready to Integrate'),[c3,b3]=stat('Validation Errors'),[c4,b4]=stat('Potential Duplicates'),[c5,b5]=stat('Unmapped Variables');
+
+  const q=h('input',{class:'search',id:'intSearch',type:'search',placeholder:'Search form #ID, filename, or field…',oninput:()=>draw()});
+  const statusSel=h('select',{class:'cam-select',id:'intStatusFilter','aria-label':'Filter status',onchange:()=>draw()},
+    h('option',{value:'all'},'All statuses'),
+    h('option',{value:'ready'},'Ready only'),
+    h('option',{value:'invalid'},'Validation errors'),
+    h('option',{value:'duplicate'},'Duplicates'),
+    h('option',{value:'integrated'},'Already integrated'));
+
+  const btnSelectReady=h('button',{type:'button',class:'btn',onclick:()=>{
+    selected=new Set(data.records.filter(r=>r.status==='ready').map(r=>r.formId));draw();
+  }},'Select all ready');
+  const btnExecute=h('button',{type:'button',class:'btn primary',id:'executeIntBtn',disabled:true,onclick:()=>runIntegration()},ico('check'),'Integrate selected');
+
+  const targetBanner=h('div',{hidden:true});
+  const summaryBanner=h('div',{hidden:true});
+  const tabBar=h('div',{class:'tabs'});
+  const body=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Integration Preview'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Validating legacy forms and target mappings…')));
+
+  const statusBadge=s=>h('span',{class:'badge '+(s==='ready'||s==='integrated'?'ok':s==='duplicate'?'warn':'bad')},s.toUpperCase());
+
+  const openPayloadPreview=r=>{
+    const d=$('#intDialog');
+    d.oncancel=e=>{e.preventDefault();d.close()};
+    d.onclick=e=>{if(e.target===e.currentTarget)d.close()};
+    d.replaceChildren(
+      h('div',{class:'dlg-head'},
+        h('div',{},h('h2',{},`Form #${r.formId} · ${r.fileName}`),h('div',{class:'mono'},`Status: ${r.status.toUpperCase()} · ${r.mappedFields.length} mapped, ${r.unmappedFields.length} unmapped`)),
+        h('div',{class:'chips'},h('button',{type:'button',class:'btn sm',onclick:()=>{d.close();detail(r.formId)}},'Open Original'),h('button',{type:'button',class:'btn sm',onclick:()=>d.close()},'Close'))),
+      h('div',{class:'dlg-body'},
+        (r.errors.length||r.warnings.length)?h('div',{class:'val-list',style:'margin-bottom:14px'},
+          ...r.errors.map(e=>h('div',{class:'val-err'},'ERROR: '+e)),
+          ...r.warnings.map(w=>h('div',{class:'val-warn'},'WARNING: '+w))):null,
+        h('h3',{style:'margin:0 0 8px;font-size:13px'},`Mapped Target Fields (${r.mappedFields.length})`),
+        r.mappedFields.length
+          ?h('table',{style:'margin-bottom:16px'},
+            h('thead',{},h('tr',{},['Original Name','Target / Standardized Name','Value','Type','Conf.'].map(t=>h('th',{},t)))),
+            h('tbody',{},r.mappedFields.map(f=>h('tr',{},h('td',{},f.originalName),h('td',{style:'font-weight:600'},f.targetName),h('td',{},f.value||'—'),h('td',{},h('span',{class:'chip'},f.dataType)),h('td',{},badge(f.confidence))))))
+          :h('p',{class:'mono',style:'margin:0 0 16px'},'No fields mapped yet.'),
+        h('h3',{style:'margin:0 0 8px;font-size:13px'},`Unmapped Variables Preserved (${r.unmappedFields.length})`),
+        r.unmappedFields.length
+          ?h('table',{},
+            h('thead',{},h('tr',{},['Original Name','Value','Reason','Conf.'].map(t=>h('th',{},t)))),
+            h('tbody',{},r.unmappedFields.map(f=>h('tr',{},h('td',{style:'font-weight:600'},f.originalName),h('td',{},f.value||'—'),h('td',{class:'mono'},f.reason),h('td',{},badge(f.confidence))))))
+          :h('p',{class:'mono',style:'margin:0'},'All fields are mapped.')));
+    d.showModal();
+  };
+
+  const runIntegration=async()=>{
+    const ids=[...selected];
+    if(!ids.length)return;
+    btnExecute.disabled=true;
+    try{
+      lastSummary=await api('/integration/execute',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({formIds:ids})
+      });
+      selected.clear();
+      toast(`Integration run complete: ${lastSummary.integrated} integrated, ${lastSummary.failed} failed`,lastSummary.failed?'bad':'ok');
+      await load();
+    }catch(e){toast(e.message,'bad');btnExecute.disabled=false}
+  };
+
+  const draw=()=>{
+    if(!data)return;
+    const s=data.summary;
+    b1.textContent=s.totalLegacyForms;
+    b2.textContent=s.readyForIntegration;
+    b3.textContent=s.validationErrorRecords;
+    b4.textContent=s.duplicateRecords;
+    b5.textContent=s.unmappedVariablesCount;
+
+    targetBanner.hidden=false;
+    targetBanner.className=data.target.isConfigured?'alert-ok':'alert-warn';
+    targetBanner.innerHTML='';
+    targetBanner.append(
+      h('strong',{},data.target.isConfigured?`TARGET CONNECTED (${data.target.targetName}): `:'TARGET DATASET NOT CONFIGURED: '),
+      data.target.message,
+      !data.target.isConfigured?' Validated records can still be previewed and audited; integration attempts will safely log as failed without corrupting stored forms.':'');
+
+    if(lastSummary){
+      summaryBanner.hidden=false;
+      summaryBanner.className=lastSummary.failed?'alert-warn':'alert-ok';
+      summaryBanner.textContent=`Last execution summary — Requested: ${lastSummary.requested}, Integrated: ${lastSummary.integrated}, Failed: ${lastSummary.failed}, Skipped Invalid: ${lastSummary.skippedInvalid}, Skipped Duplicate: ${lastSummary.skippedDuplicate}.`;
+    }else summaryBanner.hidden=true;
+
+    tabBar.replaceChildren(
+      h('button',{type:'button',class:'tab'+(tab==='records'?' active':''),onclick:()=>{tab='records';draw()}},`Records Preview (${data.records.length})`),
+      h('button',{type:'button',class:'tab'+(tab==='rules'?' active':''),onclick:()=>{tab='rules';draw()}},`Dynamic Field Mappings & Rules (${data.fieldRules.length})`));
+
+    const term=q.value.trim().toLowerCase();
+
+    if(tab==='rules'){
+      const rules=data.fieldRules.filter(r=>!term||`${r.originalName} ${r.standardizedName||''} ${r.targetFieldName||''}`.toLowerCase().includes(term));
+      btnExecute.disabled=true;
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},`Dynamic Target Mapping & Validation Rules (${rules.length})`),h('span',{},'PER-VARIABLE CONFIG')),
+        rules.length
+          ?h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Original Variable','Standardized Name','Target Field Name','Data Type','Required','Approve',''].map(t=>h('th',{},t)))),
+              h('tbody',{},rules.map(r=>{
+                const stdIn=h('input',{class:'inline-edit',value:r.standardizedName||'',placeholder:'Standard name'});
+                const tgtIn=h('input',{class:'inline-edit',value:r.targetFieldName||'',placeholder:'Target field (optional)'});
+                const dtSel=h('select',{class:'cam-select'},['string','number','date','boolean','identifier'].map(t=>h('option',{value:t,selected:r.dataType===t},t)));
+                const reqChk=h('input',{type:'checkbox',checked:r.isRequired});
+                const appChk=h('input',{type:'checkbox',checked:r.approvedForIntegration});
+                const saveRuleBtn=h('button',{type:'button',class:'btn sm primary',onclick:async()=>{
+                  saveRuleBtn.disabled=true;
+                  try{
+                    data=await api('/integration/rules/'+r.variableId,{
+                      method:'PUT',headers:{'Content-Type':'application/json'},
+                      body:JSON.stringify({
+                        targetFieldName:tgtIn.value,isRequired:reqChk.checked,
+                        approvedForIntegration:appChk.checked,dataType:dtSel.value,standardizedName:stdIn.value
+                      })
+                    });
+                    toast(`Rule saved for "${r.originalName}"`,'ok');draw();
+                  }catch(e){toast(e.message,'bad');saveRuleBtn.disabled=false}
+                }},'Save');
+                return h('tr',{},
+                  h('td',{style:'font-weight:600'},r.originalName,h('div',{class:'mono'},`${r.occurrenceCount}x · ${r.formCount} form${r.formCount===1?'':'s'}`)),
+                  h('td',{},stdIn),
+                  h('td',{},tgtIn),
+                  h('td',{},dtSel),
+                  h('td',{},reqChk),
+                  h('td',{},appChk),
+                  h('td',{},saveRuleBtn));
+              }))))
+          :h('div',{class:'panel-body empty'},'No discovered variables match your filter.'));
+      return;
+    }
+
+    const stFilter=statusSel.value;
+    const filtered=data.records.filter(r=>{
+      if(stFilter!=='all'&&r.status!==stFilter)return false;
+      if(!term)return true;
+      const fieldsTxt=[...r.mappedFields.map(f=>`${f.originalName} ${f.targetName} ${f.value}`),...r.unmappedFields.map(f=>`${f.originalName} ${f.value}`)].join(' ');
+      return `#${r.formId} ${r.fileName} ${r.status} ${fieldsTxt}`.toLowerCase().includes(term);
+    });
+
+    btnExecute.textContent='';btnExecute.append(ico('check'),`Integrate selected (${selected.size})`);
+    btnExecute.disabled=selected.size===0;
+
+    if(!data.records.length){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Integration Preview (0)'),h('span',{},'EMPTY')),
+        h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No uploaded forms available for integration yet.'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>go('home')},ico('upload'),'Go to Acquire & Scan')));
+      return;
+    }
+
+    body.replaceChildren(
+      h('div',{class:'panel-head'},
+        h('span',{},`Legacy Forms Integration Preview (${filtered.length})`),
+        h('span',{},`${selected.size} SELECTED`)),
+      filtered.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['','Form ID','Source Document','Status','Fields Mapping','Validation & Duplicate Check','Inspect'].map(t=>h('th',{},t)))),
+            h('tbody',{},filtered.map(r=>{
+              const canSelect=r.status==='ready';
+              const chk=h('input',{type:'checkbox',disabled:!canSelect,checked:selected.has(r.formId),onchange:e=>{
+                if(e.target.checked)selected.add(r.formId);else selected.delete(r.formId);
+                btnExecute.textContent='';btnExecute.append(ico('check'),`Integrate selected (${selected.size})`);
+                btnExecute.disabled=selected.size===0;
+              }});
+              const previewPair=r.mappedFields[0]?`${r.mappedFields[0].originalName} -> ${r.mappedFields[0].targetName}: ${r.mappedFields[0].value}`:r.unmappedFields[0]?`${r.unmappedFields[0].originalName}: ${r.unmappedFields[0].value}`:'—';
+              return h('tr',{},
+                h('td',{},chk),
+                h('td',{},h('button',{type:'button',class:'link-btn',onclick:()=>detail(r.formId)},'#'+r.formId)),
+                h('td',{},ico('file'),r.fileName,' ',h('span',{class:'chip'},r.sourceType.toUpperCase()),h('div',{class:'mono'},when(r.processedAt))),
+                h('td',{},statusBadge(r.status)),
+                h('td',{},
+                  h('div',{class:'chips'},
+                    h('span',{class:'badge ok'},`${r.mappedFields.length} mapped`),
+                    h('span',{class:'badge '+(r.unmappedFields.length?'warn':'')},`${r.unmappedFields.length} unmapped`)),
+                  h('div',{class:'mono',style:'margin-top:4px'},previewPair)),
+                h('td',{},h('div',{class:'val-list'},
+                  ...r.errors.map(e=>h('div',{class:'val-err'},e)),
+                  ...r.warnings.slice(0,2).map(w=>h('div',{class:'val-warn'},w)),
+                  (!r.errors.length&&!r.warnings.length)&&h('div',{class:'val-ok'},'Ready · all checks passed'))),
+                h('td',{},h('button',{type:'button',class:'btn sm',onclick:()=>openPayloadPreview(r)},'Preview Fields')));
+            }))))
+        :h('div',{class:'panel-body empty'},'No records match the current filter.'));
+  };
+
+  const load=async()=>{
+    try{
+      data=await api('/integration/preview');
+      draw();
+    }catch(e){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Integration Preview'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Could not load integration preview: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'DATA PIPELINE // VALIDATION & TARGET IMPORT'),h('h1',{},'Integration Preview'),h('p',{class:'sub'},'Validate record types, detect duplicates, map standardized fields, and run controlled imports.')),
+      h('div',{class:'filter-bar'},q,statusSel,btnSelectReady,btnExecute)),
+    targetBanner,
+    summaryBanner,
+    h('div',{class:'stats'},c1,c2,c3,c4,c5),
+    tabBar,
+    body);
+  load();
+}
+
+// ---- integration history ----
+async function renderIntegrationHistory(){
+  let data=null,tab='all';
+
+  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Successfully Integrated'),[c2,b2]=stat('Failed Attempts'),[c3,b3]=stat('Pending Forms');
+
+  const targetBanner=h('div',{hidden:true});
+  const tabBar=h('div',{class:'tabs'});
+  const body=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Integration Audit Log'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading integration history…')));
+
+  const badgeFor=s=>h('span',{class:'badge '+(s==='integrated'||s==='ready'?'ok':s==='failed'||s==='invalid'?'bad':'warn')},s.toUpperCase());
+
+  const showSnapshot=log=>{
+    const d=$('#intDialog');
+    let pretty=log.payloadSnapshotJson;
+    try{pretty=JSON.stringify(JSON.parse(log.payloadSnapshotJson),null,2)}catch{}
+    d.oncancel=e=>{e.preventDefault();d.close()};
+    d.onclick=e=>{if(e.target===e.currentTarget)d.close()};
+    d.replaceChildren(
+      h('div',{class:'dlg-head'},
+        h('div',{},h('h2',{},`Log #${log.id} · Form #${log.formId} (${log.fileName})`),h('div',{class:'mono'},`${log.status.toUpperCase()} · ${log.targetSystem}`)),
+        h('button',{type:'button',class:'btn sm',onclick:()=>d.close()},'Close')),
+      h('div',{class:'dlg-body'},
+        log.errorMessage&&h('div',{class:'alert-err',style:'margin-bottom:12px'},log.errorMessage),
+        h('div',{class:'mono',style:'margin-bottom:6px'},'PRESERVED INTEGRATION PAYLOAD SNAPSHOT'),
+        h('pre',{class:'pre-box'},pretty)));
+    d.showModal();
+  };
+
+  const retryLog=async log=>{
+    try{
+      const res=await api(`/integration/history/${log.id}/retry`,{method:'POST'});
+      const item=res.results?.[0];
+      toast(item?.status==='integrated'?`Form #${log.formId} integrated successfully!`:`Retry failed: ${item?.errorMessage||'Check error log'}`,item?.status==='integrated'?'ok':'bad');
+      await load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const draw=()=>{
+    if(!data)return;
+    b1.textContent=data.integratedCount;
+    b2.textContent=data.failedCount;
+    b3.textContent=data.pendingCount;
+
+    targetBanner.hidden=false;
+    targetBanner.className=data.target.isConfigured?'alert-ok':'alert-warn';
+    targetBanner.textContent=(data.target.isConfigured?'TARGET: ':'TARGET NOT CONFIGURED: ')+data.target.message;
+
+    tabBar.replaceChildren(
+      h('button',{type:'button',class:'tab'+(tab==='all'?' active':''),onclick:()=>{tab='all';draw()}},`All Attempts (${data.logs.length})`),
+      h('button',{type:'button',class:'tab'+(tab==='integrated'?' active':''),onclick:()=>{tab='integrated';draw()}},`Integrated (${data.integratedCount})`),
+      h('button',{type:'button',class:'tab'+(tab==='failed'?' active':''),onclick:()=>{tab='failed';draw()}},`Failed (${data.failedCount})`),
+      h('button',{type:'button',class:'tab'+(tab==='pending'?' active':''),onclick:()=>{tab='pending';draw()}},`Pending Forms (${data.pendingCount})`));
+
+    if(tab==='pending'){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},`Pending / Unintegrated Forms (${data.pendingForms.length})`),h('span',{},'AWAITING IMPORT')),
+        data.pendingForms.length
+          ?h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Form ID','Source File','Validation Status','Fields','Notes',''].map(t=>h('th',{},t)))),
+              h('tbody',{},data.pendingForms.map(r=>h('tr',{},
+                h('td',{},h('button',{type:'button',class:'link-btn',onclick:()=>detail(r.formId)},'#'+r.formId)),
+                h('td',{},ico('file'),r.fileName),
+                h('td',{},badgeFor(r.status)),
+                h('td',{class:'mono'},`${r.mappedFields.length} mapped / ${r.unmappedFields.length} unmapped`),
+                h('td',{class:'mono'},r.errors[0]||r.warnings[0]||'Ready for integration'),
+                h('td',{},h('button',{type:'button',class:'btn sm primary',onclick:()=>go('integration')},'Review in Preview')))))))
+          :h('div',{class:'panel-body empty'},'No pending forms remaining.'));
+      return;
+    }
+
+    const logs=data.logs.filter(l=>tab==='all'||l.status===tab);
+    body.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Integration Audit Log (${logs.length})`),h('span',{},'SQLITE AUDIT')),
+      logs.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Log ID','Source Form','Status','Target','Timestamp','Fields','Error Details','Actions'].map(t=>h('th',{},t)))),
+            h('tbody',{},logs.map(l=>h('tr',{},
+              h('td',{class:'mono'},'#'+l.id),
+              h('td',{},h('button',{type:'button',class:'link-btn',onclick:()=>detail(l.formId)},'#'+l.formId),' ',l.fileName),
+              h('td',{},badgeFor(l.status)),
+              h('td',{class:'mono'},l.targetSystem),
+              h('td',{class:'mono'},when(l.integratedAt||l.attemptedAt)),
+              h('td',{class:'mono'},`${l.mappedFieldCount}m / ${l.unmappedFieldCount}u`),
+              h('td',{class:'val-cell '+(l.errorMessage?'val-err':'mono')},l.errorMessage||'—'),
+              h('td',{},h('div',{class:'chips'},
+                h('button',{type:'button',class:'btn sm',onclick:()=>showSnapshot(l)},'Payload'),
+                l.status==='failed'&&h('button',{type:'button',class:'btn sm primary',onclick:()=>retryLog(l)},'Retry'))))))))
+        :h('div',{class:'panel-body empty'},'No integration attempts recorded yet.'));
+  };
+
+  const load=async()=>{
+    try{data=await api('/integration/history');draw()}
+    catch(e){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Integration Audit Log'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Could not load integration history: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'AUDIT LOG // INTEGRATION TRACKING'),h('h1',{},'Integration History'),h('p',{class:'sub'},'Track integrated, failed, and pending legacy forms with error diagnostics and safe retries.')),
+      h('button',{type:'button',class:'btn',onclick:()=>go('integration')},'Open Integration Preview')),
+    targetBanner,
+    h('div',{class:'stats'},c1,c2,c3),
+    tabBar,
+    body);
+  load();
+}
+
+// ---- cross-record manufacturing analytics ----
+async function renderAnalytics(){
+  let data=null,trendMode='monthly';
+  const fState={scope:'',machine:'',dateFrom:'',dateTo:'',failureType:'',department:'',shift:'',customField:'',customValue:''};
+
+  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Records Analysed'),[c2,b2]=stat('Total Breakdowns'),[c3,b3]=stat('Total Downtime'),[c4,b4]=stat('Avg Downtime / Event'),[c5,b5]=stat('Top Affected Machine');
+
+  const scopeSel=h('select',{class:'cam-select',id:'anaScope','aria-label':'Data scope',onchange:e=>{fState.scope=e.target.value;load()}},
+    h('option',{value:''},'Auto scope'),
+    h('option',{value:'integrated'},'Integrated records only'),
+    h('option',{value:'verified'},'All verified forms'));
+  const machSel=h('select',{class:'cam-select',id:'anaMachine','aria-label':'Machine filter',onchange:e=>{fState.machine=e.target.value;load()}});
+  const failSel=h('select',{class:'cam-select',id:'anaFailure','aria-label':'Failure type filter',onchange:e=>{fState.failureType=e.target.value;load()}});
+  const deptSel=h('select',{class:'cam-select',id:'anaDept','aria-label':'Department filter',onchange:e=>{fState.department=e.target.value;load()}});
+  const shiftSel=h('select',{class:'cam-select',id:'anaShift','aria-label':'Shift filter',onchange:e=>{fState.shift=e.target.value;load()}});
+  const fromIn=h('input',{type:'date',class:'cam-select','aria-label':'Date from',onchange:e=>{fState.dateFrom=e.target.value;load()}});
+  const toIn=h('input',{type:'date',class:'cam-select','aria-label':'Date to',onchange:e=>{fState.dateTo=e.target.value;load()}});
+  const customSel=h('select',{class:'cam-select','aria-label':'Custom variable',onchange:e=>{fState.customField=e.target.value;if(!e.target.value){fState.customValue='';customValIn.value='';load()}}});
+  const customValIn=h('input',{class:'inline-edit',type:'search',placeholder:'Variable value…',onkeydown:e=>{if(e.key==='Enter'){fState.customValue=customValIn.value;load()}}});
+  const applyBtn=h('button',{type:'button',class:'btn sm primary',onclick:()=>{fState.customValue=customValIn.value;load()}},'Apply');
+  const resetBtn=h('button',{type:'button',class:'btn sm',onclick:()=>{
+    Object.assign(fState,{machine:'',dateFrom:'',dateTo:'',failureType:'',department:'',shift:'',customField:'',customValue:''});
+    fromIn.value='';toIn.value='';customValIn.value='';load();
+  }},'Reset');
+
+  const scopeBanner=h('div',{hidden:true});
+  const noticesBox=h('div',{hidden:true});
+  const content=h('div',{},
+    h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Manufacturing Analytics'),h('span',{},'LOADING')),
+      h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Computing cross-record manufacturing analytics…'))));
+
+  const fmtMin=m=>{
+    if(m==null)return'—';
+    return m>=60?`${m} min (${(m/60).toFixed(1)} hr)`:`${m} min`;
+  };
+  const srcChips=ids=>h('div',{class:'src-list'},ids.slice(0,5).map(id=>h('button',{type:'button',class:'src-chip',onclick:()=>detail(id)},'#'+id)),
+    ids.length>5&&h('span',{class:'mono'},`+${ids.length-5}`));
+
+  const svgBarChart=(items,labelKey,valKey,color,unitSuffix='')=>{
+    if(!items.length)return null;
+    const max=Math.max(...items.map(x=>x[valKey]||0),1);
+    const rowH=28,padL=140,padR=78,w=560,barW=w-padL-padR,hPx=items.length*rowH+14;
+    const escSvg=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const trunc=s=>s.length>19?s.slice(0,18)+'…':s;
+    const bars=items.map((x,i)=>{
+      const y=8+i*rowH,v=x[valKey]||0,bw=Math.max(2,(v/max)*barW);
+      return `<text x="${padL-8}" y="${y+16}" text-anchor="end" fill="currentColor" font-size="11.5" font-family="ui-monospace,Consolas,monospace">${escSvg(trunc(x[labelKey]))}</text>`
+        +`<rect x="${padL}" y="${y+4}" width="${barW}" height="16" rx="2" fill="var(--line)" opacity="0.35"/>`
+        +`<rect x="${padL}" y="${y+4}" width="${bw}" height="16" rx="2" fill="${color}"/>`
+        +`<text x="${padL+barW+8}" y="${y+16}" fill="currentColor" font-size="11.5" font-family="ui-monospace,Consolas,monospace">${escSvg(v+unitSuffix)}</text>`;
+    }).join('');
+    return h('div',{class:'chart-box',html:`<svg class="chart-svg" viewBox="0 0 ${w} ${hPx}">${bars}</svg>`});
+  };
+
+  const svgTrendChart=(points)=>{
+    if(!points.length)return null;
+    const useBreakdowns=points.some(p=>p.breakdownCount>0);
+    const valKey=useBreakdowns?'breakdownCount':'totalRecords';
+    const max=Math.max(...points.map(p=>p[valKey]||0),1);
+    const w=620,hPx=190,padL=36,padB=32,padT=20,plotW=w-padL-20,plotH=hPx-padB-padT;
+    const step=plotW/points.length,bw=Math.min(40,step*0.6);
+    const escSvg=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const bars=points.map((p,i)=>{
+      const v=p[valKey]||0,bh=Math.max(3,(v/max)*plotH),x=padL+i*step+(step-bw)/2,y=padT+plotH-bh;
+      return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${useBreakdowns?'var(--warn)':'var(--brand)'}"/>`
+        +`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" fill="currentColor" font-size="10.5" font-family="ui-monospace,Consolas,monospace">${v}</text>`
+        +`<text x="${x+bw/2}" y="${padT+plotH+15}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="ui-monospace,Consolas,monospace">${escSvg(p.period)}</text>`;
+    }).join('');
+    const axis=`<line x1="${padL}" y1="${padT+plotH}" x2="${w-10}" y2="${padT+plotH}" stroke="var(--line)" stroke-width="1"/>`;
+    return h('div',{class:'chart-box',html:`<svg class="chart-svg" viewBox="0 0 ${w} ${hPx}">${axis}${bars}</svg>`});
+  };
+
+  const fillSelect=(sel,allLabel,opts,cur)=>{
+    sel.replaceChildren(h('option',{value:''},allLabel),...opts.map(o=>h('option',{value:o,selected:o===cur},o)));
+  };
+
+  const draw=()=>{
+    if(!data)return;
+    const s=data.summary,a=data.accuracy;
+    scopeSel.value=data.activeScope;
+    fillSelect(machSel,`All machines (${data.filters.machines.length})`,data.filters.machines,fState.machine);
+    fillSelect(failSel,`All failures (${data.filters.failureTypes.length})`,data.filters.failureTypes,fState.failureType);
+    fillSelect(deptSel,`All departments (${data.filters.departments.length})`,data.filters.departments,fState.department);
+    fillSelect(shiftSel,`All shifts (${data.filters.shifts.length})`,data.filters.shifts,fState.shift);
+    fillSelect(customSel,`Any variable (${data.filters.availableVariables.length})`,data.filters.availableVariables,fState.customField);
+
+    b1.textContent=`${s.totalRecordsAnalysed} (${s.totalFormsAnalysed} forms)`;
+    b2.textContent=s.hasBreakdownData?s.totalBreakdowns:'No data';
+    b3.textContent=s.hasDowntimeData?fmtMin(s.totalDowntimeMinutes):'No data';
+    b4.textContent=s.averageDowntimeMinutes!=null?fmtMin(s.averageDowntimeMinutes):'—';
+    b5.textContent=s.mostAffectedMachine||'—';
+
+    scopeBanner.hidden=false;
+    scopeBanner.className=data.integratedLogCount>0&&data.activeScope==='integrated'?'alert-ok':'alert-warn';
+    scopeBanner.textContent=data.scopeNotice;
+
+    if(data.notices.length){
+      noticesBox.hidden=false;
+      noticesBox.className='alert-warn';
+      noticesBox.replaceChildren(h('div',{class:'val-list'},...data.notices.map(n=>h('div',{},'• '+n))));
+    }else noticesBox.hidden=true;
+
+    // 1. Machine Breakdown panel
+    const machBreakdownItems=data.machineBreakdown.filter(m=>m.breakdownCount>0);
+    const machPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Machine-Wise Breakdowns'),h('span',{},`${data.machineBreakdown.length} MACHINES`)),
+      machBreakdownItems.length
+        ?h('div',{},
+          svgBarChart(machBreakdownItems.slice(0,10),'machine','breakdownCount','var(--brand)'),
+          h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Machine','Records','Breakdowns','Total Downtime','Avg Downtime','Forms'].map(t=>h('th',{},t)))),
+              h('tbody',{},data.machineBreakdown.map(m=>h('tr',{},
+                h('td',{style:'font-weight:600'},m.machine),
+                h('td',{class:'mono'},m.totalRecords),
+                h('td',{class:'mono'},m.breakdownCount),
+                h('td',{class:'mono'},m.validDowntimeCount>0?fmtMin(m.totalDowntimeMinutes):'Missing'),
+                h('td',{class:'mono'},m.averageDowntimeMinutes!=null?fmtMin(m.averageDowntimeMinutes):'—'),
+                h('td',{},srcChips(m.sourceFormIds))))))))
+        :h('div',{class:'panel-body empty'},
+          data.machineBreakdown.length
+            ?h('div',{},
+              h('p',{style:'margin:0 0 12px'},'Machines are present in the dataset, but none of these records contain identifiable breakdown or failure indicators.'),
+              h('div',{class:'table-wrap'},h('table',{},
+                h('thead',{},h('tr',{},['Machine','Total Records','Breakdowns','Downtime','Source Forms'].map(t=>h('th',{},t)))),
+                h('tbody',{},data.machineBreakdown.map(m=>h('tr',{},h('td',{style:'font-weight:600'},m.machine),h('td',{class:'mono'},m.totalRecords),h('td',{class:'mono'},'0'),h('td',{class:'mono'},'Missing'),h('td',{},srcChips(m.sourceFormIds))))))))
+            :'Insufficient machine data in the selected records.'));
+
+    // 2. Machine Downtime Comparison panel
+    const dtItems=data.machineBreakdown.filter(m=>m.validDowntimeCount>0);
+    const dtPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Downtime Comparison by Machine'),h('span',{},'UNITS: MINUTES')),
+      dtItems.length
+        ?h('div',{},
+          svgBarChart(dtItems.slice(0,10),'machine','totalDowntimeMinutes','var(--warn)',' min'),
+          h('div',{class:'panel-body mono'},`Valid downtime observations: ${a.recordsWithValidDowntime} · Missing downtime: ${a.recordsWithMissingDowntime}`))
+        :h('div',{class:'panel-body empty'},'No valid downtime values exist in the selected records. Missing downtime is kept distinct from zero.'));
+
+    // 3. Failure Reason Distribution panel
+    const failPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Failure Reason Distribution'),h('span',{},`${data.failureDistribution.length} TYPES`)),
+      data.failureDistribution.length
+        ?h('div',{},
+          svgBarChart(data.failureDistribution.slice(0,10),'failureType','count','var(--bad)'),
+          h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Failure Reason','Count','Machines','Downtime','Forms'].map(t=>h('th',{},t)))),
+              h('tbody',{},data.failureDistribution.map(f=>h('tr',{},
+                h('td',{style:'font-weight:600'},f.failureType,' ',f.isRepeated&&h('span',{class:'badge warn'},'REPEATED')),
+                h('td',{class:'mono'},f.count),
+                h('td',{},f.machines.length?f.machines.join(', '):'—'),
+                h('td',{class:'mono'},f.totalDowntimeMinutes!=null?fmtMin(f.totalDowntimeMinutes):'Missing'),
+                h('td',{},srcChips(f.sourceFormIds))))))))
+        :h('div',{class:'panel-body empty'},'No breakdown reason / fault code fields were found in the selected records.'));
+
+    // 4. Time-Based Trends panel
+    const trendPoints=trendMode==='yearly'?data.yearlyTrends:trendMode==='quarterly'?data.quarterlyTrends:data.monthlyTrends;
+    const trendPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},
+        h('span',{},`Time-Based Trends (${trendMode.toUpperCase()})`),
+        h('div',{class:'chips'},
+          ['monthly','quarterly','yearly'].map(m=>h('button',{type:'button',class:'btn sm '+(trendMode===m?'primary':''),onclick:()=>{trendMode=m;draw()}},m[0].toUpperCase()+m.slice(1))))),
+      trendPoints.length
+        ?h('div',{},
+          svgTrendChart(trendPoints),
+          h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Period','Records','Breakdowns','Downtime','Forms'].map(t=>h('th',{},t)))),
+              h('tbody',{},trendPoints.map(p=>h('tr',{},
+                h('td',{class:'mono'},p.period),
+                h('td',{class:'mono'},p.totalRecords),
+                h('td',{class:'mono'},p.breakdownCount),
+                h('td',{class:'mono'},p.validDowntimeCount>0?fmtMin(p.totalDowntimeMinutes):'Missing'),
+                h('td',{},srcChips(p.sourceFormIds))))))),
+          h('div',{class:'panel-body mono'},`Included (valid extracted date): ${a.recordsWithValidDate} · Excluded (missing/invalid date): ${a.recordsExcludedInvalidOrMissingDate}`))
+        :h('div',{class:'panel-body empty'},'No records with valid extracted dates were found for time-based analysis.'));
+
+    // 5. Historical vs Current Comparison
+    const cmp=data.HistoricalVsCurrent||data.historicalVsCurrent;
+    const eraView=e=>h('div',{class:'era-card'},
+      h('h3',{},e.label),
+      h('div',{class:'kv-row'},h('span',{},'Records'),h('strong',{class:'mono'},e.recordCount)),
+      h('div',{class:'kv-row'},h('span',{},'Breakdowns'),h('strong',{class:'mono'},e.breakdownCount)),
+      h('div',{class:'kv-row'},h('span',{},'Total Downtime'),h('strong',{class:'mono'},e.validDowntimeCount>0?fmtMin(e.totalDowntimeMinutes):'Missing')),
+      h('div',{class:'kv-row'},h('span',{},'Avg Downtime'),h('strong',{class:'mono'},e.averageDowntimeMinutes!=null?fmtMin(e.averageDowntimeMinutes):'—')),
+      h('div',{class:'kv-row'},h('span',{},'Top Machines'),h('span',{class:'mono'},e.topMachines.length?e.topMachines.join(', '):'—')),
+      h('div',{class:'kv-row'},h('span',{},'Top Failures'),h('span',{class:'mono'},e.topFailures.length?e.topFailures.join(', '):'—')));
+
+    const cmpPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},'Historical vs Current Comparison'),h('span',{},cmp.isCompatible?'COMPATIBLE':'NOT COMPARABLE')),
+      h('div',{class:'panel-body'},
+        h('div',{class:cmp.isCompatible?'alert-ok':'alert-warn'},cmp.message),
+        cmp.isCompatible&&h('div',{class:'chips',style:'margin-bottom:12px'},
+          cmp.breakdownDeltaPercent!=null&&h('span',{class:'badge '+(cmp.breakdownDeltaPercent>0?'bad':'ok')},`Breakdowns change: ${cmp.breakdownDeltaPercent>0?'+':''}${cmp.breakdownDeltaPercent}%`),
+          cmp.downtimeDeltaPercent!=null&&h('span',{class:'badge '+(cmp.downtimeDeltaPercent>0?'bad':'ok')},`Downtime change: ${cmp.downtimeDeltaPercent>0?'+':''}${cmp.downtimeDeltaPercent}%`),
+          cmp.recurringMachines.length&&h('span',{class:'chip'},'Recurring machines: '+cmp.recurringMachines.join(', ')),
+          cmp.sharedFailureTypes.length&&h('span',{class:'chip'},'Shared failures: '+cmp.sharedFailureTypes.join(', '))),
+        h('div',{class:'era-grid'},eraView(cmp.historical),eraView(cmp.current))));
+
+    // 6. Dynamic Numeric Variables + Accuracy Traceability
+    const numPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},`Dynamic Numeric Variables (${data.numericVariableSummaries.length})`),h('span',{},'ACTUAL VALUES ONLY')),
+      data.numericVariableSummaries.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Variable','Valid','Missing','Sum','Average','Min','Max','Source Forms'].map(t=>h('th',{},t)))),
+            h('tbody',{},data.numericVariableSummaries.map(n=>h('tr',{},
+              h('td',{style:'font-weight:600'},n.variableName),
+              h('td',{class:'mono'},n.validCount),
+              h('td',{class:'mono'},n.missingCount),
+              h('td',{class:'mono'},n.sum),
+              h('td',{class:'mono'},n.average),
+              h('td',{class:'mono'},n.min),
+              h('td',{class:'mono'},n.max),
+              h('td',{},srcChips(n.sourceFormIds)))))))
+        :h('div',{class:'panel-body empty'},'No numeric variables present in the filtered records.'));
+
+    const accPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},'Data Accuracy & Source Traceability'),h('span',{},'AUDIT COUNTS')),
+      h('div',{class:'panel-body'},
+        h('div',{class:'chips',style:'margin-bottom:10px'},
+          h('span',{class:'chip'},`Raw sources: ${a.rawSourceRows}`),
+          h('span',{class:'chip'},`Deduplicated: ${a.deduplicatedRecords}`),
+          h('span',{class:'chip'},`Duplicates excluded: ${a.duplicatesExcluded}`),
+          h('span',{class:'chip'},`Valid dates: ${a.recordsWithValidDate}`),
+          h('span',{class:'chip'},`Missing/invalid dates: ${a.recordsExcludedInvalidOrMissingDate}`),
+          h('span',{class:'chip'},`Valid downtime: ${a.recordsWithValidDowntime}`),
+          h('span',{class:'chip'},`Missing downtime: ${a.recordsWithMissingDowntime}`)),
+        h('div',{class:'mono',style:'margin-bottom:6px'},'TRACED SOURCE FORMS (CLICK TO INSPECT ORIGINAL RECORD)'),
+        a.tracedFormIds.length?srcChips(a.tracedFormIds):h('span',{class:'mono'},'None')));
+
+    content.replaceChildren(
+      h('div',{class:'grid-2'},machPanel,dtPanel),
+      h('div',{class:'grid-2'},failPanel,trendPanel),
+      cmpPanel,
+      numPanel,
+      accPanel);
+  };
+
+  const load=async()=>{
+    const params=new URLSearchParams();
+    for(const[k,v]of Object.entries(fState)){if(v)params.set(k,v)}
+    const qs=params.toString();
+    try{
+      data=await api('/analytics'+(qs?'?'+qs:''));
+      draw();
+    }catch(e){
+      content.replaceChildren(
+        h('div',{class:'panel'},
+          h('div',{class:'panel-head'},h('span',{},'Manufacturing Analytics'),h('span',{},'ERROR')),
+          h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Could not load analytics: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry')))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'DECISION SUPPORT // CROSS-RECORD INSIGHTS'),h('h1',{},'Manufacturing Data Analytics'),h('p',{class:'sub'},'Analyse historical and current records for breakdowns, downtime, failure patterns, and variable trends.')),
+      h('div',{class:'filter-bar'},scopeSel,machSel,failSel,deptSel,shiftSel,fromIn,toIn,customSel,customValIn,applyBtn,resetBtn)),
+    scopeBanner,
+    noticesBox,
+    h('div',{class:'stats'},c1,c2,c3,c4,c5),
+    content);
+  load();
+}
+
+// ---- custom report builder & export ----
+async function renderReportsBuilder(){
+  const reportTypes=[
+    ['comprehensive','Comprehensive Management Report'],
+    ['all_records','All Manufacturing Records'],
+    ['machine_breakdown','Machine-Wise Breakdown Analysis'],
+    ['downtime','Downtime Analysis'],
+    ['failure_reasons','Failure Reason Analysis'],
+    ['monthly_trends','Monthly Manufacturing Trends'],
+    ['yearly_trends','Yearly Manufacturing Trends'],
+    ['seasonal_analysis','Seasonal Breakdown Analysis'],
+    ['recurring_problems','Recurring Machine Problems'],
+    ['anomalies','Anomaly Detection Results'],
+    ['historical_vs_current','Historical vs Current Comparison'],
+    ['custom','Custom Selection']
+  ];
+  const defaultsByType={
+    comprehensive:['records','machines','downtime','failures','monthly','yearly','seasonal','recurring','anomalies','comparison'],
+    all_records:['records'],
+    machine_breakdown:['machines','records'],
+    downtime:['downtime','machines'],
+    failure_reasons:['failures','recurring'],
+    monthly_trends:['monthly'],
+    yearly_trends:['yearly'],
+    seasonal_analysis:['seasonal'],
+    recurring_problems:['recurring','failures'],
+    anomalies:['anomalies'],
+    historical_vs_current:['comparison'],
+    custom:['records','machines','failures','monthly']
+  };
+  let selectedSections=new Set(defaultsByType.comprehensive);
+  let previewData=null;
+
+  const nameIn=h('input',{type:'text',id:'repName',placeholder:'Auto-named from report type'});
+  const typeSel=h('select',{id:'repType',onchange:()=>{
+    if(typeSel.value!=='custom'){selectedSections=new Set(defaultsByType[typeSel.value]||defaultsByType.comprehensive)}
+    runPreview();
+  }},reportTypes.map(([v,l])=>h('option',{value:v},l)));
+  const fmtSel=h('select',{id:'repFormat',onchange:()=>{csvRow.hidden=fmtSel.value!=='csv';drawSections()}},
+    h('option',{value:'pdf'},'PDF Report (.pdf)'),
+    h('option',{value:'xlsx'},'Excel Workbook (.xlsx)'),
+    h('option',{value:'csv'},'CSV Export (.csv)'));
+  const csvSel=h('select',{id:'repCsvTarget'},
+    [['records','All / Filtered Records'],['machines','Machine Breakdown Analysis'],['downtime','Downtime Summary'],['failures','Failure Reason Analysis'],['seasonal','Seasonal Trends'],['monthly','Monthly Trends'],['yearly','Yearly Trends']]
+      .map(([v,l])=>h('option',{value:v},l)));
+  const csvRow=h('label',{hidden:true},'CSV Dataset',csvSel);
+
+  const scopeSel=h('select',{id:'repScope',onchange:()=>runPreview()},
+    h('option',{value:''},'Auto scope'),
+    h('option',{value:'integrated'},'Integrated records only'),
+    h('option',{value:'verified'},'All verified forms'));
+  const fromIn=h('input',{type:'date',id:'repFrom',onchange:()=>runPreview()});
+  const toIn=h('input',{type:'date',id:'repTo',onchange:()=>runPreview()});
+  const machSel=h('select',{id:'repMachine',onchange:()=>runPreview()});
+  const deptSel=h('select',{id:'repDept',onchange:()=>runPreview()});
+  const failSel=h('select',{id:'repFailure',onchange:()=>runPreview()});
+  const shiftSel=h('select',{id:'repShift',onchange:()=>runPreview()});
+
+  const machWrap=h('label',{},'Machine',machSel);
+  const deptWrap=h('label',{},'Department / Area',deptSel);
+  const failWrap=h('label',{},'Failure Category',failSel);
+  const shiftWrap=h('label',{},'Shift',shiftSel);
+
+  const secGrid=h('div',{class:'sec-grid'});
+  const previewPanel=h('div',{class:'panel mt'},
+    h('div',{class:'panel-head'},h('span',{},'Report Preview'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Preparing report preview…')));
+
+  const btnPreview=h('button',{type:'button',class:'btn',onclick:()=>runPreview()},'Refresh Preview');
+  const btnGen=h('button',{type:'button',class:'btn primary',id:'genReportBtn',onclick:()=>generate()},ico('download'),'Generate & Download');
+
+  const payload=()=>({
+    reportName:nameIn.value.trim()||null,
+    reportType:typeSel.value,
+    format:fmtSel.value,
+    csvTarget:fmtSel.value==='csv'?csvSel.value:null,
+    scope:scopeSel.value||null,
+    dateFrom:fromIn.value||null,
+    dateTo:toIn.value||null,
+    machine:machSel.value||null,
+    department:deptSel.value||null,
+    failureType:failSel.value||null,
+    shift:shiftSel.value||null,
+    sections:[...selectedSections]
+  });
+
+  const fillFilter=(wrap,sel,label,items)=>{
+    const cur=sel.value;
+    wrap.hidden=items.length===0;
+    sel.replaceChildren(h('option',{value:''},`All (${items.length})`),...items.map(x=>h('option',{value:x,selected:x===cur},x)));
+  };
+
+  const drawSections=()=>{
+    if(!previewData)return;
+    secGrid.replaceChildren(...previewData.sections.map(s=>h('div',{class:'sec-item'},
+      h('label',{},h('input',{type:'checkbox',checked:selectedSections.has(s.key),onchange:e=>{
+        if(e.target.checked)selectedSections.add(s.key);else selectedSections.delete(s.key);
+        typeSel.value='custom';
+      }}),s.title),
+      h('span',{class:'badge '+(s.hasSufficientData?'ok':'warn'),title:s.statusNote},s.hasSufficientData?'READY':'NO DATA'))));
+  };
+
+  const drawPreview=()=>{
+    if(!previewData)return;
+    const p=previewData,sum=p.summary;
+    scopeSel.value=p.activeScope;
+    fillFilter(machWrap,machSel,'Machine',p.availableFilters.machines);
+    fillFilter(deptWrap,deptSel,'Department',p.availableFilters.departments);
+    fillFilter(failWrap,failSel,'Failure',p.availableFilters.failureTypes);
+    fillFilter(shiftWrap,shiftSel,'Shift',p.availableFilters.shifts);
+    drawSections();
+
+    const avail=p.sections.filter(s=>selectedSections.has(s.key)&&s.hasSufficientData).length;
+    previewPanel.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Report Preview · ${p.reportName}`),h('span',{},`${avail} ACTIVE SECTION${avail===1?'':'S'}`)),
+      h('div',{class:'panel-body'},
+        h('div',{class:p.activeScope==='integrated'?'alert-ok':'alert-warn'},p.scopeNotice),
+        h('div',{class:'stats'},
+          h('div',{class:'card stat'},h('span',{},'Records Included'),h('b',{},`${sum.totalRecordsAnalysed} (${sum.totalFormsAnalysed} forms)`)),
+          h('div',{class:'card stat'},h('span',{},'Breakdowns'),h('b',{},sum.hasBreakdownData?sum.totalBreakdowns:'No data')),
+          h('div',{class:'card stat'},h('span',{},'Total Downtime'),h('b',{},sum.hasDowntimeData?`${sum.totalDowntimeMinutes} min`:'No data')),
+          h('div',{class:'card stat'},h('span',{},'Export Format'),h('b',{},fmtSel.value.toUpperCase()))),
+        h('div',{class:'mono',style:'margin-bottom:6px'},'KEY FINDINGS'),
+        h('ul',{style:'margin:0 0 14px;padding-left:18px'},p.keyFindings.map(f=>h('li',{},f))),
+        p.limitations.length&&h('div',{class:'alert-warn'},
+          h('strong',{},'Data Limitations & Omitted Sections: '),
+          p.limitations.join(' · ')),
+        h('div',{class:'mono',style:'margin:12px 0 6px'},`SAMPLE SUPPORTING RECORDS (${p.sampleRecords.length} OF ${sum.totalRecordsAnalysed})`),
+        p.sampleRecords.length
+          ?h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Form ID','Source File','Date','Machine','Failure','Downtime','Fields'].map(t=>h('th',{},t)))),
+              h('tbody',{},p.sampleRecords.map(r=>h('tr',{},
+                h('td',{},h('button',{type:'button',class:'link-btn',onclick:()=>detail(r.formId)},'#'+r.formId)),
+                h('td',{},ico('file'),r.fileName),
+                h('td',{class:'mono'},r.eventDate?r.eventDate.slice(0,10):'Missing'),
+                h('td',{},r.machine||'—'),
+                h('td',{},r.failureReason||'—'),
+                h('td',{class:'mono'},r.downtimeMinutes!=null?`${r.downtimeMinutes} min`:'—'),
+                h('td',{class:'mono'},`${r.fieldPairs.length} fields`))))))
+          :h('div',{class:'empty'},'No matching records exist for these filters. Generating a report will output a clearly labeled 0-record summary without fake data.')));
+  };
+
+  const runPreview=async()=>{
+    try{
+      previewData=await api('/reports/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+      drawPreview();
+    }catch(e){
+      toast(e.message,'bad');
+      previewPanel.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Report Preview'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},e.message)));
+    }
+  };
+
+  const generate=async()=>{
+    btnGen.disabled=true;
+    try{
+      const res=await api('/reports/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+      toast(`Generated "${res.report.reportName}" (${res.report.format.toUpperCase()})`,'ok');
+      const a=h('a',{href:res.downloadUrl,download:''});
+      a.click();
+    }catch(e){
+      toast(e.message,'bad');
+    }finally{
+      btnGen.disabled=false;
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'REPORTING & EXPORT MANAGEMENT'),h('h1',{},'Custom Report Builder'),h('p',{class:'sub'},'Configure filters, preview verified findings, and export traceable PDF, Excel, or CSV reports.')),
+      h('div',{class:'chips'},btnPreview,h('button',{type:'button',class:'btn',onclick:()=>go('reportHistory')},'Report History'),btnGen)),
+    h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Report Configuration & Dynamic Filters'),h('span',{},'ACTUAL DATA ONLY')),
+      h('div',{class:'panel-body'},
+        h('div',{class:'form-grid'},
+          h('label',{},'Report Title',nameIn),
+          h('label',{},'Report Type',typeSel),
+          h('label',{},'Export Format',fmtSel),
+          csvRow,
+          h('label',{},'Data Scope',scopeSel),
+          h('label',{},'Date From',fromIn),
+          h('label',{},'Date To',toIn),
+          machWrap,deptWrap,failWrap,shiftWrap),
+        h('div',{class:'mono',style:'margin-top:16px'},'INCLUDE ANALYSIS SECTIONS (AVAILABILITY COMPUTED FROM DATASET)'),
+        secGrid)),
+    previewPanel);
+
+  runPreview();
+}
+
+// ---- report history ----
+async function renderReportHistory(){
+  let items=[];
+  const body=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Generated Reports'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading report history…')));
+
+  const fmtBytes=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':b>=1024?(b/1024).toFixed(1)+' KB':b+' B';
+
+  const del=async r=>{
+    if(!confirm(`Delete report "${r.reportName}"?`))return;
+    try{await api('/reports/history/'+r.id,{method:'DELETE'});items=items.filter(x=>x.id!==r.id);draw();toast('Report deleted.')}
+    catch(e){toast(e.message,'bad')}
+  };
+
+  const draw=()=>{
+    body.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Generated Reports (${items.length})`),h('span',{},'STORED ON DISK + SQLITE')),
+      items.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['ID','Report Name','Type','Format','Generated','Applied Filters','Records','Size','Status','Actions'].map(t=>h('th',{},t)))),
+            h('tbody',{},items.map(r=>{
+              const fTxt=Object.entries(r.appliedFilters).map(([k,v])=>`${k}=${v}`).join(', ')||'None';
+              return h('tr',{},
+                h('td',{class:'mono'},'#'+r.id),
+                h('td',{style:'font-weight:600'},r.reportName),
+                h('td',{class:'mono'},r.reportType),
+                h('td',{},h('span',{class:'chip'},r.format.toUpperCase())),
+                h('td',{class:'mono'},when(r.generatedAt)),
+                h('td',{class:'mono val-cell'},fTxt),
+                h('td',{class:'mono'},r.recordCount),
+                h('td',{class:'mono'},fmtBytes(r.fileSizeBytes)),
+                h('td',{},h('span',{class:'badge '+(r.status==='completed'?'ok':'bad')},r.status.toUpperCase())),
+                h('td',{},h('div',{class:'chips'},
+                  r.fileAvailable&&h('a',{class:'btn sm primary',href:`/api/reports/history/${r.id}/download`,download:''},ico('download'),'Download'),
+                  h('button',{type:'button',class:'btn sm danger',title:'Delete',onclick:()=>del(r)},ico('trash')))));
+            }))))
+        :h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No reports generated yet.'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>go('reports')},ico('report'),'Open Report Builder')));
+  };
+
+  const load=async()=>{
+    try{items=await api('/reports/history');draw()}
+    catch(e){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Generated Reports'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Could not load report history: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'REPORT REPOSITORY // GENERATED EXPORTS'),h('h1',{},'Report History'),h('p',{class:'sub'},'Review and re-download previously generated PDF, Excel, and CSV reports.')),
+      h('button',{type:'button',class:'btn primary',onclick:()=>go('reports')},ico('report'),'New Report')),
+    body);
+  load();
+}
+
+// ---- predictive maintenance & risk assessment ----
+async function renderPredictive(){
+  let data=null,scope='',horizonDays=30,forecastMonths=3;
+
+  const scopeSel=h('select',{class:'cam-select',id:'predScope','aria-label':'Data scope',onchange:e=>{scope=e.target.value;load(false)}},
+    h('option',{value:''},'Auto scope'),
+    h('option',{value:'integrated'},'Integrated records only'),
+    h('option',{value:'verified'},'All verified forms'));
+  const horSel=h('select',{class:'cam-select',id:'predHorizon','aria-label':'Breakdown risk horizon',onchange:e=>{horizonDays=Number(e.target.value);load(false)}},
+    [7,30,90].map(d=>h('option',{value:d,selected:d===30},`Risk horizon: ${d}d`)));
+  const fcSel=h('select',{class:'cam-select',id:'predForecastMonths','aria-label':'Downtime forecast horizon',onchange:e=>{forecastMonths=Number(e.target.value);load(false)}},
+    [1,3,6].map(m=>h('option',{value:m,selected:m===3},`Forecast: ${m} mo`)));
+  const saveRunBtn=h('button',{type:'button',class:'btn primary',id:'runPredBtn',onclick:()=>load(true)},ico('predictive'),'Run & Save Predictions');
+
+  const content=h('div',{},
+    h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Predictive Data Readiness'),h('span',{},'LOADING')),
+      h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Assessing dataset readiness and chronological signals…'))));
+
+  const srcChips=ids=>ids.length
+    ?h('div',{class:'src-list'},ids.slice(0,5).map(id=>h('button',{type:'button',class:'src-chip',onclick:()=>detail(id)},'#'+id)),ids.length>5&&h('span',{class:'mono'},`+${ids.length-5}`))
+    :h('span',{class:'mono'},'—');
+
+  const riskBadge=lvl=>h('span',{class:'badge '+(lvl==='high'?'bad':lvl==='medium'?'warn':'ok')},lvl.toUpperCase());
+
+  const svgForecastChart=series=>{
+    if(!series.length)return null;
+    const max=Math.max(...series.map(p=>p.upperBoundMinutes??p.downtimeMinutes??0),1);
+    const w=640,hPx=200,padL=42,padB=32,padT=22,plotW=w-padL-20,plotH=hPx-padB-padT;
+    const step=plotW/series.length,bw=Math.min(38,step*0.58);
+    const escSvg=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const items=series.map((p,i)=>{
+      const v=p.downtimeMinutes||0,bh=Math.max(3,(v/max)*plotH),x=padL+i*step+(step-bw)/2,y=padT+plotH-bh;
+      const fill=p.isForecast?'var(--accent)':'var(--brand)';
+      const dash=p.isForecast?' stroke="var(--text)" stroke-dasharray="3,2" stroke-width="1"':'';
+      let band='';
+      if(p.isForecast&&p.upperBoundMinutes!=null&&p.lowerBoundMinutes!=null){
+        const yHi=padT+plotH-Math.min(plotH,(p.upperBoundMinutes/max)*plotH);
+        const yLo=padT+plotH-Math.min(plotH,(p.lowerBoundMinutes/max)*plotH);
+        band=`<line x1="${x+bw/2}" y1="${yHi}" x2="${x+bw/2}" y2="${yLo}" stroke="var(--warn)" stroke-width="2"/>`;
+      }
+      return `${band}<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${fill}"${dash}/>`
+        +`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" fill="currentColor" font-size="10" font-family="ui-monospace,Consolas,monospace">${Math.round(v)}</text>`
+        +`<text x="${x+bw/2}" y="${padT+plotH+15}" text-anchor="middle" fill="${p.isForecast?'var(--accent-ink)':'var(--muted)'}" font-size="10" font-family="ui-monospace,Consolas,monospace">${escSvg(p.period)}</text>`;
+    }).join('');
+    const axis=`<line x1="${padL}" y1="${padT+plotH}" x2="${w-10}" y2="${padT+plotH}" stroke="var(--line)" stroke-width="1"/>`;
+    return h('div',{class:'chart-box',html:`<svg class="chart-svg" viewBox="0 0 ${w} ${hPx}">${axis}${items}</svg>`});
+  };
+
+  const draw=()=>{
+    if(!data)return;
+    const as=data.assessment;
+    scopeSel.value=as.activeScope;
+    saveRunBtn.disabled=!data.breakdownModelSupported&&!data.downtimeForecast.supported;
+
+    // 1. Data Assessment Panel
+    const assessPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Step 1 · Data Readiness & Completeness Assessment'),
+        h('div',{class:'chips'},
+          h('span',{class:'badge '+(as.canEstimateBreakdownRisk?'ok':'warn')},'ML RISK: '+(as.canEstimateBreakdownRisk?'READY':'INSUFFICIENT DATA')),
+          h('span',{class:'badge '+(as.canForecastDowntime?'ok':'warn')},'DOWNTIME FORECAST: '+(as.canForecastDowntime?'READY':'INSUFFICIENT DATA')))),
+      h('div',{class:'panel-body'},
+        h('div',{class:as.activeScope==='integrated'?'alert-ok':'alert-warn'},as.scopeNotice),
+        h('div',{class:'stats'},
+          h('div',{class:'card stat'},h('span',{},'Total Records'),h('b',{},as.totalRecords)),
+          h('div',{class:'card stat'},h('span',{},'Dated Machine Rows'),h('b',{},`${as.recordsWithValidDate} / ${as.recordsWithMachine}`)),
+          h('div',{class:'card stat'},h('span',{},'Breakdowns vs Normal'),h('b',{},`${as.recordsWithBreakdownLabel} / ${as.normalOperatingRecords}`)),
+          h('div',{class:'card stat'},h('span',{},'Valid Downtime / Months'),h('b',{},`${as.recordsWithValidDowntime} / ${as.distinctMonthlyPeriods} mo`)),
+          h('div',{class:'card stat'},h('span',{},'Sensor Variables'),h('b',{},as.sensorFieldsPresent.length))),
+        h('div',{class:'grid-2',style:'margin-top:0'},
+          h('div',{},
+            h('div',{class:'mono',style:'margin-bottom:6px'},'CURRENTLY POSSIBLE ANALYSES'),
+            h('ul',{style:'margin:0;padding-left:18px'},as.possibleAnalyses.map(x=>h('li',{},x)))),
+          h('div',{},
+            h('div',{class:'mono',style:'margin-bottom:6px'},'MISSING PREREQUISITES & GAPS'),
+            as.missingPrerequisites.length
+              ?h('ul',{style:'margin:0;padding-left:18px;color:var(--warn)'},as.missingPrerequisites.map(x=>h('li',{},x)))
+              :h('p',{class:'val-ok',style:'margin:0'},'All chronological and label prerequisites satisfied.')))));
+
+    // 2. Historical Machine Health Indicators
+    const healthPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},'Historical Machine Health Indicators'),h('span',{},'OBSERVED HISTORY ONLY · NOT ML PREDICTIONS')),
+      data.healthIndicators.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Machine','Records','Breakdowns','Normal Ops','Hist. Rate','Total Downtime','Avg Downtime','MTBB (days)','Trend','Recurring Failures','Forms'].map(t=>h('th',{},t)))),
+            h('tbody',{},data.healthIndicators.map(m=>h('tr',{},
+              h('td',{style:'font-weight:600'},m.machine),
+              h('td',{class:'mono'},m.totalRecords),
+              h('td',{class:'mono'},m.breakdownCount),
+              h('td',{class:'mono'},m.normalOperatingCount),
+              h('td',{class:'mono'},pct(m.breakdownRate)),
+              h('td',{class:'mono'},m.totalDowntimeMinutes!=null?`${m.totalDowntimeMinutes} min`:'Missing'),
+              h('td',{class:'mono'},m.averageDowntimeMinutes!=null?`${m.averageDowntimeMinutes} min`:'—'),
+              h('td',{class:'mono'},m.meanTimeBetweenBreakdownsDays!=null?`${m.meanTimeBetweenBreakdownsDays} d`:'—'),
+              h('td',{class:'mono'},m.frequencyTrend),
+              h('td',{},m.recurringFailures.length?m.recurringFailures.join(', '):'—'),
+              h('td',{},srcChips(m.sourceFormIds)))))))
+        :h('div',{class:'panel-body empty'},'No machine identifiers exist in the current records.'));
+
+    // 3. Breakdown Risk Estimation + Evaluation
+    const ev=data.breakdownEvaluation;
+    const riskPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},`Breakdown Risk Estimates (${data.horizonDays}-Day Horizon)`),h('span',{},data.breakdownModelSupported?'CAUSAL LOGISTIC REGRESSION':'UNAVAILABLE')),
+      data.breakdownModelSupported&&ev
+        ?h('div',{},
+          h('div',{class:'panel-body'},
+            h('div',{class:'alert-ok'},`${ev.statusNote} Accuracy: ${pct(ev.modelAccuracy)} vs Baseline: ${pct(ev.baselineAccuracy)} · Brier: ${ev.modelBrierScore} (Baseline: ${ev.baselineBrierScore}) · Precision: ${pct(ev.modelPrecision)} · Recall: ${pct(ev.modelRecall)}`),
+            h('div',{class:'table-wrap'},
+              h('table',{},
+                h('thead',{},h('tr',{},['Machine','Est. Risk','Level','Contributing Factors','Uncertainty','Forms'].map(t=>h('th',{},t)))),
+                h('tbody',{},data.breakdownRisks.map(r=>h('tr',{},
+                  h('td',{style:'font-weight:600'},r.machine),
+                  h('td',{class:'mono'},pct(r.riskProbability)),
+                  h('td',{},riskBadge(r.riskLevel)),
+                  h('td',{},r.contributingFactors.join('; ')),
+                  h('td',{class:'mono'},r.uncertaintyNote),
+                  h('td',{},srcChips(r.sourceFormIds)))))))))
+        :h('div',{class:'panel-body'},
+          h('div',{class:'alert-warn',style:'margin:0'},as.breakdownReadinessReason)));
+
+    // 4. Downtime Forecast
+    const fc=data.downtimeForecast;
+    const fcPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},`Downtime Forecast (${fc.forecastMonths} Months)`),h('span',{},fc.supported?'CHRONOLOGICAL TREND':'UNAVAILABLE')),
+      fc.supported&&fc.evaluation
+        ?h('div',{},
+          h('div',{class:'panel-body',style:'padding-bottom:0'},
+            h('div',{class:'alert-ok',style:'margin-bottom:8px'},`${fc.statusNote} (Holdout MAE: ${fc.evaluation.modelMae} min vs Baseline MAE: ${fc.evaluation.baselineMae} min)`)),
+          svgForecastChart(fc.series),
+          h('div',{class:'table-wrap'},
+            h('table',{},
+              h('thead',{},h('tr',{},['Period','Type','Downtime (min)','Uncertainty Band (95%)'].map(t=>h('th',{},t)))),
+              h('tbody',{},fc.series.map(p=>h('tr',{},
+                h('td',{class:'mono'},p.period),
+                h('td',{},h('span',{class:'chip'},p.isForecast?'FORECAST':'HISTORICAL')),
+                h('td',{class:'mono'},p.downtimeMinutes),
+                h('td',{class:'mono'},p.isForecast?`${p.lowerBoundMinutes} – ${p.upperBoundMinutes} min`:`${p.recordCount} observed record(s)`)))))))
+        :h('div',{class:'panel-body'},
+          h('div',{class:'alert-warn',style:'margin:0'},fc.statusNote)));
+
+    // 5. Evidence-based Recommendations & Limitations
+    const recPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},`Evidence-Based Maintenance Recommendations (${data.recommendations.length})`),h('span',{},'ADVISORY ONLY · NO AUTO-CONTROL')),
+      h('div',{class:'table-wrap'},
+        h('table',{},
+          h('thead',{},h('tr',{},['Priority','Target','Recommendation','Supporting Rationale','Suggested Action','Forms'].map(t=>h('th',{},t)))),
+          h('tbody',{},data.recommendations.map(r=>h('tr',{},
+            h('td',{},riskBadge(r.severity==='info'?'low':r.severity)),
+            h('td',{style:'font-weight:600'},r.machine),
+            h('td',{},r.title),
+            h('td',{class:'val-cell'},r.rationale),
+            h('td',{class:'val-cell'},r.actionSuggestion),
+            h('td',{},srcChips(r.sourceFormIds))))))));
+
+    const limPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},'Model Limitations & Epistemic Safeguards'),h('span',{},'TRANSPARENCY')),
+      h('div',{class:'panel-body'},
+        h('ul',{style:'margin:0;padding-left:18px'},data.limitations.map(l=>h('li',{},l)))));
+
+    content.replaceChildren(
+      assessPanel,
+      healthPanel,
+      h('div',{class:'grid-2'},riskPanel,fcPanel),
+      recPanel,
+      limPanel);
+  };
+
+  const load=async(save=false)=>{
+    saveRunBtn.disabled=true;
+    try{
+      if(save){
+        data=await api('/predictive/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scope:scope||null,horizonDays,forecastMonths,savePredictions:true})});
+        toast('Evaluated models and saved predictions to Prediction History.','ok');
+      }else{
+        const qs=new URLSearchParams({horizonDays:String(horizonDays),forecastMonths:String(forecastMonths)});
+        if(scope)qs.set('scope',scope);
+        data=await api('/predictive/dashboard?'+qs.toString());
+      }
+      draw();
+    }catch(e){
+      content.replaceChildren(
+        h('div',{class:'panel'},
+          h('div',{class:'panel-head'},h('span',{},'Predictive Maintenance'),h('span',{},'ERROR')),
+          h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Failed to run assessment: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load(false)},'Retry')))));
+    }finally{
+      if(data)saveRunBtn.disabled=!data.breakdownModelSupported&&!data.downtimeForecast.supported;
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'PREDICTIVE MAINTENANCE // DATA READINESS & RISK ESTIMATION'),h('h1',{},'Predictive Maintenance'),h('p',{class:'sub'},'Assess historical data readiness, inspect machine health indicators, and run chronological breakdown & downtime models.')),
+      h('div',{class:'filter-bar'},scopeSel,horSel,fcSel,h('button',{type:'button',class:'btn',onclick:()=>go('predictionHistory')},'Prediction History'),saveRunBtn)),
+    content);
+  load(false);
+}
+
+// ---- prediction history & actual outcomes ----
+async function renderPredictionHistory(){
+  let items=[];
+  const body=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Prediction Audit Log'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading prediction history…')));
+
+  const openOutcomeModal=p=>{
+    const d=$('#intDialog');
+    const sel=h('select',{class:'cam-select',style:'width:100%'},
+      [['breakdown_occurred','Breakdown occurred'],['no_breakdown','No breakdown occurred'],['partial_downtime','Recorded actual downtime / partial issue']]
+        .map(([v,l])=>h('option',{value:v,selected:p.actualOutcome===v},l)));
+    const notes=h('textarea',{rows:3,placeholder:'Observed downtime, maintenance findings, or date…'},p.actualOutcomeNotes||'');
+    const saveBtn=h('button',{type:'button',class:'btn primary',onclick:async()=>{
+      saveBtn.disabled=true;
+      try{
+        await api(`/predictive/history/${p.id}/outcome`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({actualOutcome:sel.value,notes:notes.value})});
+        d.close();toast('Actual outcome recorded.','ok');load();
+      }catch(e){toast(e.message,'bad');saveBtn.disabled=false}
+    }},ico('check'),'Save Outcome');
+
+    d.oncancel=e=>{e.preventDefault();d.close()};
+    d.onclick=e=>{if(e.target===e.currentTarget)d.close()};
+    d.replaceChildren(
+      h('div',{class:'dlg-head'},h('div',{},h('h2',{},`Record Actual Outcome · #${p.id} (${p.machine})`),h('div',{class:'mono'},`${p.predictionType} · ${p.predictionPeriod}`)),
+        h('button',{type:'button',class:'x',title:'Close',onclick:()=>d.close()},ico('x'))),
+      h('div',{class:'dlg-body'},
+        h('div',{class:'field-grid'},
+          h('label',{},'Actual Outcome',sel),
+          h('label',{},'Notes / Measured Downtime',notes)),
+        h('div',{class:'cam-foot'},h('button',{type:'button',class:'btn',onclick:()=>d.close()},'Cancel'),saveBtn)));
+    d.showModal();
+  };
+
+  const draw=()=>{
+    body.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Stored Predictions (${items.length})`),h('span',{},'PREDICTED VS ACTUAL')),
+      items.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['ID','Machine','Type','Model','Period','Predicted Value','Uncertainty','Actual Outcome',''].map(t=>h('th',{},t)))),
+            h('tbody',{},items.map(p=>{
+              const valStr=p.predictionType==='breakdown_risk'?pct(p.predictedValue)+' ('+p.riskLevel.toUpperCase()+')':`${p.predictedValue} min`;
+              return h('tr',{},
+                h('td',{class:'mono'},'#'+p.id),
+                h('td',{style:'font-weight:600'},p.machine),
+                h('td',{class:'mono'},p.predictionType),
+                h('td',{class:'mono'},`${p.modelName} (${p.modelVersion})`),
+                h('td',{class:'mono'},p.predictionPeriod),
+                h('td',{class:'mono'},valStr),
+                h('td',{class:'mono val-cell'},p.uncertaintyNote),
+                h('td',{},p.actualOutcome?h('div',{},h('span',{class:'badge ok'},p.actualOutcome),p.actualOutcomeNotes&&h('div',{class:'mono'},p.actualOutcomeNotes)):h('span',{class:'mono'},'Pending outcome')),
+                h('td',{},h('button',{type:'button',class:'btn sm',onclick:()=>openOutcomeModal(p)},p.actualOutcome?'Update Outcome':'Record Outcome')));
+            }))))
+        :h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No saved predictions yet. Predictions are saved only when sufficient data supports running the models and you click "Run & Save Predictions".'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>go('predictive')},ico('predictive'),'Open Predictive Maintenance')));
+  };
+
+  const load=async()=>{
+    try{items=await api('/predictive/history');draw()}
+    catch(e){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Prediction Audit Log'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Could not load prediction history: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'MODEL AUDIT // PREDICTED VS ACTUAL OUTCOMES'),h('h1',{},'Prediction History'),h('p',{class:'sub'},'Compare historical model predictions against actual observed maintenance outcomes.')),
+      h('button',{type:'button',class:'btn',onclick:()=>go('predictive')},'Back to Predictive Maintenance')),
+    body);
+  load();
+}
+
+// ---- automated data sources & synchronization ----
+async function renderDataSources(){
+  let caps=[],sources=[];
+  const capPanel=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Environment Connector Discovery'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body'},'Checking supported manufacturing connectors…'));
+  const srcPanel=h('div',{class:'panel mt'},
+    h('div',{class:'panel-head'},h('span',{},'Configured External Data Sources'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading external data sources…')));
+
+  const statusBadge=s=>h('span',{class:'badge '+(s==='connected'?'ok':s==='error'||s==='unconfigured_dependency'?'bad':'warn')},s.toUpperCase());
+
+  const openSourceModal=(existing=null)=>{
+    const d=$('#intDialog');
+    const nameIn=h('input',{type:'text',value:existing?.name||'',placeholder:'e.g. Plant-A CSV Feed'});
+    const typeSel=h('select',{},caps.map(c=>h('option',{value:c.sourceType,selected:(existing?.sourceType||'csv_excel')===c.sourceType},`${c.displayName} (${c.isAvailableInEnvironment?'Ready':'Needs Driver/System'})`)));
+    const catSel=h('select',{},['production','machine_status','downtime','orders','equipment','quality','mixed'].map(c=>h('option',{value:c,selected:(existing?.dataCategory||'production')===c},c)));
+    const targetIn=h('input',{type:'text',value:existing?.connectionTarget||'',placeholder:'File/folder path, SQLite path, or https://api...'});
+    const queryIn=h('input',{type:'text',value:existing?.queryOrEndpoint||'',placeholder:'Sheet name, SQLite table, or API param (since)'});
+    const wmIn=h('input',{type:'text',value:existing?.watermarkField||'',placeholder:'e.g. UpdatedAt or Date'});
+    const idIn=h('input',{type:'text',value:existing?.sourceIdField||'',placeholder:'e.g. RecordId or OrderNo'});
+    const authSel=h('select',{},['none','bearer','api_key','basic'].map(a=>h('option',{value:a,selected:(existing?.authType||'none')===a},a.toUpperCase())));
+    const hdrIn=h('input',{type:'text',value:existing?.authHeaderName||'',placeholder:'Header name (X-API-Key) or Basic user'});
+    const secIn=h('input',{type:'password',value:'',autocomplete:'new-password',placeholder:existing?.hasSecret?'Saved (leave blank to keep)':'Password, token, or API key'});
+    const intSel=h('select',{},[[0,'Manual only'],[5,'Every 5 minutes'],[15,'Every 15 minutes'],[60,'Every 60 minutes'],[1440,'Daily (24h)']].map(([m,l])=>h('option',{value:m,selected:(existing?.syncIntervalMinutes??0)===m},l)));
+    const enChk=h('input',{type:'checkbox',checked:existing?existing.isEnabled:true});
+
+    const saveBtn=h('button',{type:'button',class:'btn primary',onclick:async()=>{
+      saveBtn.disabled=true;
+      try{
+        const body={
+          name:nameIn.value,sourceType:typeSel.value,dataCategory:catSel.value,
+          connectionTarget:targetIn.value,queryOrEndpoint:queryIn.value||null,
+          watermarkField:wmIn.value||null,sourceIdField:idIn.value||null,
+          authType:authSel.value,authHeaderName:hdrIn.value||null,authSecret:secIn.value||null,
+          isEnabled:enChk.checked,syncIntervalMinutes:Number(intSel.value)
+        };
+        if(existing) await api('/sync/sources/'+existing.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        else await api('/sync/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        d.close();toast(existing?'Data source updated.':'Data source registered.','ok');load();
+      }catch(e){toast(e.message,'bad');saveBtn.disabled=false}
+    }},ico('check'),existing?'Save Changes':'Register Source');
+
+    d.oncancel=e=>{e.preventDefault();d.close()};
+    d.onclick=e=>{if(e.target===e.currentTarget)d.close()};
+    d.replaceChildren(
+      h('div',{class:'dlg-head'},h('h2',{},existing?`Edit Data Source · ${existing.name}`:'Register External Data Source'),h('button',{type:'button',class:'x',title:'Close',onclick:()=>d.close()},ico('x'))),
+      h('div',{class:'dlg-body'},
+        h('div',{class:'form-grid'},
+          h('label',{},'Source Name',nameIn),
+          h('label',{},'Connector Type',typeSel),
+          h('label',{},'Data Category',catSel),
+          h('label',{},'Connection Target (URL / File / Path)',targetIn),
+          h('label',{},'Table / Sheet / Query Param',queryIn),
+          h('label',{},'Incremental Watermark Field',wmIn),
+          h('label',{},'External Record ID Field',idIn),
+          h('label',{},'Schedule Interval',intSel),
+          h('label',{},'Authentication Type',authSel),
+          h('label',{},'Auth Header / Username',hdrIn),
+          h('label',{},'Auth Secret (Encrypted at Rest)',secIn),
+          h('label',{style:'display:flex;align-items:center;gap:8px;padding-top:20px'},enChk,'Enabled for synchronization')),
+        h('div',{class:'cam-foot'},h('button',{type:'button',class:'btn',onclick:()=>d.close()},'Cancel'),saveBtn)));
+    d.showModal();
+  };
+
+  const testSource=async s=>{
+    try{
+      const res=await api(`/sync/sources/${s.id}/test`,{method:'POST'});
+      toast(res.result.message,res.result.success?'ok':'bad');load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const syncNow=async s=>{
+    try{
+      const job=await api(`/sync/sources/${s.id}/run`,{method:'POST'});
+      toast(job.status==='completed'?`Synced ${s.name}: +${job.recordsInserted} new, ${job.recordsUpdated} updated, ${job.duplicatesSkipped} skipped`:`Sync failed: ${job.errorMessage}`,job.status==='completed'?'ok':'bad');
+      load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const toggleSource=async s=>{
+    try{await api(`/sync/sources/${s.id}/enabled`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({isEnabled:!s.isEnabled})});load()}
+    catch(e){toast(e.message,'bad')}
+  };
+
+  const deleteSource=async s=>{
+    if(!confirm(`Delete data source "${s.name}"? Synced historical records in FormRecords are preserved.`))return;
+    try{await api('/sync/sources/'+s.id,{method:'DELETE'});toast('Data source removed.');load()}
+    catch(e){toast(e.message,'bad')}
+  };
+
+  const draw=()=>{
+    capPanel.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},'Available & External-Dependency Connectors'),h('span',{},`${caps.filter(c=>c.isAvailableInEnvironment).length} READY IN ENVIRONMENT`)),
+      h('div',{class:'table-wrap'},
+        h('table',{},
+          h('thead',{},h('tr',{},['Connector','Type','Environment Status','Capabilities / Missing Dependency'].map(t=>h('th',{},t)))),
+          h('tbody',{},caps.map(c=>h('tr',{},
+            h('td',{style:'font-weight:600'},c.displayName),
+            h('td',{class:'mono'},c.sourceType),
+            h('td',{},h('span',{class:'badge '+(c.isAvailableInEnvironment?'ok':'warn')},c.isAvailableInEnvironment?'READY':'NEEDS DRIVER / ENDPOINT')),
+            h('td',{class:'val-cell'},c.description,c.missingDependencyNote&&h('div',{class:'val-warn',style:'margin-top:3px'},c.missingDependencyNote))))))));
+
+    srcPanel.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Registered Data Sources (${sources.length})`),h('span',{},'ENCRYPTED CREDENTIALS')),
+      sources.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Name','Type / Category','Target','Auth','Schedule','Status','Last Sync / Watermark','Actions'].map(t=>h('th',{},t)))),
+            h('tbody',{},sources.map(s=>h('tr',{},
+              h('td',{style:'font-weight:600'},s.name,!s.isEnabled&&h('span',{class:'tag-unlabeled'},'DISABLED')),
+              h('td',{},h('span',{class:'chip'},s.sourceType),' ',h('span',{class:'mono'},s.dataCategory)),
+              h('td',{class:'mono val-cell'},s.connectionTarget,s.queryOrEndpoint&&h('div',{},`Target: ${s.queryOrEndpoint}`)),
+              h('td',{class:'mono'},`${s.authType} (${s.maskedSecret})`),
+              h('td',{class:'mono'},s.syncIntervalMinutes>0?`Every ${s.syncIntervalMinutes}m`:'Manual'),
+              h('td',{},statusBadge(s.connectionStatus),s.statusMessage&&h('div',{class:'mono val-cell'},s.statusMessage)),
+              h('td',{class:'mono'},s.lastSuccessfulSyncAt?when(s.lastSuccessfulSyncAt):'Never',s.lastWatermark&&h('div',{},`WM: ${s.lastWatermark}`)),
+              h('td',{},h('div',{class:'chips'},
+                h('button',{type:'button',class:'btn sm',onclick:()=>testSource(s)},'Test'),
+                h('button',{type:'button',class:'btn sm primary',disabled:!s.isEnabled,onclick:()=>syncNow(s)},'Sync Now'),
+                h('button',{type:'button',class:'btn sm',onclick:()=>toggleSource(s)},s.isEnabled?'Disable':'Enable'),
+                h('button',{type:'button',class:'btn sm',onclick:()=>openSourceModal(s)},'Edit'),
+                h('button',{type:'button',class:'btn sm danger',title:'Delete',onclick:()=>deleteSource(s)},ico('trash')))))))))
+        :h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No external manufacturing data sources configured yet.'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>openSourceModal()},ico('plus'),'Register Data Source')));
+  };
+
+  const load=async()=>{
+    try{
+      [caps,sources]=await Promise.all([api('/sync/capabilities'),api('/sync/sources')]);
+      draw();
+    }catch(e){
+      srcPanel.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Data Sources'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Failed to load data sources: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'CONNECTOR FRAMEWORK // AUTOMATED INGESTION'),h('h1',{},'External Data Sources'),h('p',{class:'sub'},'Discover supported connectors, configure authenticated sources, test connectivity, and schedule incremental synchronization.')),
+      h('div',{class:'chips'},h('button',{type:'button',class:'btn',onclick:()=>go('syncJobs')},'Sync History'),h('button',{type:'button',class:'btn primary',id:'addSourceBtn',onclick:()=>openSourceModal()},ico('plus'),'Add Data Source'))),
+    capPanel,
+    srcPanel);
+  load();
+}
+
+async function renderSyncHistory(){
+  let jobs=[];
+  const stat=label=>{const b=h('b',{},'—');return[h('div',{class:'card stat'},h('span',{},label),b),b]};
+  const[c1,b1]=stat('Total Sync Runs'),[c2,b2]=stat('Inserted'),[c3,b3]=stat('Updated'),[c4,b4]=stat('Duplicates Skipped'),[c5,b5]=stat('Failed Runs');
+
+  const body=h('div',{class:'panel'},
+    h('div',{class:'panel-head'},h('span',{},'Synchronization Job Log'),h('span',{},'LOADING')),
+    h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Loading synchronization history…')));
+
+  const retry=async j=>{
+    try{
+      const res=await api(`/sync/history/${j.id}/retry`,{method:'POST'});
+      toast(res.status==='completed'?`Retry succeeded: +${res.recordsInserted} inserted`:`Retry failed: ${res.errorMessage}`,res.status==='completed'?'ok':'bad');
+      load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const draw=()=>{
+    b1.textContent=jobs.length;
+    b2.textContent=jobs.reduce((a,j)=>a+j.recordsInserted,0);
+    b3.textContent=jobs.reduce((a,j)=>a+j.recordsUpdated,0);
+    b4.textContent=jobs.reduce((a,j)=>a+j.duplicatesSkipped,0);
+    b5.textContent=jobs.filter(j=>j.status==='failed').length;
+
+    body.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Synchronization Runs (${jobs.length})`),h('span',{},'INCREMENTAL AUDIT')),
+      jobs.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Job','Source','Trigger','Started','Completed','Retrieved','Inserted','Updated','Dup. Skipped','Failed','Status','Error',''].map(t=>h('th',{},t)))),
+            h('tbody',{},jobs.map(j=>h('tr',{},
+              h('td',{class:'mono'},'#'+j.id),
+              h('td',{style:'font-weight:600'},j.sourceName),
+              h('td',{},h('span',{class:'chip'},j.triggerType.toUpperCase())),
+              h('td',{class:'mono'},when(j.startedAt)),
+              h('td',{class:'mono'},j.completedAt?when(j.completedAt):'—'),
+              h('td',{class:'mono'},j.recordsRetrieved),
+              h('td',{class:'mono'},j.recordsInserted),
+              h('td',{class:'mono'},j.recordsUpdated),
+              h('td',{class:'mono'},j.duplicatesSkipped),
+              h('td',{class:'mono'},j.failedRecords),
+              h('td',{},h('span',{class:'badge '+(j.status==='completed'?'ok':j.status==='partial'?'warn':'bad')},j.status.toUpperCase())),
+              h('td',{class:'val-cell '+(j.errorMessage?'val-err':'mono')},j.errorMessage||'—'),
+              h('td',{},j.status==='failed'&&h('button',{type:'button',class:'btn sm primary',onclick:()=>retry(j)},'Retry')))))))
+        :h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No synchronization runs recorded yet.'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>go('dataSources')},'Configure Data Sources')));
+  };
+
+  const load=async()=>{
+    try{jobs=await api('/sync/history');draw()}
+    catch(e){
+      body.replaceChildren(
+        h('div',{class:'panel-head'},h('span',{},'Synchronization Job Log'),h('span',{},'ERROR')),
+        h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Could not load sync history: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry'))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'SYNCHRONIZATION MONITORING // INCREMENTAL AUDIT'),h('h1',{},'Synchronization History'),h('p',{class:'sub'},'Monitor retrieved, inserted, updated, skipped duplicate, and failed records across external sources.')),
+      h('button',{type:'button',class:'btn',onclick:()=>go('dataSources')},'Manage Data Sources')),
+    h('div',{class:'stats'},c1,c2,c3,c4,c5),
+    body);
+  load();
+}
+
+// ---- opcenter / mes integration ----
+async function renderOpcenter(){
+  let ws=null,preview=null,selectedIds=new Set();
+
+  const statusBanner=h('div',{hidden:true});
+  const body=h('div',{},
+    h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Opcenter / MES Integration'),h('span',{},'LOADING')),
+      h('div',{class:'panel-body center',style:'margin:24px auto'},h('div',{class:'spin'}),h('p',{class:'sub'},'Checking Opcenter / MES configuration…'))));
+
+  const statusBadge=s=>h('span',{class:'badge '+(s==='connected'||s==='completed'||s==='new'?'ok':s==='error'||s==='failed'?'bad':'warn')},s.toUpperCase());
+
+  const openOpcenterModal=(existing=null)=>{
+    const d=$('#intDialog');
+    const nameIn=h('input',{type:'text',value:existing?.name||'',placeholder:'e.g. Siemens Opcenter Plant-A'});
+    const catSel=h('select',{},['production','orders','equipment','machine_status','downtime','quality','mixed'].map(c=>h('option',{value:c,selected:(existing?.dataCategory||'production')===c},c)));
+    const urlIn=h('input',{type:'text',value:existing?.connectionTarget||'',placeholder:'https://opcenter.company.local/sit-svc/odata'});
+    const resIn=h('input',{type:'text',value:existing?.queryOrEndpoint||'',placeholder:'e.g. ProductionOrders or Equipment'});
+    const wmIn=h('input',{type:'text',value:existing?.watermarkField||'',placeholder:'e.g. LastUpdatedOn'});
+    const idIn=h('input',{type:'text',value:existing?.sourceIdField||'',placeholder:'e.g. NId or OrderId'});
+    const authSel=h('select',{},[
+      ['none','None'],
+      ['bearer','Bearer Token'],
+      ['api_key','API Key Header'],
+      ['basic','Basic Auth'],
+      ['oauth2_client_credentials','OAuth2 Client Credentials']
+    ].map(([v,l])=>h('option',{value:v,selected:(existing?.authType||'oauth2_client_credentials')===v},l)));
+    const hdrIn=h('input',{type:'text',value:existing?.authHeaderName||'',placeholder:'TokenUrl|ClientId, X-API-Key, or Username'});
+    const secIn=h('input',{type:'password',value:'',autocomplete:'new-password',placeholder:existing?.hasSecret?'Saved (leave blank to keep)':'Service secret / token / password'});
+    const intSel=h('select',{},[[0,'Manual only'],[15,'Every 15 minutes'],[60,'Every 60 minutes'],[1440,'Daily (24h)']].map(([m,l])=>h('option',{value:m,selected:(existing?.syncIntervalMinutes??0)===m},l)));
+    const enChk=h('input',{type:'checkbox',checked:existing?existing.isEnabled:true});
+
+    const saveBtn=h('button',{type:'button',class:'btn primary',onclick:async()=>{
+      saveBtn.disabled=true;
+      try{
+        const payload={
+          name:nameIn.value,dataCategory:catSel.value,baseUrl:urlIn.value,
+          resourcePath:resIn.value||null,watermarkField:wmIn.value||null,sourceIdField:idIn.value||null,
+          authType:authSel.value,authHeaderOrClient:hdrIn.value||null,authSecret:secIn.value||null,
+          isEnabled:enChk.checked,syncIntervalMinutes:Number(intSel.value)
+        };
+        if(existing) await api('/opcenter/connections/'+existing.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        else await api('/opcenter/connections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        d.close();toast(existing?'Opcenter connection updated.':'Opcenter connection saved.','ok');load();
+      }catch(e){toast(e.message,'bad');saveBtn.disabled=false}
+    }},ico('check'),existing?'Save Changes':'Save Connection');
+
+    d.oncancel=e=>{e.preventDefault();d.close()};
+    d.onclick=e=>{if(e.target===e.currentTarget)d.close()};
+    d.replaceChildren(
+      h('div',{class:'dlg-head'},h('h2',{},existing?`Edit Opcenter Connection · ${existing.name}`:'Configure Opcenter / MES (Read-Only)'),h('button',{type:'button',class:'x',title:'Close',onclick:()=>d.close()},ico('x'))),
+      h('div',{class:'dlg-body'},
+        h('div',{class:'alert-ok'},'READ-ONLY ACCESS ENFORCED: This connector uses HTTP GET only and never sends commands or edits to Opcenter / MES.'),
+        h('div',{class:'form-grid'},
+          h('label',{},'Connection Name',nameIn),
+          h('label',{},'Data Category',catSel),
+          h('label',{},'Opcenter Base URL (HTTPS)',urlIn),
+          h('label',{},'OData Entity / REST Resource Path',resIn),
+          h('label',{},'Incremental Watermark Field',wmIn),
+          h('label',{},'External Record ID Field',idIn),
+          h('label',{},'Authentication Method',authSel),
+          h('label',{},'TokenUrl|ClientId / Header / User',hdrIn),
+          h('label',{},'Secret / Token (Encrypted)',secIn),
+          h('label',{},'Sync Schedule',intSel),
+          h('label',{style:'display:flex;align-items:center;gap:8px;padding-top:20px'},enChk,'Enabled')),
+        h('div',{class:'cam-foot'},h('button',{type:'button',class:'btn',onclick:()=>d.close()},'Cancel'),saveBtn)));
+    d.showModal();
+  };
+
+  const testConn=async c=>{
+    try{
+      const res=await api(`/opcenter/connections/${c.id}/test`,{method:'POST'});
+      toast(res.result.message,res.result.success?'ok':'bad');load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const runPreview=async c=>{
+    try{
+      preview=await api(`/opcenter/connections/${c.id}/preview`,{method:'POST'});
+      selectedIds=new Set((preview.records||[]).filter(r=>r.importAction!=='duplicate').map(r=>r.externalRecordId));
+      if(!preview.success)toast(preview.errorMessage||'Preview failed','bad');
+      draw();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const commitImport=async()=>{
+    if(!preview||!selectedIds.size)return;
+    try{
+      const job=await api(`/opcenter/connections/${preview.connectionId}/import`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({selectedExternalIds:[...selectedIds]})
+      });
+      toast(job.status==='completed'?`Imported ${job.recordsInserted} new, ${job.recordsUpdated} updated, ${job.duplicatesSkipped} duplicate(s) skipped.`:`Import failed: ${job.errorMessage}`,job.status==='completed'?'ok':'bad');
+      preview=null;selectedIds.clear();load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const delConn=async c=>{
+    if(!confirm(`Delete Opcenter connection "${c.name}"? Imported records remain in FormRecords.`))return;
+    try{await api('/sync/sources/'+c.id,{method:'DELETE'});if(preview?.connectionId===c.id)preview=null;toast('Connection deleted.');load()}
+    catch(e){toast(e.message,'bad')}
+  };
+
+  const retryJob=async j=>{
+    try{
+      const res=await api(`/opcenter/history/${j.id}/retry`,{method:'POST'});
+      toast(res.status==='completed'?`Retry succeeded: +${res.recordsInserted} inserted`:`Retry failed: ${res.errorMessage}`,res.status==='completed'?'ok':'bad');
+      load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const reviewMap=async(m,action)=>{
+    try{
+      await api(`/variables/mappings/${m.id}/review`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,standardizedName:m.suggestedStandardName})});
+      toast(`Mapping ${action}d.`,'ok');load();
+    }catch(e){toast(e.message,'bad')}
+  };
+
+  const draw=()=>{
+    if(!ws)return;
+    statusBanner.hidden=false;
+    statusBanner.className=ws.overallStatus==='Connected'?'alert-ok':'alert-warn';
+    statusBanner.innerHTML='';
+    statusBanner.append(
+      h('strong',{},`STATUS: ${ws.overallStatus.toUpperCase()} · READ-ONLY MODE — `),
+      ws.statusSummary);
+
+    // 1. Setup Requirements & Supported Entities
+    const setupPanel=h('div',{class:'panel'},
+      h('div',{class:'panel-head'},h('span',{},'Opcenter Integration Readiness & Security Scope'),h('span',{},'LEAST-PRIVILEGE READ-ONLY')),
+      h('div',{class:'panel-body'},
+        h('div',{class:'grid-2',style:'margin-top:0'},
+          h('div',{},
+            h('div',{class:'mono',style:'margin-bottom:6px'},'REQUIRED TO ACTIVATE LIVE OPCENTER CONNECTION'),
+            h('ul',{style:'margin:0;padding-left:18px'},ws.requiredSetupChecklist.map(x=>h('li',{},x)))),
+          h('div',{},
+            h('div',{class:'mono',style:'margin-bottom:6px'},'SUPPORTED MANUFACTURING ENTITIES (READ-ONLY)'),
+            h('div',{class:'chips'},ws.supportedDataEntities.map(e=>h('span',{class:'chip'},e))),
+            h('p',{class:'sub',style:'margin:12px 0 0'},'Write-back commands (modifying production orders, machine settings, or MES states) are blocked by design.')))));
+
+    // 2. Connections Table
+    const connPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},`Opcenter / MES Connections (${ws.connections.length})`),h('span',{},'ENCRYPTED CREDENTIALS')),
+      ws.connections.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Name','Category','Base URL / Entity','Auth','Status','Last Sync / Watermark','Actions'].map(t=>h('th',{},t)))),
+            h('tbody',{},ws.connections.map(c=>h('tr',{},
+              h('td',{style:'font-weight:600'},c.name),
+              h('td',{},h('span',{class:'chip'},c.dataCategory)),
+              h('td',{class:'mono val-cell'},c.connectionTarget,c.queryOrEndpoint&&h('div',{},`Entity: ${c.queryOrEndpoint}`)),
+              h('td',{class:'mono'},`${c.authType} (${c.maskedSecret})`),
+              h('td',{},statusBadge(c.connectionStatus),c.statusMessage&&h('div',{class:'mono val-cell'},c.statusMessage)),
+              h('td',{class:'mono'},c.lastSuccessfulSyncAt?when(c.lastSuccessfulSyncAt):'Never',c.lastWatermark&&h('div',{},`WM: ${c.lastWatermark}`)),
+              h('td',{},h('div',{class:'chips'},
+                h('button',{type:'button',class:'btn sm',onclick:()=>testConn(c)},'Test'),
+                h('button',{type:'button',class:'btn sm primary',onclick:()=>runPreview(c)},'Preview Data'),
+                h('button',{type:'button',class:'btn sm',onclick:()=>openOpcenterModal(c)},'Edit'),
+                h('button',{type:'button',class:'btn sm danger',title:'Delete',onclick:()=>delConn(c)},ico('trash')))))))))
+        :h('div',{class:'panel-body empty'},
+          h('p',{style:'margin:0 0 12px'},'No Opcenter / MES endpoint configured yet (Status: Not Configured).'),
+          h('button',{type:'button',class:'btn primary',onclick:()=>openOpcenterModal()},ico('plus'),'Configure Opcenter Connection')));
+
+    // 3. Preview Before Import Panel (if active)
+    const prevPanel=preview?h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},
+        h('span',{},`Opcenter Data Preview · ${preview.connectionName}`),
+        preview.success&&h('button',{type:'button',class:'btn sm primary',disabled:selectedIds.size===0,onclick:()=>commitImport()},ico('check'),`Confirm & Import (${selectedIds.size})`)),
+      preview.success
+        ?h('div',{class:'panel-body'},
+          h('div',{class:'chips',style:'margin-bottom:12px'},
+            h('span',{class:'chip'},`Retrieved: ${preview.retrievedCount}`),
+            h('span',{class:'badge ok'},`New: ${preview.newCount}`),
+            h('span',{class:'badge warn'},`Updated: ${preview.updatedCount}`),
+            h('span',{class:'chip'},`Duplicates: ${preview.duplicateCount}`)),
+          preview.records.length
+            ?h('div',{class:'table-wrap'},
+              h('table',{},
+                h('thead',{},h('tr',{},['','External ID','Action','Original & Mapped Fields','Warnings'].map(t=>h('th',{},t)))),
+                h('tbody',{},preview.records.map(r=>{
+                  const disabled=r.importAction==='duplicate';
+                  const chk=h('input',{type:'checkbox',disabled,checked:selectedIds.has(r.externalRecordId),onchange:e=>{
+                    if(e.target.checked)selectedIds.add(r.externalRecordId);else selectedIds.delete(r.externalRecordId);draw();
+                  }});
+                  return h('tr',{},
+                    h('td',{},chk),
+                    h('td',{class:'mono'},r.externalRecordId),
+                    h('td',{},statusBadge(r.importAction)),
+                    h('td',{},h('div',{class:'chips'},r.fields.slice(0,6).map(f=>h('span',{class:'chip'},
+                      f.standardizedName?`${f.originalName} -> ${f.standardizedName}: ${f.value}`:f.suggestedLegacyMatch?`${f.originalName} (~${f.suggestedLegacyMatch}?): ${f.value}`:`${f.originalName}: ${f.value}`)))),
+                    h('td',{class:'val-warn mono'},r.warnings.length?r.warnings.join('; '):'—'));
+                }))))
+            :h('div',{class:'empty'},'No new records returned by Opcenter endpoint.'))
+        :h('div',{class:'panel-body'},h('div',{class:'alert-err'},preview.errorMessage))):null;
+
+    // 4. Cross-System Field Mappings + Sync History
+    const pendingMaps=(ws.variableMappings?.suggestions||[]).filter(m=>m.status==='pending');
+    const mapPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},`Variable Mapping Review (${pendingMaps.length} Pending)`),h('span',{},'DYNAMIC STANDARDIZATION')),
+      pendingMaps.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Source Field','Suggested Standardized Match','Score','Reason','Action'].map(t=>h('th',{},t)))),
+            h('tbody',{},pendingMaps.map(m=>h('tr',{},
+              h('td',{style:'font-weight:600'},m.sourceOriginalName),
+              h('td',{},m.suggestedStandardName),
+              h('td',{},badge(m.similarityScore)),
+              h('td',{class:'mono'},m.reason),
+              h('td',{},h('div',{class:'chips'},
+                h('button',{type:'button',class:'btn sm primary',onclick:()=>reviewMap(m,'approve')},'Approve'),
+                h('button',{type:'button',class:'btn sm danger',onclick:()=>reviewMap(m,'reject')},'Reject'))))))))
+        :h('div',{class:'panel-body mono'},'No pending cross-system variable mapping suggestions. Go to Dynamic Variables to inspect all registered fields.'));
+
+    const histPanel=h('div',{class:'panel mt'},
+      h('div',{class:'panel-head'},h('span',{},`Opcenter Synchronization History (${ws.syncHistory.length})`),h('span',{},'AUDIT LOG')),
+      ws.syncHistory.length
+        ?h('div',{class:'table-wrap'},
+          h('table',{},
+            h('thead',{},h('tr',{},['Job','Connection','Started','Retrieved','Inserted','Updated','Dup. Skipped','Status','Error',''].map(t=>h('th',{},t)))),
+            h('tbody',{},ws.syncHistory.map(j=>h('tr',{},
+              h('td',{class:'mono'},'#'+j.id),
+              h('td',{style:'font-weight:600'},j.sourceName),
+              h('td',{class:'mono'},when(j.startedAt)),
+              h('td',{class:'mono'},j.recordsRetrieved),
+              h('td',{class:'mono'},j.recordsInserted),
+              h('td',{class:'mono'},j.recordsUpdated),
+              h('td',{class:'mono'},j.duplicatesSkipped),
+              h('td',{},statusBadge(j.status)),
+              h('td',{class:'val-cell '+(j.errorMessage?'val-err':'mono')},j.errorMessage||'—'),
+              h('td',{},j.status==='failed'&&h('button',{type:'button',class:'btn sm primary',onclick:()=>retryJob(j)},'Retry')))))))
+        :h('div',{class:'panel-body empty'},'No Opcenter synchronization runs recorded yet.'));
+
+    body.replaceChildren(...[setupPanel,connPanel,prevPanel,mapPanel,histPanel].filter(Boolean));
+  };
+
+  const load=async()=>{
+    try{ws=await api('/opcenter/workspace');draw()}
+    catch(e){
+      body.replaceChildren(
+        h('div',{class:'panel'},
+          h('div',{class:'panel-head'},h('span',{},'Opcenter / MES Integration'),h('span',{},'ERROR')),
+          h('div',{class:'panel-body'},h('div',{class:'alert-err'},h('span',{},'Failed to load Opcenter workspace: '+e.message),h('button',{type:'button',class:'btn sm',onclick:()=>load()},'Retry')))));
+    }
+  };
+
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'MES CONNECTOR // SIEMENS OPCENTER INTEGRATION'),h('h1',{},'Opcenter / MES Integration'),h('p',{class:'sub'},'Configure read-only OData/REST access, preview retrieved production & equipment records, and review cross-system mappings.')),
+      h('div',{class:'chips'},h('button',{type:'button',class:'btn',onclick:()=>go('variables')},'Dynamic Variables'),h('button',{type:'button',class:'btn primary',id:'addOpcenterBtn',onclick:()=>openOpcenterModal()},ico('plus'),'Add Opcenter Connection'))),
+    statusBanner,
+    body);
+  load();
 }
 
 // ---- history ----
 async function renderHistory(){
   let all=[];
-  const q=h('input',{class:'search',type:'search',placeholder:'Search by file name…',oninput:()=>draw()});
-  const body=h('div',{class:'card'},h('p',{class:'empty'},'Loading…'));
+  const q=h('input',{class:'search',type:'search',placeholder:'Filter by document name…',oninput:()=>draw()});
+  const body=h('div',{class:'panel'},h('p',{class:'empty'},'Loading archive…'));
   const del=async r=>{
-    if(!confirm(`Delete "${r.fileName}"?`))return;
-    try{await api('/forms/'+r.id,{method:'DELETE'});all=all.filter(x=>x.id!==r.id);draw();toast('Deleted.')}catch(e){toast(e.message,'bad')}
+    if(!confirm(`Delete record #${r.id} ("${r.fileName}")?`))return;
+    try{await api('/forms/'+r.id,{method:'DELETE'});all=all.filter(x=>x.id!==r.id);draw();toast('Record deleted.')}catch(e){toast(e.message,'bad')}
   };
   const draw=()=>{
     const l=all.filter(r=>r.fileName.toLowerCase().includes(q.value.toLowerCase()));
-    body.replaceChildren(l.length
-      ?h('table',{},h('thead',{},h('tr',{},['File','Type','Processed','Fields','Confidence',''].map(t=>h('th',{},t)))),
-        h('tbody',{},l.map(r=>h('tr',{},
-          h('td',{},ico('file'),' '+r.fileName),h('td',{},h('span',{class:'chip'},r.sourceType)),h('td',{},when(r.processedAt)),
-          h('td',{},r.fieldCount),h('td',{},badge(r.averageConfidence)),
-          h('td',{},h('button',{class:'btn sm',onclick:()=>detail(r.id)},'View'),' ',h('button',{class:'btn sm danger',title:'Delete',onclick:()=>del(r)},ico('trash')))))))
-      :h('div',{class:'empty'},all.length?'No matches.':'No forms saved yet. Upload one from the dashboard.'));
+    body.replaceChildren(
+      h('div',{class:'panel-head'},h('span',{},`Archived Records (${l.length})`),h('span',{},'SQLITE STORE')),
+      l.length
+        ?h('table',{},h('thead',{},h('tr',{},['ID','Document','Type','Processed','Fields','Conf.','Actions'].map(t=>h('th',{},t)))),
+          h('tbody',{},l.map(r=>h('tr',{},
+            h('td',{class:'mono'},'#'+r.id),
+            h('td',{},ico('file'),r.fileName),
+            h('td',{},h('span',{class:'chip'},r.sourceType.toUpperCase())),
+            h('td',{class:'mono'},when(r.processedAt)),
+            h('td',{class:'mono'},r.fieldCount),
+            h('td',{},badge(r.averageConfidence)),
+            h('td',{},h('button',{class:'btn sm',onclick:()=>detail(r.id)},'View'),' ',h('button',{class:'btn sm danger',title:'Delete',onclick:()=>del(r)},ico('trash')))))))
+        :h('div',{class:'empty'},all.length?'No matching records.':'No forms archived yet.'));
   };
-  mount(h('div',{class:'head'},h('div',{},h('h1',{},'History'),h('p',{class:'sub'},'Everything you have confirmed and saved.')),q),body);
-  try{all=await api('/forms');draw()}catch(e){body.replaceChildren(h('p',{class:'empty'},'Could not load history: '+e.message))}
+  mount(
+    h('div',{class:'head'},
+      h('div',{},h('p',{class:'eyebrow'},'DATA REPOSITORY // VERIFIED LOGS'),h('h1',{},'Form Archive'),h('p',{class:'sub'},'Confirmed Name/Value parameter sets stored for trend analysis.')),
+      q),
+    body);
+  try{all=await api('/forms');draw()}catch(e){body.replaceChildren(h('p',{class:'empty'},'Could not load archive: '+e.message))}
 }
 async function detail(id){
   try{
-    const r=await api('/forms/'+id),d=$('#detail');
+    const r=await api('/forms/'+id),d=$('#detail'),fields=r.fields??[];
+    const exportCsv=()=>{
+      const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+      const csv=['Field,Value,Confidence,Page',...fields.map(f=>[esc(f.name),esc(f.value),f.confidence==null?'':f.confidence.toFixed(4),f.page??1].join(','))].join('\r\n');
+      const a=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:(r.fileName.replace(/\.[^.]+$/,'')||'form')+'_fields.csv'});
+      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    };
     d.replaceChildren(
-      h('div',{class:'head'},h('div',{},h('h2',{style:'margin:0'},r.fileName),h('p',{class:'sub'},when(r.processedAt)+' · '+r.fieldCount+' fields')),
-        h('button',{class:'btn sm',onclick:()=>d.close()},'Close')),
-      h('table',{},h('thead',{},h('tr',{},['Field','Value','Conf.'].map(t=>h('th',{},t)))),
-        h('tbody',{},r.fields.map(f=>h('tr',{},h('td',{},f.name),h('td',{},f.value),h('td',{},badge(f.confidence)))))));
+      h('div',{class:'dlg-head'},
+        h('div',{},h('h2',{},`#${r.id} · ${r.fileName}`),h('div',{class:'mono'},when(r.processedAt)+' · '+r.fieldCount+' fields')),
+        h('div',{class:'chips'},h('button',{class:'btn sm',onclick:exportCsv},ico('download'),'Export CSV'),h('button',{class:'btn sm',onclick:()=>d.close()},'Close'))),
+      h('div',{class:'dlg-body'},
+        h('table',{},h('thead',{},h('tr',{},['Parameter','Value','Page','Conf.'].map(t=>h('th',{},t)))),
+          h('tbody',{},fields.map(f=>h('tr',{},h('td',{style:'font-weight:600'},f.name),h('td',{},f.value),h('td',{class:'mono'},'p.'+(f.page??1)),h('td',{},badge(f.confidence))))))));
     d.showModal();
   }catch(e){toast(e.message,'bad')}
 }
 $('#detail').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+
+// ---- real-time camera capture ----
+async function openCamera(){
+  const d=$('#camera');
+  let stream=null,blob=null,previewUrl='',deviceId='';
+  const video=h('video',{autoplay:true,playsinline:true,muted:true});
+  const img=h('img',{alt:'Captured form preview',hidden:true});
+  const guide=h('div',{class:'cam-guide'}),hint=h('div',{class:'cam-hint'},'ALIGN FORM INSIDE TARGET FRAME');
+  const stage=h('div',{class:'cam-stage'},video,img,guide,hint);
+  const msg=h('div',{class:'cam-msg',hidden:true});
+  const camSel=h('select',{class:'cam-select',hidden:true,'aria-label':'Camera device',onchange:e=>{deviceId=e.target.value;startStream(deviceId)}});
+  const fallbackInput=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,onchange:e=>{
+    const f=e.target.files[0];if(f){close();start(f)}
+  }});
+  const btnCancel=h('button',{type:'button',class:'btn',onclick:()=>close()},'Cancel');
+  const btnCapture=h('button',{type:'button',class:'btn primary'},ico('camera'),'Capture');
+  const btnRetake=h('button',{type:'button',class:'btn',hidden:true},'Retake');
+  const btnUse=h('button',{type:'button',class:'btn primary',hidden:true},ico('check'),'Use & Scan');
+  const foot=h('div',{class:'cam-foot'},btnCancel,btnRetake,btnCapture,btnUse);
+
+  const stopStream=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null};
+  const close=()=>{stopStream();if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=''}if(d.open)d.close()};
+  const setMode=mode=>{
+    const live=mode==='live',prev=mode==='preview',err=mode==='error';
+    stage.hidden=err;msg.hidden=!err;
+    video.hidden=!live;guide.hidden=!live;hint.hidden=!live;
+    img.hidden=!prev;
+    btnCapture.hidden=!live;btnRetake.hidden=!prev;btnUse.hidden=!prev;
+    camSel.disabled=!live;
+  };
+  const showError=text=>{
+    stopStream();setMode('error');
+    msg.replaceChildren(h('p',{},text),
+      h('button',{type:'button',class:'btn primary',onclick:()=>fallbackInput.click()},ico('camera'),'Open device camera / choose photo'));
+  };
+  const startStream=async id=>{
+    stopStream();
+    if(!navigator.mediaDevices?.getUserMedia){
+      showError('Live browser camera requires HTTPS or localhost. You can still capture using your device camera below.');
+      return;
+    }
+    setMode('live');hint.textContent='INITIALIZING OPTICAL FEED…';
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({
+        video:id?{deviceId:{exact:id},width:{ideal:1920},height:{ideal:1080}}:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},
+        audio:false
+      });
+      video.srcObject=stream;await video.play();
+      hint.textContent='ALIGN FORM INSIDE TARGET FRAME';
+      const cams=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');
+      camSel.hidden=cams.length<2;
+      if(cams.length>1){
+        const cur=stream.getVideoTracks()[0]?.getSettings()?.deviceId||id;
+        camSel.replaceChildren(...cams.map((c,i)=>h('option',{value:c.deviceId,selected:c.deviceId===cur},c.label||`Camera ${i+1}`)));
+      }
+    }catch(e){
+      const denied=e?.name==='NotAllowedError'||e?.name==='PermissionDeniedError';
+      showError(denied?'Camera permission was denied. Allow camera access or use your device camera below.':'Could not access a camera on this device.');
+    }
+  };
+
+  btnCapture.onclick=()=>{
+    if(!video.videoWidth||!video.videoHeight)return;
+    const c=document.createElement('canvas');
+    c.width=video.videoWidth;c.height=video.videoHeight;
+    c.getContext('2d').drawImage(video,0,0,c.width,c.height);
+    video.pause();
+    c.toBlob(b=>{
+      if(!b)return toast('Could not capture image.','bad');
+      blob=b;if(previewUrl)URL.revokeObjectURL(previewUrl);
+      previewUrl=URL.createObjectURL(b);img.src=previewUrl;setMode('preview');
+    },'image/jpeg',0.95);
+  };
+  btnRetake.onclick=()=>{
+    if(stream?.getVideoTracks().some(t=>t.readyState==='live')){video.play();setMode('live')}
+    else startStream(deviceId);
+  };
+  btnUse.onclick=()=>{
+    if(!blob)return;
+    const stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);
+    const file=new File([blob],`capture_${stamp}.jpg`,{type:'image/jpeg'});
+    close();start(file);
+  };
+
+  d.oncancel=e=>{e.preventDefault();close()};
+  d.onclick=e=>{if(e.target===e.currentTarget)close()};
+  d.replaceChildren(
+    h('div',{class:'dlg-head'},h('h2',{},'LIVE OPTICAL CAPTURE'),h('div',{class:'cam-tools'},camSel,h('button',{type:'button',class:'x',title:'Close',onclick:()=>close()},ico('x')))),
+    h('div',{class:'dlg-body'},stage,msg,fallbackInput,foot));
+  d.showModal();
+  startStream('');
+}
 
 go('home');pollStatus();setInterval(pollStatus,15000);
 </script>

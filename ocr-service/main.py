@@ -16,6 +16,7 @@ import fitz  # PyMuPDF
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from paddleocr import PaddleOCR
+from PIL import Image, ImageOps
 
 DEVICE = os.getenv("OCR_DEVICE", "cpu")
 CPU_THREADS = int(os.getenv("OCR_CPU_THREADS", os.cpu_count() or 4))
@@ -74,6 +75,16 @@ def _boxes(res, count):
     return [None] * count
 
 
+def _normalize_orientation(path: str) -> None:
+    """Apply EXIF orientation tag if present so phone camera photos are upright."""
+    try:
+        with Image.open(path) as img:
+            if img.getexif().get(274, 1) != 1:
+                ImageOps.exif_transpose(img).save(path)
+    except Exception:
+        pass
+
+
 def read_regions(path: str, page: int) -> list[dict]:
     regions = []
     for res in engine.predict(path):
@@ -108,6 +119,7 @@ def recognize(file: UploadFile = File(...)):
             out = os.path.join(tmp, f"page_1{suffix}")
             with open(out, "wb") as f:
                 f.write(data)
+            _normalize_orientation(out)
             paths.append(out)
 
         regions = []

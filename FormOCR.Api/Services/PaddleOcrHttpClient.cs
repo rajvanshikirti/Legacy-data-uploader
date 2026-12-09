@@ -24,7 +24,7 @@ public class PaddleOcrHttpClient(HttpClient http) : IDocumentOcrEngine
     public async Task<bool> IsHealthyAsync(CancellationToken ct = default)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        cts.CancelAfter(TimeSpan.FromSeconds(3));
+        cts.CancelAfter(TimeSpan.FromSeconds(5));
         try
         {
             using var response = await http.GetAsync("/health", cts.Token);

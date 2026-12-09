@@ -1,5 +1,6 @@
 using System.Text.Json;
 using FormOCR.Api.Data;
+using FormOCR.Api.Services;
 using FormOCR.Core;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,11 +9,27 @@ namespace FormOCR.Api.Controllers;
 
 public record ProcessResponse(string FileName, string SourceType, int Pages, List<FormField> Fields);
 public record SaveRequest(string FileName, string SourceType, List<FormField> Fields);
+public record ExtractedFieldRecord(
+    int FormId,
+    string FileName,
+    string SourceType,
+    DateTime ProcessedAt,
+    string Name,
+    string Value,
+    double? Confidence,
+    int Page,
+    bool Labeled);
+public record AllRecordsResponse(
+    int TotalForms,
+    int TotalRecords,
+    int MalformedForms,
+    List<ExtractedFieldRecord> Records);
 
 [ApiController]
 [Route("api")]
-public class FormsController(IDocumentOcrEngine ocr, FormOcrDbContext db) : ControllerBase
+public class FormsController(IDocumentOcrEngine ocr, FormOcrDbContext db, FieldDiscoveryService? discovery = null) : ControllerBase
 {
+    private static readonly JsonSerializerOptions FieldJsonOptions = new() { PropertyNameCaseInsensitive = true };
     private static readonly string[] ImageTypes = [".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"];
 
     [HttpGet("health")]
@@ -74,6 +91,8 @@ public class FormsController(IDocumentOcrEngine ocr, FormOcrDbContext db) : Cont
 
         db.FormRecords.Add(record);
         await db.SaveChangesAsync(ct);
+        if (discovery is not null)
+            await discovery.SyncAsync(ct);
         return Ok(new { id = record.Id });
     }
 
@@ -84,22 +103,88 @@ public class FormsController(IDocumentOcrEngine ocr, FormOcrDbContext db) : Cont
             .Select(r => new { r.Id, r.FileName, r.SourceType, r.ProcessedAt, r.FieldCount, r.AverageConfidence })
             .ToListAsync(ct));
 
+    [HttpGet("forms/records")]
+    public async Task<IActionResult> AllRecords(CancellationToken ct)
+    {
+        var forms = await db.FormRecords.AsNoTracking()
+            .OrderByDescending(r => r.ProcessedAt)
+            .ThenByDescending(r => r.Id)
+            .ToListAsync(ct);
+
+        var records = new List<ExtractedFieldRecord>();
+        int malformedForms = 0;
+
+        foreach (var form in forms)
+        {
+            if (!TryDeserializeFields(form.FieldsJson, out var fields))
+            {
+                malformedForms++;
+                continue;
+            }
+
+            foreach (var f in fields)
+            {
+                if (f is null) continue;
+                records.Add(new ExtractedFieldRecord(
+                    form.Id,
+                    form.FileName,
+                    form.SourceType,
+                    form.ProcessedAt,
+                    f.Name,
+                    f.Value,
+                    f.Confidence,
+                    f.Page > 0 ? f.Page : 1,
+                    f.Labeled));
+            }
+        }
+
+        return Ok(new AllRecordsResponse(forms.Count, records.Count, malformedForms, records));
+    }
+
     [HttpGet("forms/{id:int}")]
     public async Task<IActionResult> Get(int id, CancellationToken ct)
     {
         var r = await db.FormRecords.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct);
         if (r is null) return NotFound();
 
+        TryDeserializeFields(r.FieldsJson, out var fields);
         return Ok(new
         {
             r.Id, r.FileName, r.SourceType, r.ProcessedAt, r.FieldCount, r.AverageConfidence,
-            Fields = JsonSerializer.Deserialize<List<FormField>>(r.FieldsJson)
+            Fields = fields
         });
     }
 
+    private static bool TryDeserializeFields(string? json, out List<FormField> fields)
+    {
+        fields = [];
+        if (string.IsNullOrWhiteSpace(json))
+            return true;
+
+        try
+        {
+            var parsed = JsonSerializer.Deserialize<List<FormField>>(json, FieldJsonOptions);
+            if (parsed is null)
+                return false;
+
+            fields = parsed;
+            return true;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
     [HttpDelete("forms/{id:int}")]
-    public async Task<IActionResult> Delete(int id, CancellationToken ct) =>
-        await db.FormRecords.Where(x => x.Id == id).ExecuteDeleteAsync(ct) == 0 ? NotFound() : NoContent();
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        if (await db.FormRecords.Where(x => x.Id == id).ExecuteDeleteAsync(ct) == 0)
+            return NotFound();
+        if (discovery is not null)
+            await discovery.SyncAsync(ct);
+        return NoContent();
+    }
 }
 
 /*
