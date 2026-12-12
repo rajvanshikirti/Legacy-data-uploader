@@ -423,7 +423,7 @@ public class ReportService(
                     {
                         row.RelativeItem().Column(c =>
                         {
-                            c.Item().Text("FORMOCR // MANUFACTURING REPORT").FontSize(8.5f).FontColor("#00bedc").SemiBold();
+                            c.Item().Text("HD2ED // HISTORICAL DATA TO ELECTRONIC DATA").FontSize(8.5f).FontColor("#00bedc").SemiBold();
                             c.Item().Text(preview.ReportName).FontSize(15).FontColor("#ffffff").Bold();
                         });
                         row.ConstantItem(150).AlignRight().Column(c =>
@@ -684,7 +684,7 @@ public class ReportService(
 
                 page.Footer().AlignCenter().Text(x =>
                 {
-                    x.Span("FormOCR Traceable Report · Page ").FontSize(8).FontColor("#64748b");
+                    x.Span("HD2ED Traceable Report · Page ").FontSize(8).FontColor("#64748b");
                     x.CurrentPageNumber().FontSize(8).FontColor("#64748b");
                     x.Span(" of ").FontSize(8).FontColor("#64748b");
                     x.TotalPages().FontSize(8).FontColor("#64748b");

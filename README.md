@@ -1,4 +1,4 @@
-# FormOCR (prototype)
+# HD2ED (Historical Data to Electronic Data)
 
 Reads handwritten and printed shop-floor forms from images, PDFs or CSVs. A person reviews and
 corrects the extracted fields on a web page, and the confirmed data is saved for later trend analysis.
